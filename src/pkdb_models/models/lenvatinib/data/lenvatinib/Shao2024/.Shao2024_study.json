@@ -1,0 +1,23 @@
+{
+  "study": "Shao2024",
+  "collected": "2026-07-10",
+  "dating": "git",
+  "dating_commit": "fd9cd89cdd5b5f9125e54a9e4219b3bb3770de9d",
+  "updated": "2026-12-09",
+  "released": "2026-07-10",
+  "pkdb_id": "PKDB01191",
+  "source_digest": "a8daefc090f49726ec4908fe211156c5a5bad8983ad13765533bc8dff5a19f14",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Shao2024_Fig1.tsv": "563d40da8ae3273e73074d9a7edf82e9ea5a891466823715d4c11e98e6700198",
+    ".Shao2024_Tab1.tsv": "51c68ce4170d3413a441db37f96e7e885467fcfe630f029146edbf4b08779d90",
+    ".Shao2024_TabGroups.tsv": "1a70b9343b3f89831e0880cd0ca90a3b73cece15070c725e59f7c6c63ed122de",
+    ".Shao2024_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Shao2024_TabInterventions.tsv": "fd7c5056bdb209a0113c9485b7c9dd1cebfee564748474031ebad4d9980c1472"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

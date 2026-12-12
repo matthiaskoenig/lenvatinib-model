@@ -1,0 +1,25 @@
+{
+  "study": "Yamada2011",
+  "collected": "2026-07-01",
+  "dating": "git",
+  "dating_commit": "792cc404a25d92a8f91a4285e8dadf1edf94930a",
+  "updated": "2026-12-09",
+  "released": "2026-06-05",
+  "pkdb_id": "PKDB01181",
+  "source_digest": "56335c4669f00ea005bf515c392e1413b1b58e745e24345bbc89d4103e946823",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Yamada2011_Fig1.tsv": "f90580b0656a0c45a7935ad55d0a4ca8525a05c82304912227bca04eac771c01",
+    ".Yamada2011_Fig1C.tsv": "a2638fb71a81d78eb710dfcbd1ce25c91ca07f38a0bc4000d17cd5f4f29fb894",
+    ".Yamada2011_Fig1D.tsv": "3bcc11c374f13c72ac68dfe8e4c9761c6166fd53375a9e49b3aad2471cdb0d3d",
+    ".Yamada2011_Tab3.tsv": "3484abcc7ec778eaf62338069acb9d7cf0d6d3977f160e7064fb0bcf529d0dd8",
+    ".Yamada2011_TabGroups.tsv": "eda9eb2d98dad2aab5a7e35ae65e481243e2692759ddd6bcb4d3fea05ec68af2",
+    ".Yamada2011_TabIndividuals.tsv": "54fcc9382a3f4647cbf66d4e2af58c6de92bb867b682267f59397e55957ef596",
+    ".Yamada2011_TabInterventions.tsv": "43332fcd06828db381e18548e6ba355d816d688e33586fae0914863a960070f3"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

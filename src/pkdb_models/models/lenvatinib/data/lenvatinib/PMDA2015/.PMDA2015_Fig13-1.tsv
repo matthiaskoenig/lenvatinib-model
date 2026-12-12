@@ -1,0 +1,49 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	pre-dose value, drawn as 0 in the figure
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	0.5	hr	NA	57.75	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	1.0	hr	NA	250.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	2.0	hr	NA	284.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	3.0	hr	NA	271.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	4.0	hr	NA	243.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	8.0	hr	NA	110.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	12.0	hr	NA	67.22	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	16.0	hr	NA	43.42	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	24.0	hr	NA	25.72	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	48.0	hr	NA	5.243	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	mild	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_mild_total_lenvatinib	72.0	hr	NA	3.113	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	pre-dose value, drawn as 0 in the figure
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	0.5	hr	NA	21.05	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	1.0	hr	NA	128.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	2.0	hr	NA	210.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	3.0	hr	NA	228.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	4.0	hr	NA	212.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	8.0	hr	NA	108.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	12.0	hr	NA	69.94	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	16.0	hr	NA	46.14	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	24.0	hr	NA	29.12	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	48.0	hr	NA	5.921	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	moderate	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_moderate_total_lenvatinib	72.0	hr	NA	3.113	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	pre-dose value, drawn as 0 in the figure
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	0.5	hr	NA	32.61	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	1.0	hr	NA	215.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	2.0	hr	NA	288.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	3.0	hr	NA	286.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	4.0	hr	NA	278.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	8.0	hr	NA	124.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	12.0	hr	NA	69.94	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	16.0	hr	NA	42.74	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	24.0	hr	NA	21.64	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	48.0	hr	NA	6.602	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	normal	NA	8	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_normal_total_lenvatinib	72.0	hr	NA	3.113	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	0.0	hr	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	pre-dose value, drawn as 0 in the figure
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	0.5	hr	NA	46.88	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	1.0	hr	NA	149.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	2.0	hr	NA	222.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	3.0	hr	NA	273.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	4.0	hr	NA	272.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	8.0	hr	NA	165.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	12.0	hr	NA	106.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	16.0	hr	NA	69.93	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	24.0	hr	NA	39.31	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	48.0	hr	NA	7.282	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+PMDA2015	severe	NA	6	LVN24	concentration	sample mean	NA	lenvatinib	plasma	NA	LVN24_severe_total_lenvatinib	72.0	hr	NA	3.113	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA

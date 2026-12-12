@@ -1,0 +1,80 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Li2020a	all	32	NA	ABCB1 genotype	3	NA	C1236T C/C	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	17	NA	C1236T C/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	12	NA	C1236T T/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	13	NA	C3435T C/C	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	15	NA	C3435T C/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	4	NA	C3435T T/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	21	NA	G2677T/A G/A + G/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	3	NA	G2677T/A G/G	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCB1 genotype	8	NA	G2677T/A T/A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCC2 genotype	22	NA	-24 C/C	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCC2 genotype	10	NA	-24 C/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	1	NA	c.34 A/A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	19	NA	c.34 A/G	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	12	NA	c.34 G/G	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	3	NA	c.421 A/A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	11	NA	c.421 C/A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ABCG2 genotype	18	NA	c.421 C/C	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	age	32	NA	NA	NA	27.5	NA	NA	NA	20.0	39.0	NA	NA	NA	yr	interquartile range 25.0-31.0; range from the text (Subjects)
+Li2020a	all	32	NA	bmi	32	NA	NA	NA	21.9	NA	NA	NA	19.1	24.3	NA	NA	NA	kg/m^2	interquartile range 20.2-23.3; range from the text (Subjects)
+Li2020a	all	32	NA	cyp3a4 genotype	15	NA	*1/*1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	cyp3a4 genotype	14	NA	*1/*1G	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	cyp3a4 genotype	3	NA	*1G/*1G	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	cyp3a5 genotype	3	NA	*1/*1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	cyp3a5 genotype	15	NA	*1/*3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	cyp3a5 genotype	14	NA	*3/*3	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	ethnicity	32	NA	chinese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	healthy	32	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	height	32	NA	NA	NA	167.5	NA	NA	NA	NA	NA	NA	NA	NA	cm	interquartile range 163.0-170.0
+Li2020a	all	32	NA	sex	12	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	sex	20	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	smoking	32	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	species	32	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	all	32	NA	weight	32	NA	NA	NA	60.5	NA	NA	NA	46.0	80.0	NA	NA	NA	kg	interquartile range 56.3-65.0; range from the text (Subjects)
+Li2020a	ABCB1 1236 C/T_CC	3	all	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCB1 1236 C/T_CT	17	all	species	17	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCB1 1236 C/T_TT	12	all	species	12	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCB1 2677 G/A + G/T_GG	3	all	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCB1 2677 G/A + G/T_GT+GA	21	all	species	21	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCB1 2677 G/A + G/T_TT+TA	8	all	species	8	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCC2 -24 C/T_CC	22	all	species	22	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCC2 -24 C/T_CT	10	all	species	10	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCG2 34 G/A_GA	19	all	species	19	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCG2 34 G/A_GG	12	all	species	12	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCG2 421 C/A_AA	3	all	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCG2 421 C/A_CA	11	all	species	11	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	ABCG2 421 C/A_CC	18	all	species	18	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CC	13	all	ABCB1 genotype	13	NA	C3435T C/C	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CC	13	all	age	13	NA	NA	NA	27.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	interquartile range 25.5-30.5
+Li2020a	CC	13	all	bmi	13	NA	NA	NA	22.3	NA	NA	NA	NA	NA	NA	NA	NA	kg/m^2	interquartile range 19.7-23.5
+Li2020a	CC	13	all	height	13	NA	NA	NA	169.0	NA	NA	NA	NA	NA	NA	NA	NA	cm	interquartile range 166.5-178.0
+Li2020a	CC	13	all	weight	13	NA	NA	NA	63.0	NA	NA	NA	NA	NA	NA	NA	NA	kg	interquartile range 58.0-72.0
+Li2020a	fasted_CC	9	CC	fasting	9	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	fed_CC	4	CC	fasting	4	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	male_CC	12	CC	sex	12	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CT+TT	19	all	ABCB1 genotype	15	NA	C3435T C/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CT+TT	19	all	ABCB1 genotype	4	NA	C3435T T/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CT+TT	19	all	age	19	NA	NA	NA	29.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	interquartile range 25.0-32.0
+Li2020a	CT+TT	19	all	bmi	19	NA	NA	NA	21.9	NA	NA	NA	NA	NA	NA	NA	NA	kg/m^2	interquartile range 20.3-23.1
+Li2020a	CT+TT	19	all	height	19	NA	NA	NA	165.0	NA	NA	NA	NA	NA	NA	NA	NA	cm	interquartile range 160.0-170.0
+Li2020a	CT+TT	19	all	weight	19	NA	NA	NA	60.0	NA	NA	NA	NA	NA	NA	NA	NA	kg	interquartile range 56.0-63.0
+Li2020a	CT	15	CT+TT	ABCB1 genotype	15	NA	C3435T C/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CT	15	CT+TT	age	15	NA	NA	NA	30.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	interquartile range 25.0-33.0
+Li2020a	CT	15	CT+TT	bmi	15	NA	NA	NA	22.4	NA	NA	NA	NA	NA	NA	NA	NA	kg/m^2	interquartile range 20.8-24.0
+Li2020a	CT	15	CT+TT	height	15	NA	NA	NA	165.0	NA	NA	NA	NA	NA	NA	NA	NA	cm	interquartile range 158.0-170.0
+Li2020a	CT	15	CT+TT	weight	15	NA	NA	NA	60.0	NA	NA	NA	NA	NA	NA	NA	NA	kg	interquartile range 57.0-63.0
+Li2020a	fasted_CT+TT	7	CT+TT	fasting	7	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	fed_CT+TT	12	CT+TT	fasting	12	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	female_CT+TT	11	CT+TT	sex	11	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	male_CT+TT	8	CT+TT	sex	8	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	TT	4	CT+TT	ABCB1 genotype	4	NA	C3435T T/T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	TT	4	CT+TT	age	4	NA	NA	NA	25.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	interquartile range 25.0-29.5
+Li2020a	TT	4	CT+TT	bmi	4	NA	NA	NA	20.4	NA	NA	NA	NA	NA	NA	NA	NA	kg/m^2	interquartile range 20.2-21.2
+Li2020a	TT	4	CT+TT	height	4	NA	NA	NA	164.0	NA	NA	NA	NA	NA	NA	NA	NA	cm	interquartile range 160.8-174.8
+Li2020a	TT	4	CT+TT	weight	4	NA	NA	NA	56.0	NA	NA	NA	NA	NA	NA	NA	NA	kg	interquartile range 52.8-63.0
+Li2020a	CYP3A4*1G_*1/*1 + *1/*1G	29	all	species	29	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CYP3A4*1G_*1G/*1G	3	all	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CYP3A5*3_*1/*1	3	all	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CYP3A5*3_*1/*3	15	all	species	15	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Li2020a	CYP3A5*3_*3/*3	14	all	species	14	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

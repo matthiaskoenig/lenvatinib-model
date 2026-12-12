@@ -1,0 +1,12 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Kitano2022	all	6	NA	age	6	NA	NA	NA	53.5	NA	NA	NA	37.0	74.0	NA	NA	NA	yr	NA
+Kitano2022	all	6	NA	disease	3	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Urothelial cancer; urothelial cancer is missing from the vocabulary
+Kitano2022	all	6	NA	disease	3	NA	lung cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Non-small cell lung cancer; non-small cell lung cancer is missing from the vocabulary
+Kitano2022	all	6	NA	ecog	3	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Kitano2022	all	6	NA	ecog	3	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Kitano2022	all	6	NA	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Kitano2022	all	6	NA	sex	3	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Kitano2022	all	6	NA	weight	6	NA	NA	NA	62.5	NA	NA	NA	42.4	70.5	NA	NA	NA	kg	NA
+Kitano2022	all	6	NA	ethnicity	6	NA	japanese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Kitano2022	all	6	NA	healthy	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Kitano2022	all	6	NA	species	6	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

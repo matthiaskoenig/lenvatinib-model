@@ -1,0 +1,21 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Yamada2011	multiple	NA	1	LVN0_5M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN0_5M_multiple_Fig1D	12.0	hr	NA	149.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN0_5M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN0_5M_multiple_Fig1D	12.0	hr	NA	34.04	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN1M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN1M_multiple_Fig1D	12.0	hr	NA	120.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN1M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN1M_multiple_Fig1D	12.0	hr	NA	251.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN2M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN2M_multiple_Fig1D	12.0	hr	NA	381.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN2M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN2M_multiple_Fig1D	12.0	hr	NA	569.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN4M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN4M_multiple_Fig1D	12.0	hr	NA	1249.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN4M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN4M_multiple_Fig1D	12.0	hr	NA	858.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN6M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN6M_multiple_Fig1D	12.0	hr	NA	1003.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN6M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN6M_multiple_Fig1D	12.0	hr	NA	1148.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN6M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN6M_multiple_Fig1D	12.0	hr	NA	1278.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN9M_multiple_Fig1D	12.0	hr	NA	1220.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN9M_multiple_Fig1D	12.0	hr	NA	2507.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN9M_multiple_Fig1D	12.0	hr	NA	2767.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN13M_multiple_Fig1D	12.0	hr	NA	3259.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN13M_multiple_Fig1D	12.0	hr	NA	3693.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN13M_multiple_Fig1D	12.0	hr	NA	4488.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN16M_multiple_Fig1D	12.0	hr	NA	3273.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN16M_multiple_Fig1D	12.0	hr	NA	3461.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN16M_multiple_Fig1D	12.0	hr	NA	5934.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA

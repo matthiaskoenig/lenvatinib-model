@@ -1,0 +1,15 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+NCT00784303	all	117	NA	age	117	NA	NA	56.2	NA	12.88	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT00784303	all	117	NA	disease	117	NA	thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	differentiated thyroid cancer (58) or medullary thyroid cancer (59)
+NCT00784303	all	117	NA	sex	46	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	all	117	NA	sex	71	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	all	117	NA	healthy	117	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	all	117	NA	species	117	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	DTC	58	all	age	58	NA	NA	60.9	NA	9.49	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT00784303	DTC	58	all	disease	58	NA	differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as radioiodine (131 I)-refractory/resistant differentiated thyroid cancer (DTC)
+NCT00784303	DTC	58	all	sex	24	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	DTC	58	all	sex	34	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	MTC	59	all	age	59	NA	NA	51.6	NA	14.11	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT00784303	MTC	59	all	disease	59	NA	thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as medullary thyroid cancer (MTC); medullary thyroid cancer is missing from the vocabulary and the row uses the broader term thyroid cancer
+NCT00784303	MTC	59	all	sex	22	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT00784303	MTC	59	all	sex	37	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

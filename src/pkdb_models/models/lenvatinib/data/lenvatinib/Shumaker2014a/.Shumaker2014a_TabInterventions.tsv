@@ -1,0 +1,4 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Shumaker2014a	LVN24	0.0	NA	hr	NA	NA	oral	single dose	dosing	capsule	lenvatinib	24.0	mg	NA
+Shumaker2014a	RMP600	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	rifampicin	600.0	mg	NA
+Shumaker2014a	RMP600M	-14.0	NA	day	1.0	21	oral	multiple dose	dosing	capsule	rifampicin	600.0	mg	NA

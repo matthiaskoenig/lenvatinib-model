@@ -1,0 +1,4 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Nakamichi2015	LVN20	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	20.0	mg	NA
+Nakamichi2015	LVN20_24	0.0	NA	day	1.0	28	oral	multiple dose	qualitative dosing	capsule	lenvatinib	NA	mg	20 mg (n=3) or 24 mg (n=6) once daily; the pharmacodynamic markers of Fig. 3 pool both dose levels
+Nakamichi2015	LVN24	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	24.0	mg	NA

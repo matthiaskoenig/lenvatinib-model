@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig4FoodEffect | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>Fig4FoodEffect</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>2</b></span>
+<span class="badge">datasets <b>6</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model_female</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml">lenvatinib_body_female_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">dataset</th><th data-sort="text">file</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">Shao2024__lenvatinib_fasted_REF</td><td><a href="datasets/Fig4FoodEffect_Shao2024__lenvatinib_fasted_REF.tsv">datasets/Fig4FoodEffect_Shao2024__lenvatinib_fasted_REF.tsv</a></td></tr>
+      <tr><td class="mono">Shao2024__lenvatinib_fasted_TEST</td><td><a href="datasets/Fig4FoodEffect_Shao2024__lenvatinib_fasted_TEST.tsv">datasets/Fig4FoodEffect_Shao2024__lenvatinib_fasted_TEST.tsv</a></td></tr>
+      <tr><td class="mono">Shao2024__lenvatinib_fed_REF</td><td><a href="datasets/Fig4FoodEffect_Shao2024__lenvatinib_fed_REF.tsv">datasets/Fig4FoodEffect_Shao2024__lenvatinib_fed_REF.tsv</a></td></tr>
+      <tr><td class="mono">Shao2024__lenvatinib_fed_TEST</td><td><a href="datasets/Fig4FoodEffect_Shao2024__lenvatinib_fed_TEST.tsv">datasets/Fig4FoodEffect_Shao2024__lenvatinib_fed_TEST.tsv</a></td></tr>
+      <tr><td class="mono">Li2020a__CC_lenvatinib</td><td><a href="datasets/Fig4FoodEffect_Li2020a__CC_lenvatinib.tsv">datasets/Fig4FoodEffect_Li2020a__CC_lenvatinib.tsv</a></td></tr>
+      <tr><td class="mono">Li2020a__CT_TT_lenvatinib</td><td><a href="datasets/Fig4FoodEffect_Li2020a__CT_TT_lenvatinib.tsv">datasets/Fig4FoodEffect_Li2020a__CT_TT_lenvatinib.tsv</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">Fig4</span>
+      <span class="exp">
+<a href="Fig4FoodEffect_Fig4.svg">svg</a><a href="Fig4FoodEffect_Fig4.json">spec</a>      </span>
+    </header>
+    <figure data-figure="Fig4" data-figure-spec-src="Fig4FoodEffect_Fig4.spec.js">
+  <img loading="lazy" src="Fig4FoodEffect_Fig4.svg" alt="Fig4" width="1320" height="810">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig4_food_effect.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig4_food_effect.py">fig4_food_effect.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Figure 4 of the manuscript: the effect of food on lenvatinib.
+
+A: plasma lenvatinib after 24 mg from fasted (0, black) to a high-fat meal (1).
+B-D: Tmax, and Cmax and AUC relative to fasted, with the reported fed/fasted
+ratios (Shao2024, Li2020a; open: the second arm of a study). E, F: Shao2024, 4
+mg, fasted and fed, reference (filled) and test capsule (open). G, H: Li2020a,
+8 mg, ABCB1 genotype groups of mixed fasted and fed subjects (CC 9 fasted of
+13, CT+TT 7 of 19): fasted (dashed), fed (dotted) and their mean by the shares
+of the group (solid). I: day 15 of 24 mg daily, fasted and fed. J-L: the
+predictions of the patients from fasted to fed, the labelled daily doses (DTC
+24 mg, HCC 12 mg) over 52 weeks: the biomarkers of HCC on day 85 (J), the
+tumour size (K, DTC: SLD of RECIST 1.1, solid; HCC: viable SLD of mRECIST,
+dashed) and its maximal change (L).
+&#34;&#34;&#34;
+
+from collections.abc import Mapping
+from types import MappingProxyType
+from typing import ClassVar, override
+
+from pkpdsim.sex import Sex
+from sbmlsim import Q
+from sbmlsim.plot.chart import Chart
+from sbmlsim.simulation import Change, Scan, Simulation
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments.manuscript.base import (
+    SEPARATOR,
+    ManuscriptFigure,
+)
+from pkdb_models.models.lenvatinib.experiments.manuscript.reported import (
+    ARMS_BY_SID,
+    MISSING,
+    SCAN_KEYS,
+    Ratio,
+    ratio,
+    reported_values,
+)
+from pkdb_models.models.lenvatinib.experiments.misc.pk_parameters import (
+    COLORS,
+    PKParametersExperiment,
+)
+from pkdb_models.models.lenvatinib.experiments.scans.scan_parameters import (
+    LenvatinibParameterScan,
+    ScanSpec,
+)
+from pkdb_models.models.lenvatinib.experiments.studies import Li2020a, Shao2024
+
+#: the fed arms of the studies against their fasted arms
+RATIOS: tuple[Ratio, ...] = (
+    Ratio(&#34;Shao2024_fed_REF&#34;, &#34;Shao2024_fasted_REF&#34;, 1.0, &#34;Shao2024, reference&#34;),
+    Ratio(&#34;Shao2024_fed_TEST&#34;, &#34;Shao2024_fasted_TEST&#34;, 1.0, &#34;Shao2024, test&#34;),
+    Ratio(&#34;Li2020a_fed_CC&#34;, &#34;Li2020a_fasted_CC&#34;, 1.0, &#34;Li2020a, CC&#34;),
+    Ratio(&#34;Li2020a_fed_CT_TT&#34;, &#34;Li2020a_fasted_CT_TT&#34;, 1.0, &#34;Li2020a, CT+TT&#34;),
+)
+#: the second arm of each study, drawn as open squares
+OPEN: frozenset[str] = frozenset({&#34;Shao2024, test&#34;, &#34;Li2020a, CT+TT&#34;})
+#: the daily doses of the steady state and the dose [mg]
+DAYS = 15
+DOSE = 24
+#: the genotypes of Li2020a: the key of the group and the number of its
+#: fasted and its fed subjects (Li2020a, Table 4)
+LI_GROUPS: dict[str, tuple[str, int, int]] = {
+    &#34;CC&#34;: (&#34;CC&#34;, 9, 4),
+    &#34;CT+TT&#34;: (&#34;CT_TT&#34;, 7, 12),
+}
+
+
+class Fig4FoodEffect(ManuscriptFigure):
+    &#34;&#34;&#34;Figure 4: the effect of food, the scan of the fed state and the studies.&#34;&#34;&#34;
+
+    figure_id = &#34;Fig4&#34;
+    studies = (Shao2024, Li2020a)
+    #: the simulations of the CT+TT group of Li2020a run on the female build
+    #: like the group in its study (`Li2020a.simulation_sexes`)
+    simulation_sexes: ClassVar[Mapping[str, Sex]] = MappingProxyType(
+        {f&#34;li_CT_TT_{state}&#34;: Sex.FEMALE for state in (&#34;fasted&#34;, &#34;fed&#34;)}
+    )
+    scan_map: ClassVar[dict[str, ScanSpec]] = {
+        &#34;food_scan&#34;: LenvatinibParameterScan.scan_map[&#34;food_scan&#34;],
+    }
+
+    @override
+    def own_simulations(self) -&gt; Mapping[str, Scan | Simulation]:
+        &#34;&#34;&#34;Get 24 mg once daily for 15 days, fasted and fed, and the doses of the patients.&#34;&#34;&#34;
+        times = [24.0 * day for day in range(DAYS)]
+        dose = {&#34;PODOSE_lvn&#34;: Q(DOSE, &#34;mg&#34;)}
+        li = {
+            f&#34;li_{key}_{state}&#34;: Simulation(
+                time_unit=&#34;hr&#34;,
+                end=120,
+                preinit_changes={
+                    **self.default_changes(),
+                    &#34;PODOSE_lvn&#34;: Q(Li2020a.dose[group], &#34;mg&#34;),
+                    &#34;BW&#34;: Q(Li2020a.bodyweight[group], &#34;kg&#34;),
+                    &#34;HEIGHT&#34;: Q(Li2020a.bodyheight[group], &#34;cm&#34;),
+                    &#34;FED&#34;: Q(self.fasting_map[state], &#34;dimensionless&#34;),
+                },
+            )
+            for group, (key, _, _) in LI_GROUPS.items()
+            for state in (&#34;fasted&#34;, &#34;fed&#34;)
+        }
+        return (
+            li
+            | self.pd_scans(&#34;food_scan&#34;)
+            | {
+                f&#34;daily_{state}&#34;: Simulation(
+                    time_unit=&#34;hr&#34;,
+                    end=24.0 * DAYS,
+                    preinit_changes={
+                        **self.default_changes(),
+                        &#34;FED&#34;: Q(self.fasting_map[state], &#34;dimensionless&#34;),
+                    },
+                    changes=[Change(times[:1], dose), self.add_doses(times[1:], dose)],
+                )
+                for state in (&#34;fasted&#34;, &#34;fed&#34;)
+            }
+        )
+
+    def _li2020a(self, chart: Chart, colors: Mapping[str, str]) -&gt; None:
+        &#34;&#34;&#34;Draw the genotypes of Li2020a, the mixed fasted and fed subjects.&#34;&#34;&#34;
+        color = COLORS[Li2020a.__name__]
+        end, tick, log = 120, 24, True
+        for column, (group, (key, fasted, fed)) in enumerate(
+            LI_GROUPS.items(), start=1
+        ):
+            plot = chart.plot(
+                1,
+                column + 1,
+                title=f&#34;Li2020a, {group}, 8 mg&#34;,
+                x=self.time_axis(end, tick),
+                # the legend below the curves
+                y=self.y_axis(&#34;Carm_lvn&#34;, log=log, low=0.01),
+                legend=True,
+                legend_loc=&#34;lower left&#34;,
+            )
+            for state, line in ((&#34;fasted&#34;, &#34;dashed&#34;), (&#34;fed&#34;, &#34;dotted&#34;)):
+                self.simulation_curve(
+                    plot,
+                    f&#34;li_{key}_{state}&#34;,
+                    &#34;Carm_lvn&#34;,
+                    color=colors[state],
+                    end=end,
+                    line=line,
+                    width=1.5,
+                    label=state,
+                )
+            self.mixture_curve(
+                plot,
+                {f&#34;li_{key}_fasted&#34;: fasted, f&#34;li_{key}_fed&#34;: fed},
+                &#34;Carm_lvn&#34;,
+                color=color,
+                end=end,
+                label=f&#34;mixed ({fasted} fasted, {fed} fed)&#34;,
+            )
+            self.data_points(
+                plot,
+                f&#34;{Li2020a.__name__}{SEPARATOR}{self.to_sid(f&#39;{group}_lenvatinib&#39;)}&#34;,
+                color=color,
+                label=&#34;Li2020a&#34;,
+                log=log,
+            )
+            self.letter(plot, &#34;GH&#34;[column - 1])
+
+    @override
+    def chart(self) -&gt; Chart:
+        chart = self.new_chart(3, 4)
+        scan = &#34;food_scan&#34;
+        colors = {&#34;fasted&#34;: &#34;black&#34;, &#34;fed&#34;: self.scan_colors(scan, [1.0])[0]}
+
+        # A: the scan of the fed state
+        plot = chart.plot(
+            0,
+            0,
+            title=&#34;single dose, fed state&#34;,
+            x=self.time_axis(24, 4),
+            y=self.y_axis(&#34;Carm_lvn&#34;),
+            legend=False,
+        )
+        self.scan_timecourses(plot, scan, &#34;Carm_lvn&#34;, end=24, colorbar=True)
+        self.letter(plot, &#34;A&#34;)
+
+        # B: tmax over the fed state, C, D: Cmax and AUC relative to fasted
+        values = reported_values(
+            PKParametersExperiment(
+                sid=PKParametersExperiment.__name__,
+                data_path=self.data_path,
+                ureg=self.ureg,
+            )
+        )
+        plot = chart.plot(
+            0,
+            1,
+            title=&#34;Tmax, fed state&#34;,
+            x=self.scan_axis(scan),
+            y=self.parameter_axis(&#34;tmax&#34;),
+            # the arms of C and D as well, fed against fasted
+            legend=True,
+            legend_loc=&#34;upper center&#34;,
+        )
+        self.scan_parameter(plot, scan, &#34;tmax&#34;)
+        for item in RATIOS:
+            for sid, x in ((item.reference, 0.0), (item.arm, item.x)):
+                arm = ARMS_BY_SID[sid]
+                self.reported_point(
+                    plot,
+                    x,
+                    values[sid].get(&#34;tmax&#34;, MISSING),
+                    color=COLORS[arm.study],
+                    fill=&#34;white&#34; if item.label in OPEN else None,
+                    label=self.with_n(
+                        item.label,
+                        [
+                            values[key].get(&#34;tmax&#34;, MISSING).count
+                            for key in (item.reference, item.arm)
+                        ],
+                    )
+                    if x == 0.0
+                    else None,
+                )
+        self.letter(plot, &#34;B&#34;)
+        for (row, column), (parameter, letter) in zip(
+            ((0, 2), (0, 3)), ((&#34;cmax&#34;, &#34;C&#34;), (&#34;auc&#34;, &#34;D&#34;)), strict=True
+        ):
+            pk_key = SCAN_KEYS[&#34;auc_inf&#34; if parameter == &#34;auc&#34; else parameter]
+            plot = chart.plot(
+                row,
+                column,
+                title=f&#34;{self.pk_labels[pk_key]}, fed / fasted&#34;,
+                x=self.scan_axis(scan),
+                y=self.parameter_axis(pk_key, relative=True, high=1.6),
+            )
+            self.scan_parameter(plot, scan, pk_key, relative=True)
+            plot.rule(1.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+            for item in RATIOS:
+                self.reported_point(
+                    plot,
+                    item.x,
+                    ratio(values, item, parameter),
+                    color=COLORS[ARMS_BY_SID[item.arm].study],
+                    fill=&#34;white&#34; if item.label in OPEN else None,
+                )
+            self.letter(plot, letter)
+
+        # E, F: Shao2024 fasted and fed
+        names = {&#34;REF&#34;: &#34;reference&#34;, &#34;TEST&#34;: &#34;test&#34;}
+        for column, state in enumerate((&#34;fasted&#34;, &#34;fed&#34;)):
+            plot = chart.plot(
+                1,
+                column,
+                title=f&#34;Shao2024, {state}&#34;,
+                x=self.time_axis(96, 24),
+                y=self.y_axis(&#34;Carm_lvn&#34;, log=True, low=0.5),
+                legend_loc=&#34;upper right&#34;,
+            )
+            key = f&#34;{Shao2024.__name__}{SEPARATOR}{state}&#34;
+            self.simulation_curve(
+                plot, key, &#34;Carm_lvn&#34;, color=colors[state], end=96, label=&#34;model&#34;
+            )
+            for formulation in (&#34;REF&#34;, &#34;TEST&#34;):
+                self.data_points(
+                    plot,
+                    f&#34;{Shao2024.__name__}{SEPARATOR}lenvatinib_{state}_{formulation}&#34;,
+                    color=colors[state],
+                    fill=colors[state] if formulation == &#34;REF&#34; else &#34;white&#34;,
+                    label=names[formulation],
+                    log=True,
+                )
+            self.letter(plot, &#34;EF&#34;[column])
+
+        # I: 24 mg once daily, day 15
+        plot = chart.plot(
+            2,
+            0,
+            title=f&#34;{DOSE} mg once daily, day {DAYS}&#34;,
+            x=self.time_axis(24, 4),
+            y=self.y_axis(&#34;Carm_lvn&#34;),
+            legend_loc=&#34;upper right&#34;,
+        )
+        for state in (&#34;fasted&#34;, &#34;fed&#34;):
+            self.simulation_curve(
+                plot,
+                f&#34;daily_{state}&#34;,
+                &#34;Carm_lvn&#34;,
+                color=colors[state],
+                offset=24.0 * (DAYS - 1),
+                start=0.0,
+                end=24.0,
+                label=state,
+            )
+        self.letter(plot, &#34;I&#34;)
+
+        # G, H: Li2020a
+        self._li2020a(chart, colors)
+
+        # J-L: the predictions of the patients from fasted to fed
+        self.pd_panels(
+            chart,
+            scan,
+            [(2, 1), (2, 2), (2, 3)],
+            kinds=(&#34;biomarkers_hcc&#34;, &#34;tumour&#34;, &#34;maximal&#34;),
+        )
+        return chart
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(Fig4FoodEffect, output_dir=Fig4FoodEffect.__name__)
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig4_food_effect.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig4_food_effect.py">fig4_food_effect.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

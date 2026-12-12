@@ -1,0 +1,14 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Yamada2011	all	27	NA	age	27	NA	NA	50.7	53.0	NA	NA	NA	26.0	70.0	NA	NA	NA	yr	Mean and range from Table 1, the median from the abstract.
+Yamada2011	all	27	NA	disease	27	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Advanced solid tumors (Table 1, site of primary lesion: colon cancer 9, sarcoma 7, non-small cell lung cancer 5, other 6); sarcoma has no term.
+Yamada2011	all	27	NA	disease	9	NA	colorectal cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Colon cancer (Table 1).
+Yamada2011	all	27	NA	disease	5	NA	NSCLC	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	all	27	NA	ethnicity	27	NA	japanese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Not stated; single-center study at the National Cancer Center Hospital, Tokyo, Japan.
+Yamada2011	all	27	NA	healthy	27	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	all	27	NA	sex	17	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	all	27	NA	sex	10	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	all	27	NA	species	27	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	multiple	25	all	healthy	25	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	multiple	25	all	species	25	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	single	27	all	healthy	27	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamada2011	single	27	all	species	27	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

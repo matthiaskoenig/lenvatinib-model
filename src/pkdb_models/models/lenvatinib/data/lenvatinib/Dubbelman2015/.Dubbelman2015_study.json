@@ -1,0 +1,25 @@
+{
+  "study": "Dubbelman2015",
+  "collected": "2026-07-03",
+  "dating": "git",
+  "dating_commit": "2cc9b0c5aba1af1536c989ec97473f5f5f3dec68",
+  "updated": "2026-12-09",
+  "released": "2026-07-31",
+  "pkdb_id": "PKDB01198",
+  "source_digest": "81093bc950b7fa1f14f96f74400d1c53fc6b0e873cb6d84c9374d68826ceabff",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Dubbelman2015_Fig2.tsv": "f7c715ae4f346df22a0f280b5526b8315947521e6880a5e7e57f0a6b3a886fea",
+    ".Dubbelman2015_Fig3.tsv": "cfbae2ad26f1d4b5ff240151a01ffd6bf3bfbbd382117ab4b3ffcab810d5e430",
+    ".Dubbelman2015_Tab1.tsv": "487f9ff2f56b6f9671d500750f38bc779a63c7651e0418bca0a68b50c9aadc27",
+    ".Dubbelman2015_Tab2.tsv": "2e1e7b66d1ea6da84acc51f4a5a98525752f04d757e86b33cad7896e9d2ad4df",
+    ".Dubbelman2015_TabGroups.tsv": "e76090f5adba85b172e5372efec37f3a584a93a9789fb74302fd203e94f3fc33",
+    ".Dubbelman2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Dubbelman2015_TabInterventions.tsv": "2a110a5ea9d6f1c60602c5398d3728dc159fdac7eca9be4ad296912e80bc4025"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

@@ -1,0 +1,67 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2016	CPA	NA	6	LVN12	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12_CPA	24.0	hr	NA	2020.0	NA	170.0	69.40220937885672	0.08415841584158416	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPA	NA	6	LVN12	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN12_CPA	NA	NA	NA	212.0	NA	70.8	28.903978964841503	0.3339622641509434	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	5	LVN12	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12_CPA	NA	NA	NA	5.3	NA	0.34	0.15205262246998572	0.06415094339622643	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPA	NA	5	LVN12	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12_CPA	NA	NA	NA	7.19	NA	0.77	0.3443544685349676	0.10709318497913768	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	6	LVN12	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12_CPA	NA	NA	NA	2.0	NA	NA	NA	NA	0.97	5.95	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	5	LVN12M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12M_CPA	24.0	hr	NA	3120.0	NA	566.0	253.1228950529762	0.1814102564102564	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPA	NA	5	LVN12M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN12M_CPA	24.0	hr	NA	43.1	NA	21.7	9.704535022349086	0.5034802784222737	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	5	LVN12M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN12M_CPA	NA	NA	NA	346.0	NA	75.4	33.71990510069683	0.2179190751445087	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	5	LVN12M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12M_CPA	NA	NA	NA	3.95	NA	0.78	0.34882660448996716	0.19746835443037974	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPA	NA	5	LVN12M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12M_CPA	NA	NA	NA	8.76	NA	2.62	1.1716996202098897	0.2990867579908676	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	5	LVN12M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12M_CPA	NA	NA	NA	1.95	NA	NA	NA	NA	1.0	3.98	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	3	LVN16	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN16_CPA	24.0	hr	NA	3280.0	NA	961.0	554.8336086912304	0.29298780487804876	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPA	NA	3	LVN16	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN16_CPA	NA	NA	NA	344.0	NA	166.0	95.84014468547788	0.48255813953488375	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	3	LVN16	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN16_CPA	NA	NA	NA	4.33	NA	0.83	0.4792007234273894	0.19168591224018475	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPA	NA	3	LVN16	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN16_CPA	NA	NA	NA	8.18	NA	2.36	1.3625466352875168	0.2885085574572127	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	3	LVN16	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN16_CPA	NA	NA	NA	1.97	NA	NA	NA	NA	0.97	4.0	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	2	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN16M_CPA	24.0	hr	NA	5110.0	NA	976.0	690.1362184380704	0.19099804305283757	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPA	NA	2	LVN16M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN16M_CPA	24.0	hr	NA	84.6	NA	33.1	23.405234457274723	0.3912529550827424	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	2	LVN16M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN16M_CPA	NA	NA	NA	402.0	NA	62.9	44.47701653663383	0.15646766169154228	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	NA	2	LVN16M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN16M_CPA	NA	NA	NA	3.19	NA	0.608	0.42992092296142087	0.19059561128526645	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPA	NA	2	LVN16M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN16M_CPA	NA	NA	NA	8.98	NA	2.15	1.520279579551077	0.2394209354120267	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPA	NA	2	LVN16M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN16M_CPA	NA	NA	NA	3.92	NA	NA	NA	NA	3.83	4.0	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	6	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN8_CPB	24.0	hr	NA	1250.0	NA	399.0	162.89106789508136	0.3192	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPB	NA	6	LVN8	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN8_CPB	NA	NA	NA	146.0	NA	56.9	23.22932772739381	0.38972602739726026	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	6	LVN8	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN8_CPB	NA	NA	NA	5.99	NA	2.25	0.9185586535436918	0.3756260434056761	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPB	NA	6	LVN8	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN8_CPB	NA	NA	NA	9.1	NA	2.28	0.9308061022576076	0.25054945054945055	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	6	LVN8	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN8_CPB	NA	NA	NA	2.02	NA	NA	NA	NA	0.5	3.93	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	6	LVN8M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN8M_CPB	24.0	hr	NA	1770.0	NA	340.0	138.80441875771345	0.192090395480226	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPB	NA	6	LVN8M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN8M_CPB	24.0	hr	NA	29.9	NA	13.4	5.470527092215765	0.4481605351170569	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	6	LVN8M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN8M_CPB	NA	NA	NA	167.0	NA	40.4	16.493230934740065	0.24191616766467064	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	6	LVN8M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN8M_CPB	NA	NA	NA	4.69	NA	1.07	0.4368256707963335	0.2281449893390192	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPB	NA	6	LVN8M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN8M_CPB	NA	NA	NA	10.2	NA	3.1	1.2655697004379756	0.303921568627451	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	6	LVN8M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN8M_CPB	NA	NA	NA	2.03	NA	NA	NA	NA	1.98	4.02	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	5	LVN12	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12_CPB	24.0	hr	NA	2140.0	NA	1030.0	460.6300033649567	0.48130841121495327	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPB	NA	5	LVN12	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN12_CPB	NA	NA	NA	254.0	NA	169.0	75.57909763949289	0.6653543307086615	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	5	LVN12	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12_CPB	NA	NA	NA	5.76	NA	3.35	1.498165544924859	0.5815972222222222	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPB	NA	5	LVN12	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12_CPB	NA	NA	NA	10.1	NA	4.1	1.8335757415498273	0.4059405940594059	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	5	LVN12	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12_CPB	NA	NA	NA	2.0	NA	NA	NA	NA	1.0	3.98	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	2	LVN12M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12M_CPB	24.0	hr	NA	3960.0	NA	1990.0	1407.1424945612296	0.5025252525252525	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	CPB	NA	2	LVN12M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN12M_CPB	24.0	hr	NA	64.0	NA	34.7	24.5366053071732	0.5421875	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	2	LVN12M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN12M_CPB	NA	NA	NA	349.0	NA	180.0	127.27922061357854	0.5157593123209169	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	NA	2	LVN12M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12M_CPB	NA	NA	NA	3.47	NA	1.75	1.2374368670764582	0.5043227665706052	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	CPB	NA	2	LVN12M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12M_CPB	NA	NA	NA	9.74	NA	0.933	0.6597306268470489	0.0957905544147844	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	CPB	NA	2	LVN12M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12M_CPB	NA	NA	NA	2.0	NA	NA	NA	NA	1.97	2.02	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	11	LVN12	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12_TUMOR	24.0	hr	NA	1655.0	NA	555.0	167.3387962406588	0.33534743202416917	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	TUMOR	NA	11	LVN12	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN12_TUMOR	NA	NA	NA	260.0	NA	108.0	32.56322521439847	0.4153846153846154	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	10	LVN12	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12_TUMOR	NA	NA	NA	6.6	NA	1.3	0.41109609582188933	0.196969696969697	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	TUMOR	NA	10	LVN12	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12_TUMOR	NA	NA	NA	6.0	NA	0.5	0.15811388300841897	0.08333333333333333	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	11	LVN12	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12_TUMOR	NA	NA	NA	2.53	NA	NA	NA	NA	0.98	5.05	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	8	LVN12M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN12M_TUMOR	24.0	hr	NA	2059.0	NA	792.0	280.0142853498728	0.38465274405051	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	TUMOR	NA	10	LVN12M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN12M_TUMOR	24.0	hr	NA	22.3	NA	7.4	2.3400854685246006	0.33183856502242154	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	8	LVN12M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN12M_TUMOR	NA	NA	NA	291.0	NA	146.0	51.61879502661797	0.5017182130584192	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	8	LVN12M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN12M_TUMOR	NA	NA	NA	6.9	NA	3.4	1.2020815280171306	0.49275362318840576	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	TUMOR	NA	8	LVN12M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN12M_TUMOR	NA	NA	NA	6.9	NA	1.2	0.42426406871192845	0.17391304347826086	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	8	LVN12M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN12M_TUMOR	NA	NA	NA	1.54	NA	NA	NA	NA	0.97	4.98	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	24	LVN25	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN25_TUMOR	24.0	hr	NA	4075.0	NA	1666.0	340.0708259563979	0.40883435582822086	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	TUMOR	NA	24	LVN25	cmax	sample mean	NA	lenvatinib	plasma	LC/MS	cmax_lenvatinib_plasma_LVN25_TUMOR	NA	NA	NA	631.0	NA	234.0	47.765049984271975	0.37083993660855785	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	23	LVN25	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN25_TUMOR	NA	NA	NA	6.9	NA	3.4	0.7089490077940542	0.49275362318840576	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	TUMOR	NA	23	LVN25	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN25_TUMOR	NA	NA	NA	5.9	NA	1.0	0.20851441405707477	0.1694915254237288	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	24	LVN25	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN25_TUMOR	NA	NA	NA	1.53	NA	NA	NA	NA	0.98	3.0	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	4	LVN25M	auc_end	sample mean	NA	lenvatinib	plasma	LC/MS	auc_end_lenvatinib_plasma_LVN25M_TUMOR	24.0	hr	NA	4236.0	NA	1127.0	563.5	0.26605288007554295	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Ikeda2016	TUMOR	NA	5	LVN25M	cthrough	sample mean	NA	lenvatinib	plasma	LC/MS	cthrough_lenvatinib_plasma_LVN25M_TUMOR	24.0	hr	NA	45.1	NA	20.2	9.03371462909915	0.44789356984478934	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	4	LVN25M	multiple_dosing_cmax	sample mean	NA	lenvatinib	plasma	LC/MS	multiple_dosing_cmax_lenvatinib_plasma_LVN25M_TUMOR	NA	NA	NA	545.0	NA	183.0	91.5	0.3357798165137615	NA	NA	NA	NA	NA	ng/ml	NA
+Ikeda2016	TUMOR	NA	4	LVN25M	oral clearance	sample mean	NA	lenvatinib	plasma	LC/MS	oral_clearance_lenvatinib_plasma_LVN25M_TUMOR	NA	NA	NA	6.4	NA	2.3	1.15	0.35937499999999994	NA	NA	NA	NA	NA	l/hr	NA
+Ikeda2016	TUMOR	NA	4	LVN25M	thalf	sample mean	NA	lenvatinib	plasma	LC/MS	thalf_lenvatinib_plasma_LVN25M_TUMOR	NA	NA	NA	6.0	NA	0.7	0.35	0.11666666666666665	NA	NA	NA	NA	NA	hr	NA
+Ikeda2016	TUMOR	NA	4	LVN25M	tmax	sample mean	NA	lenvatinib	plasma	LC/MS	tmax_lenvatinib_plasma_LVN25M_TUMOR	NA	NA	NA	2.84	NA	NA	NA	NA	1.33	4.92	NA	NA	NA	hr	NA

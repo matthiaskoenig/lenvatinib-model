@@ -1,0 +1,286 @@
+{
+  "opid": "TUMOR_20261211_095440__b71f6",
+  "parameter_set": {
+    "sid": "TUMOR_20261211_095440__b71f6_0",
+    "values": {
+      "PD__kg_tumor": 1.995549778937641e-06,
+      "PD__kd_tumor": 0.00029017542535273637,
+      "PD__f_res_tumor": 0.35290815426558386,
+      "PD__Emax_growth_tumor": 3.3741968753960654,
+      "PD__k_clear_tumor": 2.2609686406858168e-05,
+      "sigma_s__PD__SLD_ratio": 0.015697820410007553,
+      "sigma_s__PD__Tg_ratio": 0.2633721708272411
+    },
+    "units": {
+      "PD__kg_tumor": "1/min",
+      "PD__kd_tumor": "1/min",
+      "PD__f_res_tumor": "dimensionless",
+      "PD__Emax_growth_tumor": "dimensionless",
+      "PD__k_clear_tumor": "1/min",
+      "sigma_s__PD__SLD_ratio": "dimensionless",
+      "sigma_s__PD__Tg_ratio": "dimensionless"
+    },
+    "cost": -69.92227288843924,
+    "provenance": "optimization 'TUMOR_20261211_095440__b71f6', run '10'"
+  },
+  "parameters": [
+    {
+      "pid": "PD__kg_tumor",
+      "start_value": 2.0833333333333334e-06,
+      "lower_bound": 6.944444444444445e-08,
+      "upper_bound": 3.472222222222222e-05,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__kd_tumor",
+      "start_value": 0.00011111111111111112,
+      "lower_bound": 3.4722222222222224e-06,
+      "upper_bound": 0.003472222222222222,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__f_res_tumor",
+      "start_value": 0.12,
+      "lower_bound": 0.01,
+      "upper_bound": 0.9,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_growth_tumor",
+      "start_value": 1.0,
+      "lower_bound": 0.1,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__k_clear_tumor",
+      "start_value": 1.3752920249205263e-05,
+      "lower_bound": 1.3187731745813266e-06,
+      "upper_bound": 0.0002406761043610921,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "sigma_s__PD__SLD_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__SLD_ratio'",
+      "group": "PD__SLD_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__Tg_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__Tg_ratio'",
+      "group": "PD__Tg_ratio",
+      "role": "s"
+    }
+  ],
+  "settings": {
+    "alpha": 0.95,
+    "degrees_of_freedom": 1,
+    "initial_step": 0.1,
+    "min_step": 0.01,
+    "max_step": 1.0,
+    "step_factor": 2.0,
+    "max_cost_fraction": 0.2,
+    "max_points": 4,
+    "flatness": 0.05,
+    "reoptimize": false,
+    "optimizer_kwargs": {},
+    "timeout": null
+  },
+  "fit_settings": {
+    "residual": "NORMALIZED",
+    "parameter_scale": "LOG10",
+    "loss_function": "LINEAR",
+    "weighting_curves": [
+      "MAPPING",
+      "POINTS"
+    ],
+    "weighting_points": "ERROR_WEIGHTING",
+    "relative_tolerance": 1e-06,
+    "absolute_tolerance": {
+      "amount": 1e-13,
+      "concentration": 1e-13,
+      "other": 1e-06,
+      "ids": {
+        "PD__ANG2_ratio": 1e-08,
+        "PD__FGF19_ratio": 1e-08,
+        "PD__FGF23_ratio": 1e-08,
+        "PD__VEGF_ratio": 1e-08
+      },
+      "relative": null,
+      "scales": {}
+    },
+    "initial_time_step": 0.0,
+    "data_at_change": "before",
+    "objective": "likelihood",
+    "count_weighting": "row",
+    "error_model": {
+      "kind": "log",
+      "bounds": {},
+      "start": {},
+      "on_nonpositive": "exclude"
+    }
+  },
+  "cost": -69.92227288843787,
+  "profiles": {
+    "PD__kd_tumor": {
+      "pid": "PD__kd_tumor",
+      "values": [
+        0.0001715235345304474,
+        0.00018227317934020758,
+        0.00019882611539717205,
+        0.00023026035129501874,
+        0.00029017542535273637,
+        0.00048667461598486444,
+        0.0008162379069698906,
+        0.0013689728185768127,
+        0.0034722222222222207
+      ],
+      "costs": [
+        -68.92131373859138,
+        -69.18390600976772,
+        -69.47341723324553,
+        -69.77679560785964,
+        -69.92227288843787,
+        -69.61963262448717,
+        -69.30052149405583,
+        -69.13053082392935,
+        -68.99058182420276
+      ],
+      "paths": [
+        [
+          1.995549778937641e-06,
+          0.0001715235345304474,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.00018227317934020758,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.00019882611539717205,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.00023026035129501874,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.00029017542535273637,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.00048667461598486444,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.0008162379069698906,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.0013689728185768127,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ],
+        [
+          1.995549778937641e-06,
+          0.0034722222222222207,
+          0.35290815426558386,
+          3.3741968753960654,
+          2.2609686406858168e-05,
+          0.015697820410007553,
+          0.2633721708272411
+        ]
+      ],
+      "converged": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "index_optimum": 4,
+      "ci_lower": null,
+      "ci_upper": null,
+      "identifiability": "non_identifiable"
+    }
+  },
+  "duration": 40.37556457519531,
+  "incomplete": {},
+  "profiles_of": "engine"
+}

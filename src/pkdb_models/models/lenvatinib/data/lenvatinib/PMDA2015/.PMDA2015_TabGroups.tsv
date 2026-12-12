@@ -1,0 +1,86 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+PMDA2015	all	78	NA	healthy	18	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	the subjects with renal impairment of Foreign Study 005
+PMDA2015	all	78	NA	healthy	60	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	8 with normal renal function of Foreign Study 005 and the 52 healthy adults of Foreign Study 002
+PMDA2015	all	78	NA	sex	36	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	12 of Foreign Study 005 (Table 2.7.6.13-2) and 24 of Foreign Study 002 (Table 2.7.6.14-2)
+PMDA2015	all	78	NA	sex	42	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	14 of Foreign Study 005 (Table 2.7.6.13-2) and 28 of Foreign Study 002 (Table 2.7.6.14-2)
+PMDA2015	all	78	NA	species	78	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	qt	52	all	age	52	NA	NA	34.1	30.0	13.84	NA	NA	18.0	71.0	NA	NA	NA	yr	age at the time consent was obtained; overall column (N=52) of Table 2.7.6.14-2
+PMDA2015	qt	52	all	ethnicity	13	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	qt	52	all	ethnicity	31	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	qt	52	all	ethnicity	7	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Other
+PMDA2015	qt	52	all	ethnicity	1	NA	pacific islander	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Native Hawaiian or Other Pacific Islander
+PMDA2015	qt	52	all	height	52	NA	NA	170.3	171.0	8.67	NA	NA	148.0	186.0	NA	NA	NA	cm	NA
+PMDA2015	qt	52	all	sex	24	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	qt	52	all	sex	28	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	qt	52	all	weight	52	NA	NA	83.4	83.9	21.03	NA	NA	46.7	147.0	NA	NA	NA	kg	NA
+PMDA2015	qt	52	all	fasting	52	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	single oral dose under fasting conditions after an overnight fast of at least 8 hours, fasting until 4 hours after dosing
+PMDA2015	qt	52	all	fasting (duration)	52	NA	NA	NA	NA	NA	NA	NA	0.3333333333333333	NA	NA	NA	NA	day	overnight fast of at least 8 hours before the dose
+PMDA2015	qt	52	all	healthy	52	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	males and females aged 18 years or older, judged to be healthy adults based on medical history, physical findings, electrocardiogram, clinical laboratory tests and pregnancy test (females)
+PMDA2015	qt	52	all	species	52	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	study005	26	all	age	26	NA	NA	63.9	NA	8.77	NA	NA	40.0	79.0	NA	NA	NA	yr	age at the time consent was obtained
+PMDA2015	study005	26	all	bmi	26	NA	NA	28.51	NA	3.081	NA	NA	23.8	39.7	NA	NA	NA	kg/m^2	NA
+PMDA2015	study005	26	all	child-pugh score	7	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 'Mild (Child-Pugh A)'; the other 19 subjects are printed as 'Normal', which is no class of the vocabulary
+PMDA2015	study005	26	all	ethnicity	9	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	study005	26	all	ethnicity	16	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	study005	26	all	ethnicity	1	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Hispanic or Latino
+PMDA2015	study005	26	all	ethnicity	25	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Not Hispanic or Latino
+PMDA2015	study005	26	all	ethnicity	1	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Other
+PMDA2015	study005	26	all	healthy	18	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	the 18 subjects with mild, moderate or severe renal impairment
+PMDA2015	study005	26	all	healthy	8	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	the 8 subjects with normal renal function
+PMDA2015	study005	26	all	height	26	NA	NA	165.66	NA	9.967	NA	NA	146.0	182.1	NA	NA	NA	cm	NA
+PMDA2015	study005	26	all	sex	12	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	study005	26	all	sex	14	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	study005	26	all	weight	26	NA	NA	78.85	NA	14.719	NA	NA	55.8	120.3	NA	NA	NA	kg	NA
+PMDA2015	study005	26	all	fasting	26	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	lenvatinib was given under fasting conditions after an overnight fast of at least 10 hours
+PMDA2015	study005	26	all	fasting (duration)	26	NA	NA	NA	NA	NA	NA	NA	0.4166666666666667	NA	NA	NA	NA	day	overnight fast of at least 10 hours before the dose
+PMDA2015	study005	26	all	species	26	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	healthy subjects with normal renal function and subjects with renal impairment of 3 study sites in the USA
+PMDA2015	mild	6	study005	age	6	NA	NA	67.8	NA	6.43	NA	NA	59.0	76.0	NA	NA	NA	yr	age at the time consent was obtained
+PMDA2015	mild	6	study005	bmi	6	NA	NA	28.99	NA	2.216	NA	NA	24.8	31.0	NA	NA	NA	kg/m^2	NA
+PMDA2015	mild	6	study005	child-pugh score	2	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 'Mild (Child-Pugh A)'; the other 4 subjects are printed as 'Normal', which is no class of the vocabulary
+PMDA2015	mild	6	study005	ethnicity	1	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	mild	6	study005	ethnicity	5	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	mild	6	study005	ethnicity	6	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Not Hispanic or Latino
+PMDA2015	mild	6	study005	healthy	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	mild	6	study005	height	6	NA	NA	168.88	NA	5.304	NA	NA	159.4	173.4	NA	NA	NA	cm	NA
+PMDA2015	mild	6	study005	sex	1	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	mild	6	study005	sex	5	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	mild	6	study005	weight	6	NA	NA	82.6	NA	6.285	NA	NA	72.2	89.4	NA	NA	NA	kg	NA
+PMDA2015	mild	6	study005	clearance_renal	6	creatinine	NA	NA	NA	NA	NA	NA	60.0	89.0	NA	NA	NA	ml/min	creatinine clearance (CLcr) of the inclusion criteria, which define the group, not a measured value; inclusion criterion (9) of Table 2.7.6.13-1 also allows a modified criterion (age-adjusted, at the investigator's discretion) 50 to 80 mL/min
+PMDA2015	moderate	6	study005	age	6	NA	NA	60.2	NA	11.46	NA	NA	40.0	72.0	NA	NA	NA	yr	age at the time consent was obtained
+PMDA2015	moderate	6	study005	bmi	6	NA	NA	28.45	NA	1.438	NA	NA	26.6	30.9	NA	NA	NA	kg/m^2	NA
+PMDA2015	moderate	6	study005	child-pugh score	2	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 'Mild (Child-Pugh A)'; the other 4 subjects are printed as 'Normal', which is no class of the vocabulary
+PMDA2015	moderate	6	study005	ethnicity	2	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	moderate	6	study005	ethnicity	3	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	moderate	6	study005	ethnicity	6	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Not Hispanic or Latino
+PMDA2015	moderate	6	study005	ethnicity	1	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Other
+PMDA2015	moderate	6	study005	healthy	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	moderate	6	study005	height	6	NA	NA	167.2	NA	10.821	NA	NA	156.2	181.6	NA	NA	NA	cm	NA
+PMDA2015	moderate	6	study005	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	moderate	6	study005	sex	3	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	moderate	6	study005	weight	6	NA	NA	80.0	NA	12.765	NA	NA	65.0	98.3	NA	NA	NA	kg	NA
+PMDA2015	moderate	6	study005	clearance_renal	6	creatinine	NA	NA	NA	NA	NA	NA	30.0	59.0	NA	NA	NA	ml/min	creatinine clearance (CLcr) of the inclusion criteria, which define the group, not a measured value; inclusion criterion (9) of Table 2.7.6.13-1 also allows a modified criterion (age-adjusted) 30 to 49 mL/min
+PMDA2015	normal	8	study005	age	8	NA	NA	62.5	NA	5.98	NA	NA	52.0	70.0	NA	NA	NA	yr	age at the time consent was obtained
+PMDA2015	normal	8	study005	bmi	8	NA	NA	28.4	NA	2.087	NA	NA	25.2	31.4	NA	NA	NA	kg/m^2	NA
+PMDA2015	normal	8	study005	child-pugh score	1	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 'Mild (Child-Pugh A)'; the other 7 subjects are printed as 'Normal', which is no class of the vocabulary
+PMDA2015	normal	8	study005	ethnicity	3	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	normal	8	study005	ethnicity	5	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	normal	8	study005	ethnicity	8	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Not Hispanic or Latino
+PMDA2015	normal	8	study005	healthy	8	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	normal	8	study005	height	8	NA	NA	168.53	NA	8.963	NA	NA	156.7	182.1	NA	NA	NA	cm	NA
+PMDA2015	normal	8	study005	sex	4	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	normal	8	study005	sex	4	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	normal	8	study005	weight	8	NA	NA	80.89	NA	10.782	NA	NA	68.6	100.6	NA	NA	NA	kg	NA
+PMDA2015	normal	8	study005	clearance_renal	8	creatinine	NA	NA	NA	NA	NA	NA	90.0	NA	NA	NA	NA	ml/min	creatinine clearance (CLcr) of the inclusion criteria, which define the group, not a measured value; inclusion criterion (9) of Table 2.7.6.13-1 also allows a modified criterion 81 mL/min or more
+PMDA2015	severe	6	study005	age	6	NA	NA	65.7	NA	10.95	NA	NA	47.0	79.0	NA	NA	NA	yr	age at the time consent was obtained
+PMDA2015	severe	6	study005	bmi	6	NA	NA	28.25	NA	5.833	NA	NA	23.8	39.7	NA	NA	NA	kg/m^2	NA
+PMDA2015	severe	6	study005	child-pugh score	2	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 'Mild (Child-Pugh A)'; the other 4 subjects are printed as 'Normal', which is no class of the vocabulary
+PMDA2015	severe	6	study005	ethnicity	3	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race Black or African American
+PMDA2015	severe	6	study005	ethnicity	3	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	race White
+PMDA2015	severe	6	study005	ethnicity	1	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Hispanic or Latino
+PMDA2015	severe	6	study005	ethnicity	5	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ethnicity Not Hispanic or Latino
+PMDA2015	severe	6	study005	healthy	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	severe	6	study005	height	6	NA	NA	157.08	NA	11.056	NA	NA	146.0	174.0	NA	NA	NA	cm	NA
+PMDA2015	severe	6	study005	sex	4	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	severe	6	study005	sex	2	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+PMDA2015	severe	6	study005	weight	6	NA	NA	71.22	NA	24.962	NA	NA	55.8	120.3	NA	NA	NA	kg	NA
+PMDA2015	severe	6	study005	clearance_renal	6	creatinine	NA	NA	NA	NA	NA	NA	15.0	29.0	NA	NA	NA	ml/min	creatinine clearance (CLcr) of the inclusion criteria, which define the group, not a measured value; inclusion criterion (9) of Table 2.7.6.13-1 adjusts no range for severe impairment

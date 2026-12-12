@@ -1,0 +1,19 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Yamada2011	multiple	NA	1	LVN0_5M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN0_5M_multiple_Fig1C	NA	NA	NA	16.98	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN1M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN1M_multiple_Fig1C	NA	NA	NA	12.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN1M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN1M_multiple_Fig1C	NA	NA	NA	27.7	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN2M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN2M_multiple_Fig1C	NA	NA	NA	46.07	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN2M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN2M_multiple_Fig1C	NA	NA	NA	85.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN4M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN4M_multiple_Fig1C	NA	NA	NA	127.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN4M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN4M_multiple_Fig1C	NA	NA	NA	193.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN6M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN6M_multiple_Fig1C	NA	NA	NA	153.3	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN6M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN6M_multiple_Fig1C	NA	NA	NA	219.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN9M_multiple_Fig1C	NA	NA	NA	226.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN9M_multiple_Fig1C	NA	NA	NA	361.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN9M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN9M_multiple_Fig1C	NA	NA	NA	562.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN13M_multiple_Fig1C	NA	NA	NA	471.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN13M_multiple_Fig1C	NA	NA	NA	520.8	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN13M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN13M_multiple_Fig1C	NA	NA	NA	677.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN16M_multiple_Fig1C	NA	NA	NA	1029.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN16M_multiple_Fig1C	NA	NA	NA	525.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	1	LVN16M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN16M_multiple_Fig1C	NA	NA	NA	577.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA

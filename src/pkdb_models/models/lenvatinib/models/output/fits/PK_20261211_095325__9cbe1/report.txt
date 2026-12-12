@@ -1,0 +1,862 @@
+--------------------------------------------------------------------------------
+OptimizationProblem: PK_20261211_095325__9cbe1
+--------------------------------------------------------------------------------
+Experiments
+	*** FitMappingCollection ***
+experiment: Backes2021
+mappings: ['fm_LVN_8_D1_lenvatinib', 'fm_LVN_12_D1_lenvatinib', 'fm_LVN_16_D1_lenvatinib', 'fm_LVN_20_D1_lenvatinib', 'fm_LVN_8_D15_lenvatinib', 'fm_LVN_12_D15_lenvatinib', 'fm_LVN_16_D15_lenvatinib', 'fm_LVN_20_D15_lenvatinib']
+weights: [4.0, 3.0, 13.0, 6.0, 3.0, 3.0, 10.0, 4.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Dubbelman2015
+mappings: ['fm_lenvatinib_plasma', 'fm_m2_plasma', 'fm_lenvatinib_metabolites_plasma', 'fm_lenvatinib_urine', 'fm_m2_urine', 'fm_lenvatinib_metabolites_urine', 'fm_lenvatinib_feces', 'fm_m2_feces', 'fm_lenvatinib_metabolites_feces']
+weights: [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Finn2021
+mappings: ['fm_VEGF_LVN_serum_LVN8', 'fm_VEGF_LVN_serum_LVN12', 'fm_ANG2_LVN_serum_LVN8', 'fm_ANG2_LVN_serum_LVN12', 'fm_FGF19_LVN_serum_LVN8', 'fm_FGF19_LVN_serum_LVN12', 'fm_FGF23_LVN_serum_LVN8', 'fm_FGF23_LVN_serum_LVN12']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Hong2015a
+mappings: ['fm_LVN8_sched2_single_lenvatinib', 'fm_LVN10_melanoma_single_lenvatinib', 'fm_LVN12_sched2_single_lenvatinib', 'fm_LVN8M_sched2_multi_lenvatinib', 'fm_LVN10M_melanoma_multi_lenvatinib']
+weights: [10.0, 25.0, 4.0, 6.0, 16.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Ikeda2016
+mappings: ['fm_LVN12_CPA_single_lenvatinib', 'fm_LVN8_CPB_single_lenvatinib', 'fm_LVN12_TUMOR_single_lenvatinib', 'fm_LVN25_TUMOR_single_lenvatinib', 'fm_LVN12M_CPA_multi_lenvatinib', 'fm_LVN8M_CPB_multi_lenvatinib', 'fm_LVN12M_TUMOR_multi_lenvatinib', 'fm_LVN25M_TUMOR_multi_lenvatinib']
+weights: [6.0, 6.0, 11.0, 24.0, 5.0, 6.0, 8.0, 4.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kitano2022
+mappings: ['fm_LVN20_D1_lenvatinib', 'fm_LVN20M_D15_lenvatinib']
+weights: [6.0, 6.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kitano2022
+mappings: ['fm_pd_VEGF_serum', 'fm_pd_ANG2_serum', 'fm_pd_FGF19_serum', 'fm_pd_FGF23_serum']
+weights: [None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Li2020a
+mappings: ['fm_lenvatinib_CC', 'fm_lenvatinib_CT_TT']
+weights: [13.0, 19.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Nakamichi2015
+mappings: ['fm_LVN_20_D1_lenvatinib', 'fm_LVN_24_D1_lenvatinib', 'fm_LVN_20_D15_lenvatinib', 'fm_LVN_24_D15_lenvatinib']
+weights: [3.0, 6.0, 3.0, 6.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Nakamichi2015
+mappings: ['fm_pd_VEGF_plasma']
+weights: [None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: PMDA2015
+mappings: ['fm_total_lenvatinib_qt']
+weights: [51.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: PMDA2015
+mappings: ['fm_total_lenvatinib_normal', 'fm_unbound_lenvatinib_normal', 'fm_total_lenvatinib_mild', 'fm_unbound_lenvatinib_mild', 'fm_total_lenvatinib_moderate', 'fm_unbound_lenvatinib_moderate', 'fm_total_lenvatinib_severe', 'fm_unbound_lenvatinib_severe']
+weights: [8.0, 8.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shao2024
+mappings: ['fm_lenvatinib_fasted_REF', 'fm_lenvatinib_fed_REF']
+weights: [23.0, 27.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shao2024
+mappings: ['fm_lenvatinib_fasted_TEST', 'fm_lenvatinib_fed_TEST']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2014a
+mappings: ['fm_lenvatinib_alone', 'fm_free_lenvatinib_alone']
+weights: [15.0, 15.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2014a
+mappings: ['fm_lenvatinib_single', 'fm_free_lenvatinib_single', 'fm_lenvatinib_multi', 'fm_free_lenvatinib_multi']
+weights: [15.0, 15.0, 14.0, 14.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015
+mappings: ['fm_lenvatinib_normal', 'fm_free_lenvatinib_normal']
+weights: [8.0, 8.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015
+mappings: ['fm_lenvatinib_mild', 'fm_free_lenvatinib_mild', 'fm_lenvatinib_moderate', 'fm_free_lenvatinib_moderate', 'fm_lenvatinib_severe', 'fm_free_lenvatinib_severe']
+weights: [6.0, 6.0, 6.0, 6.0, 6.0, 6.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015a
+mappings: ['fm_LVN5_lenvatinib']
+weights: [16.0]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015a
+mappings: ['fm_KTZ400_LVN5_lenvatinib']
+weights: [16.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Robinson2016
+mappings: ['fm_SLD_LEN24', 'fm_Tg_LEN24']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Tahara2017
+mappings: ['fm_Tg_LEN24', 'fm_Tg_PBO', 'fm_VEGF_LEN24', 'fm_VEGF_PBO', 'fm_FGF23_LEN24', 'fm_FGF23_PBO']
+weights: [None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Yamada2011
+mappings: ['fm_single_LVN0_5_lenvatinib', 'fm_multiple_LVN0_5_lenvatinib', 'fm_single_LVN1_lenvatinib', 'fm_multiple_LVN1_lenvatinib', 'fm_single_LVN2_lenvatinib', 'fm_multiple_LVN2_lenvatinib', 'fm_single_LVN4_lenvatinib', 'fm_multiple_LVN4_lenvatinib', 'fm_single_LVN6_lenvatinib', 'fm_multiple_LVN6_lenvatinib', 'fm_single_LVN9_lenvatinib', 'fm_multiple_LVN9_lenvatinib', 'fm_single_LVN13_lenvatinib', 'fm_multiple_LVN13_lenvatinib', 'fm_single_LVN16_lenvatinib', 'fm_multiple_LVN16_lenvatinib', 'fm_single_LVN20_lenvatinib', 'fm_multiple_LVN20_lenvatinib']
+weights: [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 4.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 2.0, 1.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+Parameters
+	FitParameter<lag_ref_lvn = 20.0 [1.0 - 60.0]>
+	FitParameter<t50_dis_lvn = 82.87622320816457 [8.317764 - 831.7764]>
+	FitParameter<shape_dis_lvn = 1.5 [0.5 - 4.0]>
+	FitParameter<f_lag_fed_lvn = 6.0 [1.0 - 20.0]>
+	FitParameter<LI__LVN2MX_k = 2.165712200524089 [0.33122317596566525 - 33.122317596566525]>
+	FitParameter<LI__LVN2M2_k = 0.14632867272865535 [0.006624463519313305 - 1.9873390557939916]>
+	FitParameter<ftissue_lvn = 6876.7703606975365 [2.723286215529562 - 13616.431077647809]>
+	FitParameter<Kp_lvn = 0.5991229674165036 [0.05 - 5.0]>
+	FitParameter<f_reabsorbed_lvn = 0.5643101429896937 [0.001 - 0.9596]>
+	FitParameter<f_reabsorbed_lvn_m2 = 0.02944151685109031 [0.001 - 0.9596]>
+	FitParameter<f_reabsorbed_lvn_mx = 0.7056715002609586 [0.001 - 0.9596]>
+	FitParameter<LI__M2EXBI_k = 1.5470087652436477 [0.006624463519313305 - 33.122317596566525]>
+	FitParameter<LI__MXEXBI_k = 0.03862942945316999 [0.0006624463519313306 - 0.6624463519313305]>
+	NoiseFitParameter<sigma_s__Carm_lvn = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Carm_lvn_m2 = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Carm_lvntot = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Aurine_lvn = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Aurine_lvn_m2 = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Aurine_lvntot = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Afeces_lvn = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Afeces_lvn_m2 = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Afeces_lvntot = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Carm_free_uc_lvn = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__Carm_free_lvn = 0.1 [0.001 - 10.0]>
+FitSettings:
+	residual: NORMALIZED
+	parameter_scale: LOG10
+	loss_function: LINEAR
+	weighting_curves: ['MAPPING', 'POINTS']
+	weighting_points: ERROR_WEIGHTING
+	relative_tolerance: 1e-06
+	absolute_tolerance: {'amount': 1e-13, 'concentration': 1e-13, 'other': 1e-06, 'ids': {'PD__ANG2_ratio': 1e-08, 'PD__FGF19_ratio': 1e-08, 'PD__FGF23_ratio': 1e-08, 'PD__VEGF_ratio': 1e-08}, 'relative': None, 'scales': {}}
+	initial_time_step: 0.0
+	data_at_change: before
+	objective: likelihood
+	count_weighting: row
+	error_model: {'kind': 'log', 'bounds': {}, 'start': {}, 'on_nonpositive': 'exclude'}
+Engine: core
+Mappings: 83 (17 training, 66 validation)
+Data
+	experiment_keys: ['Backes2021', 'Backes2021', 'Backes2021', 'Backes2021', 'Backes2021', 'Backes2021', 'Backes2021', 'Backes2021', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Dubbelman2015', 'Hong2015a', 'Hong2015a', 'Hong2015a', 'Hong2015a', 'Hong2015a', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Ikeda2016', 'Kitano2022', 'Kitano2022', 'Li2020a', 'Li2020a', 'Nakamichi2015', 'Nakamichi2015', 'Nakamichi2015', 'Nakamichi2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'PMDA2015', 'Shao2024', 'Shao2024', 'Shumaker2014a', 'Shumaker2014a', 'Shumaker2014a', 'Shumaker2014a', 'Shumaker2014a', 'Shumaker2014a', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015', 'Shumaker2015a', 'Shumaker2015a', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011', 'Yamada2011']
+	mapping_keys: ['fm_LVN_8_D1_lenvatinib', 'fm_LVN_12_D1_lenvatinib', 'fm_LVN_16_D1_lenvatinib', 'fm_LVN_20_D1_lenvatinib', 'fm_LVN_8_D15_lenvatinib', 'fm_LVN_12_D15_lenvatinib', 'fm_LVN_16_D15_lenvatinib', 'fm_LVN_20_D15_lenvatinib', 'fm_lenvatinib_plasma', 'fm_m2_plasma', 'fm_lenvatinib_metabolites_plasma', 'fm_lenvatinib_urine', 'fm_m2_urine', 'fm_lenvatinib_metabolites_urine', 'fm_lenvatinib_feces', 'fm_m2_feces', 'fm_lenvatinib_metabolites_feces', 'fm_LVN8_sched2_single_lenvatinib', 'fm_LVN10_melanoma_single_lenvatinib', 'fm_LVN12_sched2_single_lenvatinib', 'fm_LVN8M_sched2_multi_lenvatinib', 'fm_LVN10M_melanoma_multi_lenvatinib', 'fm_LVN12_CPA_single_lenvatinib', 'fm_LVN8_CPB_single_lenvatinib', 'fm_LVN12_TUMOR_single_lenvatinib', 'fm_LVN25_TUMOR_single_lenvatinib', 'fm_LVN12M_CPA_multi_lenvatinib', 'fm_LVN8M_CPB_multi_lenvatinib', 'fm_LVN12M_TUMOR_multi_lenvatinib', 'fm_LVN25M_TUMOR_multi_lenvatinib', 'fm_LVN20_D1_lenvatinib', 'fm_LVN20M_D15_lenvatinib', 'fm_lenvatinib_CC', 'fm_lenvatinib_CT_TT', 'fm_LVN_20_D1_lenvatinib', 'fm_LVN_24_D1_lenvatinib', 'fm_LVN_20_D15_lenvatinib', 'fm_LVN_24_D15_lenvatinib', 'fm_total_lenvatinib_qt', 'fm_total_lenvatinib_normal', 'fm_unbound_lenvatinib_normal', 'fm_total_lenvatinib_mild', 'fm_unbound_lenvatinib_mild', 'fm_total_lenvatinib_moderate', 'fm_unbound_lenvatinib_moderate', 'fm_total_lenvatinib_severe', 'fm_unbound_lenvatinib_severe', 'fm_lenvatinib_fasted_REF', 'fm_lenvatinib_fed_REF', 'fm_lenvatinib_alone', 'fm_free_lenvatinib_alone', 'fm_lenvatinib_single', 'fm_free_lenvatinib_single', 'fm_lenvatinib_multi', 'fm_free_lenvatinib_multi', 'fm_lenvatinib_normal', 'fm_free_lenvatinib_normal', 'fm_lenvatinib_mild', 'fm_free_lenvatinib_mild', 'fm_lenvatinib_moderate', 'fm_free_lenvatinib_moderate', 'fm_lenvatinib_severe', 'fm_free_lenvatinib_severe', 'fm_LVN5_lenvatinib', 'fm_KTZ400_LVN5_lenvatinib', 'fm_single_LVN0_5_lenvatinib', 'fm_multiple_LVN0_5_lenvatinib', 'fm_single_LVN1_lenvatinib', 'fm_multiple_LVN1_lenvatinib', 'fm_single_LVN2_lenvatinib', 'fm_multiple_LVN2_lenvatinib', 'fm_single_LVN4_lenvatinib', 'fm_multiple_LVN4_lenvatinib', 'fm_single_LVN6_lenvatinib', 'fm_multiple_LVN6_lenvatinib', 'fm_single_LVN9_lenvatinib', 'fm_multiple_LVN9_lenvatinib', 'fm_single_LVN13_lenvatinib', 'fm_multiple_LVN13_lenvatinib', 'fm_single_LVN16_lenvatinib', 'fm_multiple_LVN16_lenvatinib', 'fm_single_LVN20_lenvatinib', 'fm_multiple_LVN20_lenvatinib']
+	xid_observable: ['time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time']
+	yid_observable: ['Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn_m2', 'Carm_lvntot', 'Aurine_lvn', 'Aurine_lvn_m2', 'Aurine_lvntot', 'Afeces_lvn', 'Afeces_lvn_m2', 'Afeces_lvntot', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_free_lvn', 'Carm_lvn', 'Carm_free_lvn', 'Carm_lvn', 'Carm_free_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_free_uc_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn', 'Carm_lvn']
+	x_references: [array([ 60., 120., 240., 420.]), array([ 60., 120., 240., 420.]), array([ 60., 120., 240., 420.]), array([ 60., 120., 240., 420.]), array([20160., 20220., 20280., 20400., 20580.]), array([20160., 20220., 20280., 20400., 20580.]), array([20160., 20220., 20280., 20400., 20580.]), array([20160., 20220., 20280., 20400., 20580.]), array([   15.,    30.,    60.,   120.,   240.,   360.,   480.,   720.,
+        1440.,  2880.,  4320.,  5760.,  7200.,  8640., 10080.]), array([ 30.,  60., 120., 240., 360., 480.]), array([  15.,   30.,   60.,  120.,  240.,  360.,  480.,  720., 1440.,
+       2880., 4320.]), array([  360.,   720.,  1080.,  1440.,  1800.,  2160.,  2520.,  2880.,
+        4320.,  5760.,  7200.,  8640., 10080.]), array([  360.,   720.,  1080.,  1440.,  1800.,  2160.,  2520.,  2880.,
+        4320.,  5760.,  7200.,  8640., 10080.]), array([ 1440.,  2880.,  4320.,  5760.,  7200.,  8640., 10080.]), array([ 1440.,  2880.,  4320.,  5760.,  7200.,  8640., 10080., 11520.,
+       12960., 14400.]), array([ 1440.,  2880.,  4320.,  5760.,  7200.,  8640., 10080., 11520.,
+       12960., 14400.]), array([ 1440.,  2880.,  4320.,  5760.,  7200.,  8640., 10080., 11520.,
+       12960., 14400.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  360.,
+       1440.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  360.,
+       1440.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  240.,  360.,
+       1440.]), array([40320., 40335., 40350., 40380., 40410., 40440., 40470., 40500.,
+       40560., 40680., 41760.]), array([40320., 40380., 40410., 40440., 40470., 40500., 40560., 40680.,
+       41760.]), array([  30.,   60.,  120.,  240.,  360.,  480., 1440.]), array([  30.,   60.,  120.,  240.,  360.,  480., 1440.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  300.,  480.,
+       1440.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  300.,  480.,
+       1440.]), array([20160., 20190., 20220., 20280., 20400., 20520., 20640., 21600.]), array([20160., 20190., 20220., 20280., 20400., 20520., 20640., 21600.]), array([20160., 20190., 20220., 20250., 20280., 20310., 20340., 20460.,
+       20640., 21600.]), array([20175., 20190., 20220., 20250., 20280., 20310., 20340., 20460.,
+       20640., 21600.]), array([  60.,  120.,  240.,  480., 1440.]), array([20160., 20220., 20280., 20400., 20640., 21600.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        300.,  360.,  480.,  600.,  900., 1440., 2160., 2880., 4320.,
+       5760., 7200.]), array([  15.,   30.,   60.,   90.,  120.,  150.,  180.,  210.,  240.,
+        300.,  360.,  480.,  600.,  900., 1440., 2160., 2880., 4320.,
+       5760., 7200.]), array([  60.,  120.,  240.,  480., 1440.]), array([  60.,  120.,  240.,  480., 1440.]), array([20160., 20220., 20280., 20400., 20640., 21600.]), array([20160., 20220., 20280., 20400., 20640., 21600.]), array([  30.,   60.,  120.,  180.,  240.,  300.,  360.,  480.,  720.,
+       1440., 2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  19.8,   40.2,   60. ,   79.8,  100.2,  120. ,  150. ,  180. ,
+        210. ,  240. ,  300. ,  420. ,  720. , 1440. , 2880. , 4320. ,
+       5760. ]), array([  60.,  120.,  180.,  210.,  240.,  270.,  300.,  330.,  360.,
+        420.,  480.,  540.,  600.,  720., 1440., 2880., 4320., 5760.]), array([ 120.,  180.,  240.,  480.,  720.,  960., 1440., 2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720., 1440., 2880.,
+       4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720., 1440., 2880.,
+       4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760., 7200.]), array([  30.,   60.,  120.,  180.,  240.,  480.,  720.,  960., 1440.,
+       2880., 4320., 5760., 7200.]), array([   60.,   180.,   300.,   480.,   720.,  1440.,  2880.,  5760.,
+       10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([  60.,  180.,  360.,  480.,  720., 1440., 2880., 5760.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   360.,   480.,   720.,  1440.,  2880.,  5760.,
+       10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   300.,   360.,   480.,   720.,  1440.,  2880.,
+        5760., 10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   300.,   360.,   480.,   720.,  1440.,  2880.,
+        5760., 10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   300.,   360.,   480.,   720.,  1440.,  2880.,
+        5760., 10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   360.,   480.,   720.,  1440.,  2880.,  5760.,
+       10080.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([  60.,  180.,  300.,  480.,  720., 1440., 2880., 5760.]), array([  0.,  60., 180., 300., 360., 480., 720.]), array([   60.,   180.,   300.,   360.,   480.,   720.,  1440.,  2880.,
+        5760., 10080.]), array([  0.,  60., 180., 300., 360., 480., 720.])]
+	y_references: [array([5.40570057e-05, 1.16140034e-04, 1.78940061e-04, 1.67427470e-04]), array([6.87931390e-06, 6.17466952e-05, 3.25563253e-04, 3.25563253e-04]), array([5.77740552e-05, 1.91244277e-04, 4.10883226e-04, 3.47949523e-04]), array([3.28280803e-05, 2.04394551e-04, 3.25563253e-04, 2.66681433e-04]), array([3.72105321e-05, 5.32642852e-05, 1.17672032e-04, 2.29758344e-04,
+       2.56855903e-04]), array([7.30902752e-05, 1.15220402e-04, 2.54537508e-04, 4.00031546e-04,
+       4.06108828e-04]), array([5.34273261e-05, 1.61482790e-04, 3.48239029e-04, 4.40533620e-04,
+       3.68771724e-04]), array([8.24575386e-05, 1.18032224e-04, 2.67112490e-04, 2.92394087e-04,
+       2.69554575e-04]), array([2.85339456e-04, 8.15489856e-04, 1.00220213e-03, 9.91425760e-04,
+       6.70945978e-04, 4.69474769e-04, 3.48826313e-04, 1.70711709e-04,
+       5.79581127e-05, 1.56233894e-05, 7.52002999e-06, 4.22152462e-06,
+       2.95413016e-06, 1.98285152e-06, 1.07107717e-06]), array([1.04255989e-06, 1.36860209e-06, 1.42237725e-06, 1.16706635e-06,
+       1.07162755e-06, 6.73400673e-07]), array([3.13451717e-04, 8.63983507e-04, 1.12495900e-03, 1.08536757e-03,
+       8.19940964e-04, 6.17766949e-04, 4.73223071e-04, 3.14154524e-04,
+       1.57194396e-04, 5.27807712e-05, 2.09061519e-05]), array([0.00017858, 0.00033706, 0.00038137, 0.00043918, 0.00045496,
+       0.00046306, 0.0004713 , 0.0004713 , 0.00047969, 0.00048823,
+       0.00048823, 0.00049692, 0.00049692]), array([5.10246680e-05, 6.08707342e-05, 6.53220614e-05, 7.93142221e-05,
+       8.21630854e-05, 8.36256632e-05, 8.51142761e-05, 8.51142761e-05,
+       8.51142761e-05, 8.51142761e-05, 8.51142761e-05, 8.51142761e-05,
+       8.51142761e-05]), array([0.00926707, 0.01188465, 0.01290304, 0.01341642, 0.0138458 ,
+       0.0140225 , 0.01419937]), array([0.00077702, 0.00105196, 0.00119421, 0.00119758, 0.00120602,
+       0.00121108, 0.00120939, 0.0012077 , 0.00120602, 0.00120433]), array([0.0016575 , 0.00220119, 0.00278986, 0.00289163, 0.00293155,
+       0.00295629, 0.00296416, 0.00296416, 0.00296416, 0.00297259]), array([0.0108661 , 0.02131152, 0.03116742, 0.03344851, 0.0346354 ,
+       0.03556962, 0.03574649, 0.0359232 , 0.0360159 , 0.03610826]), array([5.15686141e-05, 1.26158931e-04, 2.71656092e-04, 3.25066442e-04,
+       2.94677795e-04, 2.93756927e-04, 2.92836059e-04, 2.56001334e-04,
+       1.95224039e-04, 3.95973287e-05]), array([1.01295492e-05, 6.99859763e-05, 1.85094490e-04, 3.00203004e-04,
+       3.37037728e-04, 3.48088145e-04, 3.35195992e-04, 2.60605675e-04,
+       1.80490149e-04, 5.34103503e-05]), array([1.00374624e-04, 2.83627378e-04, 5.26736558e-04, 5.19369613e-04,
+       4.57671450e-04, 4.10707177e-04, 3.62822035e-04, 3.36116860e-04,
+       2.85469114e-04, 3.49929881e-05]), array([1.12558860e-04, 8.01155255e-05, 9.76120196e-05, 2.09037061e-04,
+       2.65210015e-04, 2.90073454e-04, 3.49929881e-04, 3.37037728e-04,
+       3.04807344e-04, 2.46792653e-04, 4.60434054e-05]), array([1.17837230e-04, 2.02590984e-04, 3.14016025e-04, 3.97815023e-04,
+       4.23599330e-04, 4.19915858e-04, 3.74793320e-04, 3.03886476e-04,
+       7.36694487e-05]), array([2.05326884e-04, 4.52958227e-04, 4.59902830e-04, 3.83151851e-04,
+       3.04966394e-04, 2.39070017e-04, 5.98692099e-05]), array([2.02226417e-04, 2.50235488e-04, 2.95825853e-04, 2.18211450e-04,
+       1.71060865e-04, 1.46916769e-04, 4.41616139e-05]), array([2.43969584e-05, 1.53778336e-04, 4.26212747e-04, 4.46118489e-04,
+       4.13438175e-04, 5.19432977e-04, 4.26212747e-04, 3.24103487e-04,
+       1.73683512e-04, 3.30745753e-05]), array([6.46015851e-05, 3.94990624e-04, 1.11154230e-03, 1.21779327e-03,
+       1.21779327e-03, 1.23646407e-03, 1.18129322e-03, 7.59849804e-04,
+       4.26212747e-04, 7.99381674e-05]), array([0.00014013, 0.00041969, 0.00068451, 0.00077069, 0.00065474,
+       0.00049402, 0.00037833, 0.00011054]), array([9.11681822e-05, 2.21875521e-04, 3.36021372e-04, 4.13519178e-04,
+       3.26205564e-04, 2.57328016e-04, 2.21875521e-04, 7.63115151e-05]), array([5.34667318e-05, 2.35429274e-04, 5.48041255e-04, 6.35610312e-04,
+       6.26257827e-04, 5.81519557e-04, 5.24203538e-04, 3.67276812e-04,
+       2.06025297e-04, 5.50755921e-05]), array([8.85049903e-05, 1.62523534e-04, 6.74437963e-04, 1.08380361e-03,
+       1.23848430e-03, 1.33376509e-03, 1.33376509e-03, 1.03666226e-03,
+       5.56225661e-04, 1.12194625e-04]), array([2.55981327e-04, 6.36353192e-04, 7.26770134e-04, 5.13690301e-04,
+       8.29270255e-05]), array([0.00014512, 0.00025598, 0.00080221, 0.00078896, 0.00072101,
+       0.00017966]), array([1.00760794e-06, 7.05325561e-06, 5.23956131e-05, 8.06086355e-05,
+       8.46390673e-05, 9.32037348e-05, 9.82417745e-05, 9.87455785e-05,
+       9.92493825e-05, 8.71580871e-05, 7.55705958e-05, 5.69298488e-05,
+       4.98765932e-05, 2.82130224e-05, 1.66255311e-05, 9.06847149e-06,
+       5.03803972e-06, 2.51901986e-06, 1.51141192e-06, 1.51141192e-06]), array([5.03803972e-07, 2.51901986e-06, 3.32510621e-05, 4.63499654e-05,
+       5.08842012e-05, 5.34032210e-05, 7.00287521e-05, 8.56466752e-05,
+       1.08317854e-04, 1.16882521e-04, 1.01264598e-04, 8.61504792e-05,
+       7.30515759e-05, 4.18157297e-05, 2.46863946e-05, 1.20912953e-05,
+       7.55705958e-06, 4.03043178e-06, 2.51901986e-06, 2.01521589e-06]), array([4.96194433e-04, 7.07687142e-04, 5.45000443e-04, 2.84701724e-04,
+       5.69403447e-05]), array([4.06716748e-04, 9.59851526e-04, 6.91418472e-04, 3.82313743e-04,
+       6.50746797e-05]), array([1.37924516e-04, 5.02687672e-04, 9.56668506e-04, 7.45090422e-04,
+       4.35408766e-04, 8.92728710e-05]), array([0.00020283, 0.0008191 , 0.00116764, 0.00086676, 0.0004922 ,
+       0.00012981]), array([4.38551281e-05, 4.39722626e-04, 7.70275969e-04, 9.17162536e-04,
+       8.29545987e-04, 6.55015696e-04, 5.07660591e-04, 3.78578457e-04,
+       2.12809821e-04, 6.50096050e-05, 1.42294898e-05, 6.18001218e-06,
+       3.24228084e-06]), array([7.63950710e-05, 5.04615096e-04, 6.74928548e-04, 6.71883053e-04,
+       6.52673008e-04, 2.91196177e-04, 1.63847632e-04, 1.00126505e-04,
+       5.06957785e-05, 1.54664293e-05, 7.29278920e-06]), array([7.15925596e-06, 3.83966640e-05, 5.20545378e-05, 5.06020709e-05,
+       4.18169892e-05, 2.32652392e-05, 1.13878086e-05, 7.15925596e-06,
+       3.41563979e-06, 9.76198285e-07, 4.87982008e-07]), array([1.35290259e-04, 5.87546268e-04, 6.65557794e-04, 6.35102844e-04,
+       5.69976105e-04, 2.57930000e-04, 1.57475519e-04, 1.01719533e-04,
+       6.02539474e-05, 1.22827156e-05, 7.29278920e-06]), array([9.27236096e-06, 4.06690718e-05, 3.98491309e-05, 3.67567821e-05,
+       2.92836059e-05, 9.92362836e-06, 5.53108748e-06, 3.41563979e-06,
+       2.11497915e-06, 6.50798857e-07]), array([4.93135923e-05, 3.00801199e-04, 4.91964579e-04, 5.34835778e-04,
+       4.96649955e-04, 2.53010355e-04, 1.63847632e-04, 1.08091646e-04,
+       6.82190882e-05, 1.38710584e-05, 7.29278920e-06]), array([4.23089538e-06, 2.81356885e-05, 4.37614206e-05, 3.95211545e-05,
+       3.65927939e-05, 1.98472567e-05, 1.10621750e-05, 7.32090147e-06,
+       4.23089538e-06, 9.76198285e-07, 4.87982008e-07]), array([1.09825235e-04, 3.50231926e-04, 5.20545378e-04, 6.40022490e-04,
+       6.38382608e-04, 3.88417748e-04, 2.49730591e-04, 1.63824205e-04,
+       9.20910837e-05, 1.70594574e-05, 7.29278920e-06]), array([1.10621750e-05, 2.73391744e-05, 4.47453498e-05, 6.78442581e-05,
+       6.80082463e-05, 3.98491309e-05, 2.34268847e-05, 1.35032563e-05,
+       6.66963407e-06, 1.30159771e-06, 6.50798857e-07]), array([2.71751862e-07, 1.69158253e-05, 6.30571157e-05, 9.02849917e-05,
+       1.13500931e-04, 1.14078087e-04, 1.20674823e-04, 1.17814852e-04,
+       1.16388386e-04, 1.10949648e-04, 8.97554295e-05, 6.71407776e-05,
+       3.82571818e-05, 1.74805799e-05, 6.60114362e-06, 3.44375205e-06,
+       2.08499274e-06]), array([1.66565150e-06, 9.62175621e-06, 5.35471650e-05, 7.82290614e-05,
+       9.83092483e-05, 1.15879412e-04, 1.05002644e-04, 9.45442132e-05,
+       8.82691548e-05, 7.53007008e-05, 6.94439796e-05, 6.44239329e-05,
+       6.40055957e-05, 5.31288278e-05, 1.96618497e-05, 6.36712967e-06,
+       3.09234878e-06, 1.80387012e-06]), array([6.43223713e-04, 5.85672117e-04, 5.72130565e-04, 2.36977157e-04,
+       1.35415518e-04, 8.80200870e-05, 5.07808194e-05, 1.35415518e-05,
+       6.77077592e-06]), array([1.75180265e-06, 7.63285442e-06, 1.24503117e-05, 1.25754405e-05,
+       1.10113310e-05, 8.13336946e-06, 3.81642721e-06, 2.50257522e-06,
+       1.25128761e-06, 3.12821902e-07, 6.25643805e-08]), array([9.47908629e-05, 4.80725091e-04, 8.15878499e-04, 7.75253843e-04,
+       6.97389920e-04, 3.14841080e-04, 1.99737890e-04, 1.25259355e-04,
+       6.43223713e-05, 1.69269398e-05, 1.01561639e-05]), array([2.37744646e-06, 1.05108159e-05, 1.57036595e-05, 1.57036595e-05,
+       1.26380049e-05, 1.01979940e-05, 5.88105177e-06, 3.31591217e-06,
+       1.75180265e-06, 3.75386283e-07, 6.25643805e-08]), array([6.43223713e-05, 3.28382632e-04, 6.09369833e-04, 5.82286729e-04,
+       5.14578970e-04, 2.13279442e-04, 1.11717803e-04, 6.43223713e-05,
+       3.04684917e-05, 1.35415518e-05, 6.77077592e-06]), array([1.56410951e-06, 8.13336946e-06, 1.28882624e-05, 1.18872323e-05,
+       1.07610734e-05, 7.75798318e-06, 3.62873407e-06, 2.25231770e-06,
+       9.38465707e-07, 2.50257522e-07, 1.25128761e-07]), array([1.18480796e-05, 2.09495590e-04, 2.54733712e-04, 2.41269985e-04,
+       2.16496728e-04, 9.58617351e-05, 5.27778092e-05, 2.26190611e-05,
+       6.46258888e-06, 2.69274537e-06, 1.61564722e-06]), array([1.69505104e-06, 1.46477996e-05, 1.71424030e-05, 1.41680681e-05,
+       1.38162651e-05, 6.26849065e-06, 3.32613789e-06, 1.21531962e-06,
+       4.47749332e-07, 1.91892571e-07, 6.39641903e-08]), array([5.38549073e-06, 1.50255191e-04, 2.28883356e-04, 2.29960454e-04,
+       2.26190611e-04, 1.13095305e-04, 7.32426740e-05, 4.84694166e-05,
+       3.66213370e-05, 1.13095305e-05, 5.38549073e-06, 2.69274537e-06]), array([9.59462854e-08, 4.41352913e-06, 6.68425789e-06, 5.62884875e-06,
+       7.99552379e-06, 4.70136799e-06, 3.00631694e-06, 1.75901523e-06,
+       1.21531962e-06, 3.51803047e-07, 1.59910476e-07, 9.59462854e-08]), array([9.69388332e-05, 1.80952489e-04, 2.19728022e-04, 2.12188335e-04,
+       2.18650924e-04, 1.08786913e-04, 7.10884777e-05, 4.84694166e-05,
+       3.50056898e-05, 8.07823610e-06, 3.76984351e-06, 1.61564722e-06]), array([7.10002512e-06, 1.53833878e-05, 1.69824925e-05, 1.46158175e-05,
+       1.78779912e-05, 9.05093293e-06, 5.82074132e-06, 4.15767237e-06,
+       2.55856761e-06, 5.75677713e-07, 2.55856761e-07, 1.27928381e-07]), array([9.64002841e-05, 1.17403698e-04, 1.26559032e-04, 1.28713229e-04,
+       1.26559032e-04, 5.54705546e-05, 4.03911805e-05, 3.50056898e-05,
+       2.90816500e-05, 1.02324324e-05, 4.30839259e-06, 2.69274537e-06]), array([9.24282550e-06, 1.32405874e-05, 1.36883367e-05, 1.32405874e-05,
+       1.26009455e-05, 6.07659808e-06, 4.57343961e-06, 3.58199466e-06,
+       2.43063923e-06, 8.95498664e-07, 4.47749332e-07, 2.87838856e-07]), array([3.95355029e-06, 3.95355029e-05, 8.57730599e-05, 1.01409391e-04,
+       9.52369435e-05, 4.77315403e-05, 3.14041662e-05, 2.20009692e-05,
+       1.41753151e-05, 5.29980627e-06, 2.82834720e-06, 1.50940383e-06,
+       8.22562839e-07]), array([2.34268847e-06, 4.87412158e-05, 1.12598530e-04, 1.19896208e-04,
+       1.10266049e-04, 5.41191421e-05, 3.56067817e-05, 2.44284751e-05,
+       1.57393672e-05, 6.13615552e-06, 3.34395169e-06, 1.74759910e-06,
+       1.05745037e-06]), array([3.00332662e-06, 5.86609193e-06, 5.60605351e-06, 4.76268566e-06,
+       3.94977276e-06, 3.10406222e-06, 1.92287870e-06, 7.98856768e-07,
+       2.86510800e-07]), array([2.09951741e-05, 3.31958956e-05, 3.65225132e-05, 2.63083915e-05,
+       2.29864593e-05, 1.93295226e-05, 1.68650143e-05]), array([2.40828375e-06, 1.21866654e-05, 1.10340627e-05, 9.46914679e-06,
+       7.29981727e-06, 5.20076840e-06, 2.61912571e-06, 9.06854706e-07]), array([2.82293961e-05, 5.54982898e-05, 5.32024551e-05, 4.13250246e-05,
+       3.76235768e-05, 3.22119665e-05, 2.17635759e-05]), array([3.58899873e-05, 4.22152462e-05, 3.16731481e-05, 2.34737385e-05,
+       1.77622640e-05, 1.21585532e-05, 5.59902544e-06, 2.03040810e-06,
+       6.61106686e-07]), array([6.03945087e-05, 1.57616080e-04, 1.36414750e-04, 9.85334770e-05,
+       8.88816005e-05, 6.88281872e-05, 4.63852317e-05]), array([1.68486155e-04, 1.14206063e-04, 8.81319402e-05, 6.96715551e-05,
+       5.14922926e-05, 3.37581408e-05, 1.80925830e-05, 7.26936232e-06,
+       2.14871386e-06, 5.47252026e-07]), array([1.22499180e-04, 2.81591154e-04, 3.23056740e-04, 2.10420278e-04,
+       1.80410439e-04, 1.50213185e-04, 9.58159584e-05]), array([1.37140983e-04, 2.03837324e-04, 1.92194162e-04, 1.28683878e-04,
+       9.18099611e-05, 5.71147449e-05, 2.20048728e-05, 7.76366959e-06,
+       2.37548611e-06, 6.06990582e-07]), array([0.00016368, 0.00030923, 0.00030666, 0.00023802, 0.00025278,
+       0.00020203, 0.00011498]), array([2.97287167e-04, 3.75767230e-04, 2.32605538e-04, 2.00089022e-04,
+       1.52673008e-04, 8.56018367e-05, 3.18605632e-05, 9.22550719e-06,
+       2.38954224e-06, 5.28744788e-07]), array([0.00028065, 0.00090006, 0.00063463, 0.00044488, 0.00039896,
+       0.0002762 , 0.00016596]), array([5.11877431e-04, 6.34634306e-04, 4.11376095e-04, 2.51839010e-04,
+       1.53703790e-04, 4.91730310e-05, 1.10645176e-05, 2.53478892e-06,
+       5.58731200e-07]), array([0.00037132, 0.00096542, 0.00121632, 0.00092794, 0.00075036,
+       0.0005257 , 0.00036007]), array([1.12847304e-03, 8.12210092e-04, 5.51468866e-04, 3.11811835e-04,
+       1.68415874e-04, 5.35070046e-05, 9.35435506e-06, 1.56210467e-06]), array([0.00049056, 0.00128918, 0.00148175, 0.00086   , 0.00081315,
+       0.00057044, 0.00034906]), array([5.94574334e-04, 1.24607600e-03, 9.15991191e-04, 6.37914070e-04,
+       4.00833997e-04, 2.32324415e-04, 6.28777585e-05, 1.55226538e-05,
+       4.06690718e-06, 1.33720658e-06]), array([0.00029354, 0.00063791, 0.00091131, 0.00060395, 0.00049407,
+       0.0003261 , 0.00019629])]
+	y_errors: [array([2.65062826e-05, 6.28000269e-05, 5.45299194e-05, 3.69670811e-05]), array([3.71982926e-06, 1.36333368e-05, 7.18826079e-05, 1.92999649e-04]), array([2.27892331e-05, 8.44534674e-05, 7.43165346e-05, 1.70613379e-04]), array([4.77352080e-05, 8.06243400e-05, 1.59636507e-04, 1.05193678e-04]), array([7.91636927e-06, 1.61772557e-05, 4.72467475e-05, 4.88705671e-05,
+       4.72241836e-05]), array([3.18500506e-05, 2.45173550e-05, 9.37015204e-05, 1.09072188e-04,
+       1.10729214e-04]), array([9.82072102e-06, 9.38338520e-05, 1.51732767e-04, 1.62171266e-04,
+       1.48066318e-04]), array([2.24827873e-05, 3.58483637e-05, 5.68269518e-05, 1.07637459e-04,
+       5.73464940e-05]), array([2.60506958e-04, 4.26369301e-04, 4.03176686e-04, 3.42501054e-04,
+       3.09469147e-04, 2.45279483e-04, 2.09202080e-04, 9.94002718e-05,
+       3.37581408e-05, 8.55315560e-06, 4.24963688e-06, 2.66363679e-06,
+       1.98425713e-06, 1.38593450e-06, 1.19125709e-06]), array([4.03313713e-07, 4.88336603e-07, 4.14214083e-07, 4.25114454e-07,
+       3.46874016e-07, 5.79899717e-07]), array([3.02675350e-04, 3.08297803e-04, 3.31724687e-04, 3.23993815e-04,
+       3.23525278e-04, 2.85105187e-04, 2.10841962e-04, 1.37515813e-04,
+       5.72787331e-05, 3.03143888e-05, 2.29021225e-05]), array([0.00013001, 0.00020569, 0.00025479, 0.00029342, 0.00030396,
+       0.00032312, 0.00031488, 0.00032887, 0.00050917, 0.00051824,
+       0.00053615, 0.00052746, 0.00052746]), array([5.41609670e-05, 5.60612837e-05, 5.79662631e-05, 5.29898744e-05,
+       5.48932015e-05, 5.34306237e-05, 5.19420107e-05, 5.19420107e-05,
+       5.19420107e-05, 5.19420107e-05, 5.19420107e-05, 5.19420107e-05,
+       5.19420107e-05]), array([0.00412408, 0.00218838, 0.00235672, 0.00235689, 0.00227255,
+       0.00227255, 0.00227255]), array([0.00041719, 0.00060554, 0.00079389, 0.00079108, 0.00078208,
+       0.00077702, 0.00077871, 0.00078096, 0.00078265, 0.00078433]), array([0.00101991, 0.00101879, 0.00143991, 0.00145622, 0.00145228,
+       0.00145228, 0.00145622, 0.00145622, 0.00145622, 0.00144778]), array([0.00252505, 0.00538678, 0.00816434, 0.0061443 , 0.0045451 ,
+       0.00420842, 0.00420825, 0.00412425, 0.00395592, 0.00387192]), None, None, None, None, None, array([2.20885862e-04, 3.42379428e-04, 1.92699261e-04, 4.95954462e-05,
+       2.91513664e-05, 2.28524120e-05, 5.72282490e-06]), array([2.17550452e-04, 1.27130711e-04, 1.64076977e-04, 6.01469987e-05,
+       4.71505854e-05, 3.76656407e-05, 2.14304209e-05]), array([5.67667940e-05, 5.46965511e-05, 2.46553694e-04, 1.49544866e-04,
+       2.29309525e-04, 2.17642389e-04, 1.69450608e-04, 8.93346887e-05,
+       1.08988973e-05, 6.62532630e-06]), array([1.03876235e-04, 4.00347031e-04, 7.24943896e-04, 6.18692920e-04,
+       5.90961700e-04, 4.91584520e-04, 3.72168095e-04, 3.18377027e-04,
+       1.87855644e-04, 5.21353857e-05]), array([4.31611974e-04, 2.75037744e-04, 2.22678191e-04, 4.31611974e-04,
+       8.24352594e-05, 6.22007201e-05, 6.70041196e-05, 5.19797611e-05]), array([1.10684360e-04, 1.09201571e-04, 1.09311237e-04, 1.10684360e-04,
+       6.35071579e-05, 4.11172910e-05, 4.71542719e-05, 1.43015737e-05]), array([5.40926461e-04, 1.00592098e-04, 3.59146903e-04, 3.85798307e-04,
+       5.40926461e-04, 4.47382693e-05, 4.87594351e-05, 3.41627032e-05,
+       1.58502239e-05, 6.93434928e-06]), array([4.40316742e-04, 3.74833816e-05, 2.32750196e-04, 4.40316742e-04,
+       3.78740281e-04, 4.07878054e-04, 3.07610995e-04, 3.17021180e-04,
+       2.03128110e-04, 4.79375081e-05]), array([2.62602247e-04, 7.04879716e-04, 3.59340098e-04, 2.28049320e-04,
+       4.14635127e-05]), array([6.91058546e-05, 4.56098640e-04, 9.19107866e-04, 6.28873622e-04,
+       2.97155175e-04, 5.52846836e-05]), array([5.84412607e-05, 5.84412607e-05, 5.84412607e-05, 5.84412607e-05,
+       5.23956131e-05, 4.88689853e-05, 3.98005138e-05, 2.72054145e-05,
+       1.91445509e-05, 2.61978065e-05, 2.41825907e-05, 2.01521589e-05,
+       1.96483549e-05, 1.20912953e-05, 5.54184369e-06, 3.02282383e-06,
+       5.84412607e-05, 5.84412607e-05, 5.84412607e-05, 5.84412607e-05]), array([5.49146329e-05, 5.49146329e-05, 5.49146329e-05, 5.49146329e-05,
+       5.49146329e-05, 5.49146329e-05, 5.39070250e-05, 5.49146329e-05,
+       3.82891019e-05, 3.77852979e-05, 3.47624741e-05, 2.72054145e-05,
+       2.16635708e-05, 1.00760794e-05, 7.05325561e-06, 4.53423575e-06,
+       4.03043178e-06, 5.49146329e-05, 5.49146329e-05, 5.49146329e-05]), array([3.39824617e-04, 1.61143482e-04, 7.29554770e-05, 4.25309514e-05,
+       2.41917235e-05]), array([3.31943820e-04, 4.03884715e-04, 1.78046859e-04, 3.41642068e-05,
+       4.03970090e-05]), array([1.70377343e-04, 4.70565996e-04, 6.40970935e-04, 3.73207514e-04,
+       1.94744560e-04, 9.73308859e-05]), array([1.05471689e-04, 6.57169752e-04, 5.02991227e-04, 2.92103041e-04,
+       1.70432535e-04, 5.67924477e-05]), array([6.69071827e-05, 3.24462353e-04, 4.09970482e-04, 4.71817458e-04,
+       4.09033407e-04, 3.06189383e-04, 2.29349201e-04, 1.73124678e-04,
+       9.24424870e-05, 2.85339456e-05, 5.96448484e-06, 2.60038420e-06,
+       1.38921426e-06]), None, None, None, None, None, None, None, None, array([4.21683924e-07, 2.52178858e-05, 6.13253133e-05, 6.30443794e-05,
+       6.24715808e-05, 5.04354365e-05, 4.04059307e-05, 3.26689600e-05,
+       3.38148924e-05, 2.83697864e-05, 2.14925163e-05, 1.66205441e-05,
+       1.00295058e-05, 5.44477080e-06, 2.58305620e-06, 1.66330881e-06,
+       1.12449047e-06]), array([6.37211264e-06, 1.96618497e-05, 4.35070716e-05, 4.89454555e-05,
+       5.39655022e-05, 5.02004672e-05, 4.47620833e-05, 3.89053621e-05,
+       3.55586643e-05, 2.88652686e-05, 2.42635591e-05, 1.71518263e-05,
+       1.58968146e-05, 1.79885007e-05, 5.43838395e-06, 2.21465380e-06,
+       1.27676522e-06, 9.25361945e-07]), array([2.84372589e-04, 1.52342458e-04, 9.14054750e-05, 4.73954315e-05,
+       3.72392676e-05, 2.36977157e-05, 1.69269398e-05, 2.84372589e-04,
+       2.84372589e-04]), array([3.12821902e-07, 4.37950663e-07, 5.63079424e-07, 3.87899159e-06,
+       2.56513960e-06, 2.62770398e-06, 1.37641637e-06, 1.75180265e-06,
+       8.13336946e-07, 3.87899159e-06, 3.87899159e-06]), array([8.12493111e-05, 3.28382632e-04, 3.01299529e-04, 2.84372589e-04,
+       2.03123278e-04, 7.44785352e-05, 5.75515953e-05, 3.38538796e-05,
+       2.03123278e-05, 3.28382632e-04, 3.28382632e-04]), array([1.31385199e-06, 6.50669557e-06, 4.50463539e-06, 4.50463539e-06,
+       3.44104093e-06, 2.87796150e-06, 2.81539712e-06, 1.81436703e-06,
+       9.38465707e-07, 6.50669557e-06, 6.50669557e-06]), array([9.81762509e-05, 4.06246555e-05, 1.28644743e-04, 8.12493111e-05,
+       2.33591769e-04, 7.44785352e-05, 1.69269398e-05, 1.69269398e-05,
+       2.36977157e-05, 2.33591769e-04, 2.33591769e-04]), array([2.18975332e-06, 4.25437787e-06, 4.06668473e-06, 8.32106260e-06,
+       5.31797234e-06, 3.00309026e-06, 1.56410951e-06, 2.00206018e-06,
+       8.13336946e-07, 8.32106260e-06, 8.32106260e-06]), None, None, None, None, None, None, None, None, array([9.24928661e-06, 4.26149779e-05, 2.75574437e-05, 4.03090080e-05,
+       2.31870070e-05, 1.53353423e-05, 1.00896312e-05, 5.35649936e-06,
+       3.45121461e-06, 1.70273875e-06, 1.12423384e-06, 7.12610757e-07,
+       5.64972825e-07]), array([1.94263494e-06, 4.04178319e-05, 6.02733182e-05, 3.10826058e-05,
+       2.85860260e-05, 1.40301681e-05, 9.23091376e-06, 4.17764924e-06,
+       4.08036712e-06, 1.59077344e-06, 1.16818508e-06, 7.71294602e-07,
+       5.66046845e-07]), array([8.43367849e-07, 1.19711381e-06, 1.08466476e-06, 9.74558403e-07,
+       8.08227522e-07, 6.32525887e-07, 7.00932390e-07, 3.76235768e-07,
+       7.37946868e-08]), array([7.81989411e-06, 8.45710537e-06, 7.94171391e-06, 5.10706086e-06,
+       8.12444361e-06, 5.33898702e-06, 6.93670056e-06]), array([2.14590264e-06, 5.22419529e-06, 3.55385841e-06, 3.16028675e-06,
+       3.13451717e-06, 1.65159537e-06, 1.20648456e-06, 5.87077730e-07]), array([1.05186712e-05, 3.15325868e-05, 2.48559247e-05, 1.82026894e-05,
+       1.72421871e-05, 1.75701635e-05, 1.11043433e-05]), array([8.38682472e-06, 9.83929157e-06, 7.40289556e-06, 5.48189102e-06,
+       4.14421590e-06, 3.01035468e-06, 1.86712271e-06, 7.78475378e-07,
+       2.70111981e-07]), array([2.00065595e-05, 6.34634306e-05, 3.79749801e-05, 2.50199129e-05,
+       2.60272689e-05, 1.86243733e-05, 1.11511971e-05]), array([3.94508738e-05, 2.88150682e-05, 1.91163379e-05, 1.67502226e-05,
+       1.26739446e-05, 7.30918802e-06, 4.13015977e-06, 2.51136204e-06,
+       7.98388230e-07, 3.29616268e-07]), array([7.28576114e-05, 1.37047275e-04, 8.38682472e-05, 6.99995315e-05,
+       4.41128239e-05, 5.58028393e-05, 1.49229255e-05]), array([6.77505505e-05, 5.12814506e-05, 5.19139765e-05, 3.24228084e-05,
+       2.48324978e-05, 1.47589374e-05, 7.63013634e-06, 3.21651127e-06,
+       1.66096612e-06, 5.12814506e-07]), array([6.36742726e-05, 1.89054959e-04, 1.28145059e-04, 4.19341236e-05,
+       1.10809165e-04, 7.83863562e-05, 4.74628684e-05]), array([8.52738603e-05, 1.07763670e-04, 6.67900483e-05, 8.05650565e-05,
+       5.56622780e-05, 3.11577566e-05, 1.16197348e-05, 2.65426604e-06,
+       6.88750410e-07, 1.68439301e-07]), array([7.89486014e-05, 3.53277421e-04, 2.29349201e-04, 1.64222462e-04,
+       7.30918802e-05, 1.01906948e-04, 8.54144216e-05]), array([4.33397367e-04, 1.37984351e-04, 9.06620438e-05, 5.57559856e-05,
+       3.33364569e-05, 1.14791735e-05, 4.16998548e-06, 1.12449047e-06,
+       4.21215387e-07]), array([2.20681254e-04, 2.10841962e-04, 3.85840791e-04, 2.50667666e-04,
+       2.38719955e-04, 1.19242843e-04, 6.51267394e-05]), array([3.20714051e-04, 1.92803261e-04, 1.30956285e-04, 7.40289556e-05,
+       4.00131191e-05, 1.14791735e-05, 3.90057630e-06, 1.31940215e-06]), array([0.00018554, 0.00103242, 0.00032587, 0.00024715, 0.0002926 ,
+       0.00016539, 0.00013096]), array([2.40125568e-04, 5.12345968e-04, 2.51839010e-04, 1.53680364e-04,
+       1.02141217e-04, 5.77004170e-05, 1.87415078e-05, 1.87180809e-06,
+       1.01204142e-06, 2.96350091e-07]), None]
+	y_errors_type: ['SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None, None, None, None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None, None, None, None, None, None, None, None, 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None]
+	y_errors_log: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+	weights: [array([2.03940351, 1.84936281, 3.2815024 , 4.52909629]), array([1.38702211, 3.39682222, 3.39682222, 1.26514447]), array([ 8.23922765,  7.35960191, 17.96868612,  6.62806139]), array([1.03156816, 3.80272045, 3.05910526, 3.80272045]), array([2.82027259, 1.97552488, 1.4943509 , 2.82081864, 3.26344533]), array([1.37689468, 2.81972673, 1.62988289, 2.20055114, 2.20055114]), array([10.88053026,  3.44188769,  4.5901625 ,  5.43294297,  4.98116965]), array([2.93406818, 2.63403317, 3.76036345, 2.17317719, 3.76036345]), array([0.4381295 , 0.76505495, 0.99430564, 1.15786594, 0.8672218 ,
+       0.76561605, 0.66696529, 0.68696677, 0.68674532, 0.73064914,
+       0.707828  , 0.63394899, 0.59551358, 0.57227857, 0.35964602]), array([2.58498498, 2.80257937, 3.43391813, 2.74529915, 3.08938547,
+       1.16123642]), array([0.56487475, 1.52859906, 1.84976888, 1.82725301, 1.38239747,
+       1.18189288, 1.22424242, 1.24608952, 1.49693252, 0.94969791,
+       0.49791698]), array([0.63396701, 0.75629556, 0.69082187, 0.69082187, 0.69082187,
+       0.66142486, 0.69082187, 0.66142486, 0.43481216, 0.43481216,
+       0.42028256, 0.43481216, 0.43481216]), array([0.43481216, 0.50113346, 0.52010673, 0.69082187, 0.69082187,
+       0.72236589, 0.75629556, 0.75629556, 0.75629556, 0.75629556,
+       0.75629556, 0.75629556, 0.75629556]), array([1.92605209, 4.6549718 , 4.69286335, 4.87922595, 5.22225442,
+       5.28890177, 5.35561351]), array([1.11752022, 1.04233983, 0.90254958, 0.90831557, 0.92523364,
+       0.93516643, 0.93184116, 0.92786177, 0.92456897, 0.92129032]), array([0.97508269, 1.29635762, 1.16251464, 1.19142857, 1.21114983,
+       1.2213705 , 1.22131274, 1.22131274, 1.22131274, 1.23192233]), array([2.58198783, 2.37375761, 2.29050417, 3.26629804, 4.57223349,
+       5.07120487, 5.09662867, 5.22613735, 5.46258685, 5.59540544]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([5., 5., 5., 5., 5., 5., 5., 5., 5., 5.]), array([0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([3.55555556, 3.55555556, 3.55555556, 3.55555556, 3.55555556,
+       3.55555556, 3.55555556, 3.55555556, 3.55555556]), array([0.79676658, 1.13397558, 2.04568727, 6.62189571, 8.9669816 ,
+       8.9669816 , 8.9669816 ]), array([0.79676658, 1.68714199, 1.54540279, 3.10968776, 3.10968776,
+       3.3433298 , 1.76631211]), array([ 0.47275268,  3.09262953,  1.90154937,  3.28149237,  1.98326691,
+        2.62529867,  2.76678866,  3.99076596, 17.52946729,  5.49135712]), array([1.49258206, 2.36788942, 3.67987306, 4.72399758, 4.9456739 ,
+       6.0366298 , 7.61780434, 5.72792437, 5.4451949 , 3.67987306]), array([0.20292012, 0.95372056, 1.92124216, 1.11601095, 4.96401951,
+       4.96401951, 3.52896669, 1.32916844]), array([0.61775789, 1.52384841, 2.30549059, 2.80201633, 3.85238737,
+       4.69379202, 3.52898336, 4.00191178]), array([ 0.07907431,  1.87234805,  1.22076231,  1.31801576,  0.92620032,
+       10.39860624,  8.60064989,  8.60064989, 10.39860624,  6.35394497]), array([0.0804012 , 1.73435295, 1.15907608, 0.98456725, 1.30800378,
+       1.30800378, 1.73435295, 1.30800378, 1.09531992, 0.93617403]), array([1.16974472, 1.0833392 , 2.42701598, 2.70304845, 2.4       ]), array([2.1       , 0.56124115, 0.87281077, 1.25455263, 2.42636819,
+       3.24981287]), array([0.0112069 , 0.07844828, 0.58275862, 0.89655172, 1.05      ,
+       1.23969072, 1.60443038, 2.35925926, 3.36973684, 2.1625    ,
+       2.03125   , 1.83625   , 1.65      , 1.51666667, 1.95      ,
+       1.95      , 0.05603448, 0.02801724, 0.01681034, 0.01681034]), array([0.0087156 , 0.04357798, 0.57522936, 0.80183486, 0.88027523,
+       0.92385321, 1.23411215, 1.48165138, 2.6875    , 2.93866667,
+       2.7673913 , 3.00833333, 3.20348837, 3.9425    , 3.325     ,
+       2.53333333, 1.78125   , 0.06972477, 0.04357798, 0.03486239]), array([0.87608915, 2.63499509, 4.4821894 , 4.01639344, 1.41222707]), array([ 1.47030934,  2.85185794,  4.66002136, 13.42857143,  1.93305439]), array([0.4047619 , 0.53413089, 0.74626512, 0.99822538, 1.11789712,
+       0.45860505]), array([1.92307692, 1.24640967, 2.32139134, 2.96731223, 2.88795337,
+       2.28571429]), array([2.57142857, 5.31668981, 7.3709011 , 7.62604079, 7.95625165,
+       8.39244306, 8.68366465, 8.57874467, 9.03122929, 8.93804471,
+       9.35929663, 9.32349272, 9.15605137]), array([1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545]), array([1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909, 1.09090909, 1.09090909, 1.09090909, 1.09090909,
+       1.09090909]), array([0.87189542, 0.9075351 , 1.3911477 , 1.93752852, 2.45807904,
+       3.06016865, 4.04064291, 4.87914414, 4.65672456, 5.29113422,
+       5.65005114, 5.46537598, 5.16074447, 4.34365325, 3.45751634,
+       2.8011599 , 2.50857843]), array([0.39209559, 0.73404255, 1.84615385, 2.3974359 , 2.73255814,
+       3.4625    , 3.51869159, 3.64516129, 3.72352941, 3.91304348,
+       4.29310345, 5.63414634, 6.03947368, 4.43023256, 5.42307692,
+       4.3125    , 3.63302752, 2.92405063]), array([ 3.76984127,  6.40740741, 10.43209877,  8.33333333,  6.06060606,
+        6.19047619,  5.        ,  0.07936508,  0.03968254]), array([7.63636364e+00, 2.37662338e+01, 3.01515152e+01, 4.42082111e+00,
+       5.85365854e+00, 4.22077922e+00, 3.78099174e+00, 1.94805195e+00,
+       2.09790210e+00, 1.09970674e-01, 2.19941349e-02]), array([1.59090909, 1.99625117, 3.69254341, 3.71753247, 4.68181818,
+       5.76446281, 4.73262032, 5.04545455, 4.31818182, 0.07029053,
+       0.04217432]), array([2.46753247, 2.2027972 , 4.75378788, 4.75378788, 5.00826446,
+       4.83201581, 2.84848485, 2.49216301, 2.54545455, 0.07867133,
+       0.01311189]), array([ 0.8338558 , 10.28787879,  6.02870813,  9.12121212,  2.80368906,
+        3.6446281 ,  8.4       ,  4.83636364,  1.63636364,  0.07378129,
+        0.03689065]), array([0.90909091, 2.43315508, 4.03356643, 1.81818182, 2.57540107,
+       3.28787879, 2.95272727, 1.43181818, 1.46853147, 0.03827751,
+       0.01913876]), array([1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545]), array([1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545, 1.45454545, 1.45454545, 1.45454545, 1.45454545,
+       1.45454545]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]), array([0.52608469, 1.14183048, 3.8307923 , 3.0963689 , 5.05518886,
+       3.8307923 , 3.8307923 , 5.05518886, 5.05518886, 3.8307923 ,
+       3.0963689 , 2.60693201, 1.7919181 ]), array([1.48422579, 1.48422579, 2.29923971, 4.74749656, 4.74749656,
+       4.74749656, 4.74749656, 7.19682621, 4.74749656, 4.74749656,
+       3.52309999, 2.78867659, 2.29923971]), array([1.18703704, 1.63339856, 1.72282217, 1.62900641, 1.62898551,
+       1.63580247, 0.9144385 , 0.70776256, 1.29417989]), array([1.15064624, 1.6822319 , 1.97092288, 2.20773263, 1.21255561,
+       1.55162038, 1.04197424]), array([0.42085153, 0.87477578, 1.16430455, 1.12361008, 0.87331839,
+       1.18085106, 0.81407767, 0.57925978]), array([1.15017499, 0.75429845, 0.91732867, 0.97297297, 0.93517081,
+       0.78571429, 0.83996383]), array([1.4264432 , 1.43015873, 1.42616034, 1.42735043, 1.4286791 ,
+       1.3463035 , 0.99958176, 0.86939512, 0.81584273]), array([1.29374373, 1.06438855, 1.53952587, 1.68780096, 1.46354635,
+       1.58382749, 1.78271309]), array([1.28123515, 1.18902439, 1.38308824, 1.24783217, 1.21885397,
+       1.38557692, 1.31418037, 0.86837687, 0.80739437, 0.49808102]), array([0.72057878, 0.88058608, 1.65083799, 1.28829604, 1.75275017,
+       1.15365239, 2.75173806]), array([0.80968188, 1.58994975, 1.48086643, 1.58757225, 1.47886792,
+       1.54793651, 1.15357691, 0.96547706, 0.57207334, 0.4734582 ]), array([1.10170293, 0.70100903, 1.02559415, 2.43256185, 0.97765026,
+       1.10460251, 1.03821746]), array([1.04587912, 1.04608696, 1.0447913 , 0.74507124, 0.82285354,
+       0.82421053, 0.82258065, 1.04271845, 1.04081633, 0.94172462]), array([1.52352692, 1.09189087, 1.18590398, 1.1609945 , 2.33928571,
+       1.16157635, 0.83269336]), array([0.39369369, 1.53310696, 1.51248923, 1.50560224, 1.53689389,
+       1.42789116, 0.88445693, 0.75138889, 0.44215795]), array([0.7211101 , 1.96238095, 1.35102784, 1.58651535, 1.34711902,
+       1.88941903, 2.36947585]), array([1.31948503, 1.57973876, 1.57915921, 1.57950949, 1.57838115,
+       1.74795918, 0.89932432, 0.44398082]), array([1.13311688, 0.53515511, 1.94875218, 1.49126608, 1.19100995,
+       1.4781465 , 1.14234603]), array([0.49521951, 0.48641975, 0.72744186, 0.83018293, 0.78486239,
+       0.80527812, 0.671     , 1.65857322, 0.8037037 , 0.90245059]), array([0.28571429, 0.28571429, 0.28571429, 0.28571429, 0.28571429,
+       0.28571429, 0.28571429])]
+	weights_points: [array([2.03940351, 1.84936281, 3.2815024 , 4.52909629]), array([1.84936281, 4.52909629, 4.52909629, 1.6868593 ]), array([2.53514697, 2.26449289, 5.5288265 , 2.03940351]), array([0.6877121 , 2.53514697, 2.03940351, 2.53514697]), array([4.70045431, 3.29254146, 2.49058483, 4.70136439, 5.43907556]), array([2.29482446, 4.69954455, 2.71647148, 3.66758523, 3.66758523]), array([5.44026513, 1.72094384, 2.29508125, 2.71647148, 2.49058483]), array([3.66758523, 3.29254146, 4.70045431, 2.71647148, 4.70045431]), array([1.09532374, 1.91263736, 2.48576409, 2.89466484, 2.1680545 ,
+       1.91404011, 1.66741321, 1.71741692, 1.71686329, 1.82662284,
+       1.76957001, 1.58487247, 1.48878394, 1.43069642, 0.89911504]), array([2.58498498, 2.80257937, 3.43391813, 2.74529915, 3.08938547,
+       1.16123642]), array([1.03560372, 2.80243161, 3.39124294, 3.34996385, 2.53439537,
+       2.16680362, 2.24444444, 2.28449744, 2.74437628, 1.74111283,
+       0.91284779]), array([1.37359518, 1.63864038, 1.49678072, 1.49678072, 1.49678072,
+       1.4330872 , 1.49678072, 1.4330872 , 0.942093  , 0.942093  ,
+       0.91061221, 0.942093  , 0.942093  ]), array([0.942093  , 1.08578916, 1.12689792, 1.49678072, 1.49678072,
+       1.56512609, 1.63864038, 1.63864038, 1.63864038, 1.63864038,
+       1.63864038, 1.63864038, 1.63864038]), array([2.24706077, 5.43080044, 5.47500724, 5.69243028, 6.09263016,
+       6.1703854 , 6.24821576]), array([1.86253369, 1.73723305, 1.50424929, 1.51385928, 1.54205607,
+       1.55861071, 1.55306859, 1.54643629, 1.54094828, 1.53548387]), array([1.62513782, 2.16059603, 1.9375244 , 1.98571429, 2.01858304,
+       2.0356175 , 2.03552124, 2.03552124, 2.03552124, 2.05320388]), array([4.30331305, 3.95626268, 3.81750695, 5.44383006, 7.62038915,
+       8.45200811, 8.49438111, 8.71022892, 9.10431142, 9.32567574]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([ 0.92956101,  1.32297151,  2.38663515,  7.72554499, 10.46147854,
+       10.46147854, 10.46147854]), array([0.92956101, 1.96833232, 1.80296992, 3.62796906, 3.62796906,
+       3.90055143, 2.06069746]), array([ 0.42977517,  2.81148139,  1.72868125,  2.98317489,  1.80296992,
+        2.38663515,  2.51526242,  3.62796906, 15.93587936,  4.99214284]), array([0.62190919, 0.98662059, 1.53328044, 1.96833232, 2.06069746,
+       2.51526242, 3.17408514, 2.38663515, 2.26883121, 1.53328044]), array([0.32467219, 1.52595289, 3.07398745, 1.78561752, 7.94243121,
+       7.94243121, 5.6463467 , 2.12666951]), array([0.82367719, 2.03179787, 3.07398745, 3.73602177, 5.13651649,
+       6.25838935, 4.70531114, 5.33588237]), array([ 0.09884288,  2.34043506,  1.52595289,  1.6475197 ,  1.1577504 ,
+       12.9982578 , 10.75081236, 10.75081236, 12.9982578 ,  7.94243121]), array([0.20100301, 4.33588237, 2.89769021, 2.46141812, 3.27000945,
+       3.27000945, 4.33588237, 3.27000945, 2.73829979, 2.34043506]), array([0.97478727, 0.90278267, 2.02251332, 2.25254037, 2.        ]), array([2.1       , 0.56124115, 0.87281077, 1.25455263, 2.42636819,
+       3.24981287]), array([0.01724138, 0.12068966, 0.89655172, 1.37931034, 1.61538462,
+       1.90721649, 2.46835443, 3.62962963, 5.18421053, 3.32692308,
+       3.125     , 2.825     , 2.53846154, 2.33333333, 3.        ,
+       3.        , 0.0862069 , 0.04310345, 0.02586207, 0.02586207]), array([0.00917431, 0.04587156, 0.60550459, 0.8440367 , 0.9266055 ,
+       0.97247706, 1.29906542, 1.55963303, 2.82894737, 3.09333333,
+       2.91304348, 3.16666667, 3.37209302, 4.15      , 3.5       ,
+       2.66666667, 1.875     , 0.0733945 , 0.04587156, 0.03669725]), array([1.46014858, 4.39165848, 7.47031567, 6.69398907, 2.35371179]), array([ 1.22525778,  2.37654828,  3.88335113, 11.19047619,  1.61087866]), array([0.80952381, 1.06826179, 1.49253024, 1.99645075, 2.23579425,
+       0.91721009]), array([1.92307692, 1.24640967, 2.32139134, 2.96731223, 2.88795337,
+       2.28571429]), array([0.65546218, 1.35523466, 1.87885714, 1.94389275, 2.02806415,
+       2.13925019, 2.21348315, 2.18673884, 2.30207805, 2.27832512,
+       2.38570306, 2.37657658, 2.33389545]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([0.64444444, 0.67078682, 1.0282396 , 1.43208629, 1.81684103,
+       2.26186378, 2.98656215, 3.60632393, 3.44192685, 3.91083833,
+       4.17612476, 4.03962572, 3.81446331, 3.21052632, 2.55555556,
+       2.07042254, 1.85416667]), array([0.26139706, 0.4893617 , 1.23076923, 1.5982906 , 1.82170543,
+       2.30833333, 2.34579439, 2.43010753, 2.48235294, 2.60869565,
+       2.86206897, 3.75609756, 4.02631579, 2.95348837, 3.61538462,
+       2.875     , 2.42201835, 1.94936709]), array([2.26190476, 3.84444444, 6.25925926, 5.        , 3.63636364,
+       3.71428571, 3.        , 0.04761905, 0.02380952]), array([5.60000000e+00, 1.74285714e+01, 2.21111111e+01, 3.24193548e+00,
+       4.29268293e+00, 3.09523810e+00, 2.77272727e+00, 1.42857143e+00,
+       1.53846154e+00, 8.06451613e-02, 1.61290323e-02]), array([1.16666667, 1.46391753, 2.70786517, 2.72619048, 3.43333333,
+       4.22727273, 3.47058824, 3.7       , 3.16666667, 0.05154639,
+       0.03092784]), array([1.80952381, 1.61538462, 3.48611111, 3.48611111, 3.67272727,
+       3.54347826, 2.08888889, 1.82758621, 1.86666667, 0.05769231,
+       0.00961538]), array([0.65517241, 8.08333333, 4.73684211, 7.16666667, 2.20289855,
+       2.86363636, 6.6       , 3.8       , 1.28571429, 0.05797101,
+       0.02898551]), array([0.71428571, 1.91176471, 3.16923077, 1.42857143, 2.02352941,
+       2.58333333, 2.32      , 1.125     , 1.15384615, 0.03007519,
+       0.01503759]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([0.42744381, 0.92773726, 3.11251874, 2.51579973, 4.10734095,
+       3.11251874, 3.11251874, 4.10734095, 4.10734095, 3.11251874,
+       2.51579973, 2.11813226, 1.45593346]), array([1.20593346, 1.20593346, 1.86813226, 3.85734095, 3.85734095,
+       3.85734095, 3.85734095, 5.84742129, 3.85734095, 3.85734095,
+       2.86251874, 2.26579973, 1.86813226]), array([3.56111111, 4.90019569, 5.16846652, 4.88701923, 4.88695652,
+       4.90740741, 2.74331551, 2.12328767, 3.88253968]), array([2.68484122, 3.92520776, 4.59882006, 5.15137615, 2.82929642,
+       3.62044756, 2.43127322]), array([1.12227074, 2.33273543, 3.10481213, 2.99629355, 2.32884903,
+       3.14893617, 2.17087379, 1.54469274]), array([2.68374165, 1.76002972, 2.14043355, 2.27027027, 2.18206522,
+       1.83333333, 1.95991561]), array([4.27932961, 4.29047619, 4.27848101, 4.28205128, 4.28603731,
+       4.03891051, 2.99874529, 2.60818537, 2.44752819]), array([3.01873536, 2.48357327, 3.59222702, 3.93820225, 3.41494149,
+       3.69559748, 4.15966387]), array([4.27078385, 3.96341463, 4.61029412, 4.15944056, 4.06284658,
+       4.61858974, 4.38060125, 2.89458955, 2.69131455, 1.66027008]), array([1.68135048, 2.05470085, 3.85195531, 3.0060241 , 4.0897504 ,
+       2.69185558, 6.42072214]), array([2.0242047 , 3.97487437, 3.70216606, 3.96893064, 3.69716981,
+       3.86984127, 2.88394228, 2.41369264, 1.43018336, 1.1836455 ]), array([2.57064018, 1.63568773, 2.39305302, 5.67597765, 2.28118393,
+       2.57740586, 2.4225074 ]), array([3.48626374, 3.48695652, 3.48263767, 2.48357081, 2.74284512,
+       2.74736842, 2.74193548, 3.47572816, 3.46938776, 3.13908206]), array([3.55489614, 2.54774536, 2.7671093 , 2.70898716, 5.45833333,
+       2.71034483, 1.94295118]), array([1.18108108, 4.59932088, 4.5374677 , 4.51680672, 4.61068166,
+       4.28367347, 2.65337079, 2.25416667, 1.32647386]), array([1.68259023, 4.57888889, 3.1523983 , 3.70186916, 3.14327772,
+       4.4086444 , 5.52877698]), array([3.51862673, 4.2126367 , 4.21109123, 4.21202532, 4.20901639,
+       4.66122449, 2.3981982 , 1.18394886]), array([2.64393939, 1.24869526, 4.54708843, 3.47962085, 2.77902322,
+       3.4490085 , 2.66547406]), array([2.47609756, 2.43209877, 3.6372093 , 4.15091463, 3.92431193,
+       4.02639058, 3.355     , 8.29286608, 4.01851852, 4.51225296]), array([2., 2., 2., 2., 2., 2., 2.])]
+	weights_curves: [1.0, 0.75, 3.25, 1.5, 0.6, 0.6, 2.0, 0.8, 0.4, 1.0, 0.5454545454545454, 0.46153846153846156, 0.46153846153846156, 0.8571428571428571, 0.6, 0.6, 0.6, 1.0, 2.5, 0.4, 0.5454545454545454, 1.7777777777777777, 0.8571428571428571, 0.8571428571428571, 1.1, 2.4, 0.625, 0.75, 0.8, 0.4, 1.2, 1.0, 0.65, 0.95, 0.6, 1.2, 0.5, 1.0, 3.923076923076923, 0.7272727272727273, 0.7272727272727273, 0.5454545454545454, 0.6, 0.5454545454545454, 0.5454545454545454, 0.5454545454545454, 0.5454545454545454, 1.3529411764705883, 1.5, 1.6666666666666667, 1.3636363636363635, 1.3636363636363635, 1.3636363636363635, 1.2727272727272727, 1.2727272727272727, 0.7272727272727273, 0.7272727272727273, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.2307692307692308, 1.2307692307692308, 0.3333333333333333, 0.42857142857142855, 0.375, 0.42857142857142855, 0.3333333333333333, 0.42857142857142855, 0.3, 0.42857142857142855, 0.4, 0.42857142857142855, 0.3, 0.42857142857142855, 0.3333333333333333, 0.42857142857142855, 0.375, 0.42857142857142855, 0.2, 0.14285714285714285]
+	weights_counts: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+--------------------------------------------------------------------------------
+Parameter sets: ['PK_20261211_095325__9cbe1_0']
+--------------------------------------------------------------------------------
+          parameter          unit  PK_20261211_095325__9cbe1_0
+        lag_ref_lvn           min                    17.132174
+        t50_dis_lvn           min                    95.246878
+      shape_dis_lvn dimensionless                     0.865615
+      f_lag_fed_lvn dimensionless                     3.201408
+       LI__LVN2MX_k         1/min                     2.141954
+       LI__LVN2M2_k         1/min                     0.171614
+        ftissue_lvn         l/min                 10689.800279
+             Kp_lvn dimensionless                     0.302068
+   f_reabsorbed_lvn dimensionless                     0.585268
+f_reabsorbed_lvn_m2 dimensionless                     0.115144
+f_reabsorbed_lvn_mx dimensionless                     0.832262
+       LI__M2EXBI_k         1/min                     1.711287
+       LI__MXEXBI_k         1/min                     0.023949
+
+Noise parameters:
+                parameter          unit  PK_20261211_095325__9cbe1_0
+        sigma_s__Carm_lvn dimensionless                     0.187442
+     sigma_s__Carm_lvn_m2 dimensionless                     0.578080
+     sigma_s__Carm_lvntot dimensionless                     0.505726
+      sigma_s__Aurine_lvn dimensionless                     0.001001
+   sigma_s__Aurine_lvn_m2 dimensionless                     0.001000
+   sigma_s__Aurine_lvntot dimensionless                     0.001003
+      sigma_s__Afeces_lvn dimensionless                     0.001001
+   sigma_s__Afeces_lvn_m2 dimensionless                     0.143419
+   sigma_s__Afeces_lvntot dimensionless                     0.320344
+sigma_s__Carm_free_uc_lvn dimensionless                     0.311393
+   sigma_s__Carm_free_lvn dimensionless                     0.441506
+
+PK_20261211_095325__9cbe1_0: cost = -1737.98
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'ftissue_lvn' within 5% of upper bound! <<<
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'f_reabsorbed_lvn_mx' within 5% of upper bound! <<<
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'sigma_s__Aurine_lvn' within 5% of lower bound! <<<
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'sigma_s__Aurine_lvn_m2' within 5% of lower bound! <<<
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'sigma_s__Aurine_lvntot' within 5% of lower bound! <<<
+	>>> PK_20261211_095325__9cbe1_0: !Optimal parameter 'sigma_s__Afeces_lvn' within 5% of lower bound! <<<
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Metrics: PK_20261211_095325__9cbe1_0
+--------------------------------------------------------------------------------
+              parameter_set       kind   n  k      cost          MSE     RMSE    NRMSE   RMSE_w       R2  within_2fold           AIC           BIC     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+PK_20261211_095325__9cbe1_0   training 198 24 69.407056 1.822248e-06 0.001350 0.408500 0.837306 0.965513     89.393939  -2568.657050  -2489.738642 1.311286 0.982043        65.151515       75.252525   76.162791   94.186047
+PK_20261211_095325__9cbe1_0 validation 591 24       NaN 2.084910e-08 0.000144 0.817464      inf 0.727794     79.280822 -10404.399528 -10299.235944 1.577128 0.863431        38.356164       57.705479   52.449568   81.556196
+
+   experiment                             mapping       kind  n          MSE         RMSE    NRMSE   RMSE_w         R2  within_2fold     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+   Backes2021              fm_LVN_8_D1_lenvatinib validation  4 5.913021e-09 7.689617e-05 0.595443 1.382006  -1.425250     50.000000 1.698607 1.318750        25.000000       25.000000   25.000000   75.000000
+   Backes2021             fm_LVN_12_D1_lenvatinib validation  4 3.712377e-08 1.926753e-04 1.070786 4.358505  -0.720048     25.000000 4.407250 2.828058        25.000000       25.000000   50.000000   50.000000
+   Backes2021             fm_LVN_16_D1_lenvatinib validation  4 3.405142e-08 1.845303e-04 0.732371 2.059717  -0.795365     50.000000 2.103139 1.549336        25.000000       25.000000   50.000000   50.000000
+   Backes2021             fm_LVN_20_D1_lenvatinib validation  4 6.208689e-08 2.491724e-04 1.201602 2.644777  -4.178090     50.000000 2.555068 2.485185        25.000000       50.000000   50.000000   50.000000
+   Backes2021             fm_LVN_8_D15_lenvatinib validation  5 1.034780e-08 1.017241e-04 0.732080 2.055675  -0.284048     40.000000 1.715364 1.266911        40.000000       40.000000   40.000000   40.000000
+   Backes2021            fm_LVN_12_D15_lenvatinib validation  5 1.802707e-08 1.342649e-04 0.537495 1.702515   0.064621     60.000000 1.628161 0.995885        20.000000       40.000000   40.000000   80.000000
+   Backes2021            fm_LVN_16_D15_lenvatinib validation  5 1.523831e-08 1.234435e-04 0.449718 0.962797   0.264119     80.000000 1.443042 1.241145        20.000000       60.000000   40.000000   80.000000
+   Backes2021            fm_LVN_20_D15_lenvatinib validation  5 6.351677e-08 2.520253e-04 1.223958 1.105017  -7.305259     60.000000 1.845548 1.845548        40.000000       40.000000   40.000000   40.000000
+Dubbelman2015                fm_lenvatinib_plasma   training 15 1.074685e-08 1.036670e-04 0.320901 0.850751   0.919134     80.000000 1.417654 0.719577        53.333333       73.333333   86.666667  100.000000
+Dubbelman2015                        fm_m2_plasma   training  6 8.804377e-13 9.383164e-07 0.834599 1.012324 -13.547538     33.333333 1.963194 0.942190        16.666667       33.333333   50.000000   66.666667
+Dubbelman2015    fm_lenvatinib_metabolites_plasma   training 11 3.614848e-07 6.012361e-04 1.131743 0.926082  -1.503498     72.727273 1.647321 1.035825        27.272727       45.454545   45.454545   81.818182
+Dubbelman2015                 fm_lenvatinib_urine   training 13 2.555253e-09 5.054951e-05 0.116375 0.264754   0.658892    100.000000 1.121322 0.985725        92.307692       92.307692   92.307692  100.000000
+Dubbelman2015                         fm_m2_urine   training 13 2.904699e-11 5.389526e-06 0.068817 0.109533   0.761835    100.000000 1.064207 1.011593       100.000000      100.000000  100.000000  100.000000
+Dubbelman2015     fm_lenvatinib_metabolites_urine   training  7 1.136501e-06 1.066068e-03 0.083343 0.283473   0.564224    100.000000 1.060603 1.041082        85.714286      100.000000  100.000000  100.000000
+Dubbelman2015                 fm_lenvatinib_feces   training 10 1.679811e-08 1.296075e-04 0.113043 0.255806   0.026964    100.000000 1.093553 1.002306        90.000000      100.000000  100.000000  100.000000
+Dubbelman2015                         fm_m2_feces   training 10 4.675789e-07 6.837974e-04 0.250539 1.160947  -1.634596     90.000000 1.421152 0.926564        90.000000       90.000000   90.000000  100.000000
+Dubbelman2015     fm_lenvatinib_metabolites_feces   training 10 3.437529e-05 5.863044e-03 0.188648 1.076042   0.460627     90.000000 1.295329 1.010566        90.000000       90.000000   30.000000   90.000000
+    Hong2015a    fm_LVN8_sched2_single_lenvatinib validation 10 8.051936e-09 8.973258e-05 0.418033      inf   0.205719     77.777778 1.878940 0.532215        11.111111       44.444444         NaN         NaN
+    Hong2015a fm_LVN10_melanoma_single_lenvatinib validation 10 1.893477e-09 4.351410e-05 0.209178      inf   0.871282     77.777778 1.441844 0.693556        55.555556       77.777778         NaN         NaN
+    Hong2015a   fm_LVN12_sched2_single_lenvatinib validation 10 2.897678e-08 1.702257e-04 0.513054      inf  -0.195644     77.777778 1.839695 0.543568        44.444444       55.555556         NaN         NaN
+    Hong2015a    fm_LVN8M_sched2_multi_lenvatinib validation 11 1.168848e-09 3.418842e-05 0.160769 0.995865   0.894023    100.000000 1.176032 1.034898        72.727273      100.000000         NaN         NaN
+    Hong2015a fm_LVN10M_melanoma_multi_lenvatinib validation  9 2.453569e-09 4.953351e-05 0.169627 1.002344   0.840393    100.000000 1.160062 0.996545        77.777778      100.000000         NaN         NaN
+    Ikeda2016      fm_LVN12_CPA_single_lenvatinib validation  7 2.165104e-08 1.471429e-04 0.489254 1.965985  -0.200565     71.428571 2.076718 0.481529         0.000000       28.571429   42.857143   57.142857
+    Ikeda2016       fm_LVN8_CPB_single_lenvatinib validation  7 8.509173e-09 9.224518e-05 0.485998 1.396370  -0.517319     71.428571 1.959898 0.510231        42.857143       42.857143   71.428571  100.000000
+    Ikeda2016    fm_LVN12_TUMOR_single_lenvatinib validation 10 1.607818e-08 1.267998e-04 0.431225      inf   0.462265     77.777778 1.709263 0.585048        22.222222       66.666667   50.000000   80.000000
+    Ikeda2016    fm_LVN25_TUMOR_single_lenvatinib validation 10 1.924765e-07 4.387214e-04 0.570473      inf   0.099368     66.666667 2.110939 0.473723        11.111111       11.111111   60.000000  100.000000
+    Ikeda2016      fm_LVN12M_CPA_multi_lenvatinib validation  8 8.353292e-08 2.890206e-04 0.633008 2.983613  -0.596228     37.500000 2.441760 0.409541         0.000000        0.000000   14.285714   42.857143
+    Ikeda2016       fm_LVN8M_CPB_multi_lenvatinib validation  8 1.354800e-08 1.163959e-04 0.478920 2.482217  -0.122119     62.500000 1.962693 0.509504         0.000000       25.000000    0.000000   57.142857
+    Ikeda2016    fm_LVN12M_TUMOR_multi_lenvatinib validation 10 3.498999e-08 1.870561e-04 0.488027 1.460956   0.269586     80.000000 1.604082 0.623409        20.000000       60.000000   44.444444   55.555556
+    Ikeda2016    fm_LVN25M_TUMOR_multi_lenvatinib validation 10 1.229187e-07 3.505976e-04 0.460080 1.190380   0.475847    100.000000 1.450662 0.707275        30.000000       40.000000   44.444444  100.000000
+   Kitano2022              fm_LVN20_D1_lenvatinib validation  5 2.385920e-08 1.544642e-04 0.348564 0.896245   0.585110     80.000000 1.416362 0.786677        20.000000       80.000000   80.000000  100.000000
+   Kitano2022            fm_LVN20M_D15_lenvatinib validation  6 4.353194e-08 2.086431e-04 0.432729 1.291126   0.487715     66.666667 1.637629 0.716081        16.666667       33.333333   66.666667  100.000000
+      Li2020a                    fm_lenvatinib_CC validation 20 8.587729e-09 9.267000e-05 1.952660      inf  -4.806782     52.631579 1.877176 1.793625        15.789474       31.578947    7.692308   38.461538
+      Li2020a                 fm_lenvatinib_CT_TT validation 20 1.250191e-08 1.118120e-04 2.422876      inf  -7.521331     57.894737 2.118836 1.843266        36.842105       47.368421   54.545455   72.727273
+Nakamichi2015             fm_LVN_20_D1_lenvatinib validation  5 9.754998e-09 9.876740e-05 0.236226 0.619518   0.808195    100.000000 1.183404 1.113624        60.000000      100.000000   80.000000   80.000000
+Nakamichi2015             fm_LVN_24_D1_lenvatinib validation  5 4.429957e-09 6.655792e-05 0.132830 0.603853   0.951828    100.000000 1.136656 0.971205        80.000000      100.000000   80.000000   80.000000
+Nakamichi2015            fm_LVN_20_D15_lenvatinib validation  6 1.891292e-09 4.348899e-05 0.091011 0.233491   0.980079    100.000000 1.138829 0.992481        83.333333      100.000000  100.000000  100.000000
+Nakamichi2015            fm_LVN_24_D15_lenvatinib validation  6 2.301820e-08 1.517175e-04 0.247477 0.587361   0.833764    100.000000 1.294063 0.772760        50.000000       83.333333  100.000000  100.000000
+     PMDA2015              fm_total_lenvatinib_qt   training 13 3.364873e-09 5.800752e-05 0.155700 0.736175   0.968606     92.307692 1.287103 1.150315        61.538462       76.923077   76.923077   84.615385
+     PMDA2015          fm_total_lenvatinib_normal validation 11 3.974418e-09 6.304299e-05 0.216094 1.279586   0.944074    100.000000 1.210490 0.945446        63.636364       90.909091         NaN         NaN
+     PMDA2015        fm_unbound_lenvatinib_normal validation 11 5.786238e-11 7.606733e-06 0.353470 1.210691   0.847921     90.909091 1.333372 0.819302        63.636364       72.727273         NaN         NaN
+     PMDA2015            fm_total_lenvatinib_mild validation 11 6.888737e-09 8.299841e-05 0.286163 2.108094   0.894000     90.909091 1.264207 0.908055        63.636364       81.818182         NaN         NaN
+     PMDA2015          fm_unbound_lenvatinib_mild validation 10 5.331281e-11 7.301562e-06 0.411432 1.925215   0.789500     80.000000 1.648925 1.141001        30.000000       30.000000         NaN         NaN
+     PMDA2015        fm_total_lenvatinib_moderate validation 11 5.433210e-09 7.371031e-05 0.325903 0.933706   0.855080    100.000000 1.155903 1.105662        63.636364      100.000000         NaN         NaN
+     PMDA2015      fm_unbound_lenvatinib_moderate validation 11 7.917944e-12 2.813884e-06 0.157787 0.618402   0.967934    100.000000 1.157545 0.931856        81.818182       90.909091         NaN         NaN
+     PMDA2015          fm_total_lenvatinib_severe validation 11 1.010902e-08 1.005436e-04 0.348074 2.127937   0.799254     90.909091 1.397295 0.896237        27.272727       81.818182         NaN         NaN
+     PMDA2015        fm_unbound_lenvatinib_severe validation 11 1.160335e-10 1.077189e-05 0.389259 1.841687   0.788751     81.818182 1.550433 0.669625        45.454545       54.545455         NaN         NaN
+     Shao2024            fm_lenvatinib_fasted_REF   training 17 5.972148e-11 7.727968e-06 0.120672 0.851086   0.972767     82.352941 1.344243 0.828214        52.941176       64.705882   70.588235  100.000000
+     Shao2024               fm_lenvatinib_fed_REF   training 18 7.722961e-10 2.779022e-05 0.499078 1.022045   0.467835     83.333333 1.570745 0.955686        38.888889       44.444444   61.111111   94.444444
+Shumaker2014a                 fm_lenvatinib_alone   training  9 1.294545e-09 3.597978e-05 0.138827 0.674847   0.979365    100.000000 1.154259 1.152295        77.777778      100.000000   85.714286  100.000000
+Shumaker2014a            fm_free_lenvatinib_alone   training 11 2.053949e-12 1.433160e-06 0.256334 0.890142   0.906067     90.909091 1.302714 1.071730        72.727273       72.727273   66.666667   77.777778
+Shumaker2014a                fm_lenvatinib_single validation 11 6.549903e-09 8.093147e-05 0.247615 0.596595   0.926274     90.909091 1.242417 0.804883        63.636364       90.909091  100.000000  100.000000
+Shumaker2014a           fm_free_lenvatinib_single validation 11 3.780751e-12 1.944415e-06 0.272402 0.984105   0.884921     81.818182 1.456502 0.840279        36.363636       63.636364   77.777778  100.000000
+Shumaker2014a                 fm_lenvatinib_multi validation 11 3.454043e-10 1.858506e-05 0.080517 0.531300   0.993268    100.000000 1.175019 1.021004        72.727273       90.909091   88.888889  100.000000
+Shumaker2014a            fm_free_lenvatinib_multi validation 11 1.621002e-12 1.273186e-06 0.232692 0.381544   0.926283    100.000000 1.199052 0.899082        72.727273       81.818182   88.888889  100.000000
+ Shumaker2015                fm_lenvatinib_normal   training 11 5.710181e-10 2.389598e-05 0.235561 1.201460   0.944581    100.000000 1.175667 1.083243        72.727273       81.818182         NaN         NaN
+ Shumaker2015           fm_free_lenvatinib_normal   training 11 4.075329e-12 2.018744e-06 0.304265 1.000455   0.904774    100.000000 1.252382 1.028998        63.636364       81.818182         NaN         NaN
+ Shumaker2015                  fm_lenvatinib_mild validation 12 3.079834e-10 1.754946e-05 0.186120 2.196842   0.960832     91.666667 1.281928 1.024654        66.666667       91.666667         NaN         NaN
+ Shumaker2015             fm_free_lenvatinib_mild validation 12 3.980061e-11 6.308773e-06 2.096647 3.372807  -4.489557     50.000000 2.375203 2.375203         0.000000        0.000000         NaN         NaN
+ Shumaker2015              fm_lenvatinib_moderate validation 12 1.438626e-09 3.792922e-05 0.377633 2.609722   0.791356     91.666667 1.321961 0.944123        58.333333       83.333333         NaN         NaN
+ Shumaker2015         fm_free_lenvatinib_moderate validation 12 2.200800e-11 4.691268e-06 0.595672 1.601987   0.476473     91.666667 1.449856 1.122751        41.666667       66.666667         NaN         NaN
+ Shumaker2015                fm_lenvatinib_severe validation 12 9.037391e-10 3.006225e-05 0.466794 4.463051   0.623672     58.333333 1.780589 0.569443        41.666667       50.000000         NaN         NaN
+ Shumaker2015           fm_free_lenvatinib_severe validation 12 9.716203e-12 3.117082e-06 0.465775 2.189601   0.638400     91.666667 1.587876 0.704353        41.666667       58.333333         NaN         NaN
+Shumaker2015a                  fm_LVN5_lenvatinib   training 13 3.954784e-10 1.988664e-05 0.572365 0.742613   0.690002     92.307692 1.390587 1.053400        38.461538       53.846154   84.615385  100.000000
+Shumaker2015a           fm_KTZ400_LVN5_lenvatinib validation 13 1.945797e-10 1.394918e-05 0.338305 0.761226   0.897114     92.307692 1.350351 1.109666        46.153846       92.307692   84.615385   92.307692
+   Yamada2011         fm_single_LVN0_5_lenvatinib validation  9 2.333697e-11 4.830835e-06 1.483862 3.947028  -5.603491     33.333333 2.999717 0.671559        11.111111       22.222222   11.111111   33.333333
+   Yamada2011       fm_multiple_LVN0_5_lenvatinib validation  7 1.276188e-10 1.129685e-05 0.448789 1.827823  -1.792783     71.428571 1.876165 0.533002         0.000000        0.000000    0.000000  100.000000
+   Yamada2011           fm_single_LVN1_lenvatinib validation  8 1.029149e-10 1.014470e-05 1.587443 1.810306  -5.481287     50.000000 2.344960 1.123378        12.500000       25.000000   25.000000   75.000000
+   Yamada2011         fm_multiple_LVN1_lenvatinib validation  7 1.231416e-10 1.109692e-05 0.287853 0.823167   0.081980    100.000000 1.418815 0.704813        28.571429       71.428571   85.714286  100.000000
+   Yamada2011           fm_single_LVN2_lenvatinib validation  9 9.118487e-11 9.549077e-06 0.501224 2.427139   0.558076     66.666667 1.989214 0.584670        44.444444       44.444444   44.444444   66.666667
+   Yamada2011         fm_multiple_LVN2_lenvatinib validation  7 1.795530e-09 4.237370e-05 0.451433 1.486740  -0.266656     71.428571 1.669408 0.599015         0.000000       28.571429    0.000000  100.000000
+   Yamada2011           fm_single_LVN4_lenvatinib validation 10 9.816284e-10 3.133095e-05 0.565741 1.483980   0.643799     60.000000 1.546906 0.680853        50.000000       60.000000   50.000000   90.000000
+   Yamada2011         fm_multiple_LVN4_lenvatinib validation  7 7.880462e-09 8.877196e-05 0.455572 1.493782  -0.330942     85.714286 1.735090 0.576339         0.000000        0.000000   28.571429   85.714286
+   Yamada2011           fm_single_LVN6_lenvatinib validation 10 4.807339e-10 2.192564e-05 0.259927 0.749529   0.912502     90.000000 1.373236 0.731560        40.000000       70.000000   90.000000  100.000000
+   Yamada2011         fm_multiple_LVN6_lenvatinib validation  7 4.008277e-09 6.331096e-05 0.279187 0.859741   0.097070    100.000000 1.386950 0.721007        28.571429       57.142857   85.714286  100.000000
+   Yamada2011           fm_single_LVN9_lenvatinib validation 10 2.604250e-09 5.103185e-05 0.367657 0.787779   0.840036    100.000000 1.272829 0.785651        70.000000       90.000000   90.000000  100.000000
+   Yamada2011         fm_multiple_LVN9_lenvatinib validation  7 6.182805e-08 2.486525e-04 0.561230 1.527761  -0.143445     71.428571 1.660028 0.602400        14.285714       57.142857   57.142857   85.714286
+   Yamada2011          fm_single_LVN13_lenvatinib validation  9 1.689861e-08 1.299946e-04 0.577252 1.133861   0.674461     88.888889 1.391209 0.750843        44.444444       55.555556   55.555556  100.000000
+   Yamada2011        fm_multiple_LVN13_lenvatinib validation  7 1.572720e-07 3.965754e-04 0.542497 2.088595  -0.723498     71.428571 1.973702 0.506662         0.000000        0.000000   14.285714   57.142857
+   Yamada2011          fm_single_LVN16_lenvatinib validation  8 1.020447e-07 3.194443e-04 0.841528 1.778923   0.327008     75.000000 1.694891 0.809177        12.500000       50.000000   12.500000   87.500000
+   Yamada2011        fm_multiple_LVN16_lenvatinib validation  7 1.949803e-07 4.415658e-04 0.527995 1.558140  -0.299344     71.428571 1.802942 0.554649         0.000000       14.285714   28.571429   85.714286
+   Yamada2011          fm_single_LVN20_lenvatinib validation 10 6.770905e-08 2.602096e-04 0.632880 1.372371   0.597113     90.000000 1.494033 0.706606        30.000000       40.000000   40.000000  100.000000
+   Yamada2011        fm_multiple_LVN20_lenvatinib validation  7 5.997887e-09 7.744602e-05 0.156539 1.097373   0.884638    100.000000 1.174481 1.174481        71.428571       85.714286         NaN         NaN
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Optimization results: PK_20261211_095325__9cbe1
+--------------------------------------------------------------------------------
+   run  success  duration         cost  lag_ref_lvn  t50_dis_lvn  shape_dis_lvn  f_lag_fed_lvn  LI__LVN2MX_k  LI__LVN2M2_k   ftissue_lvn    Kp_lvn  f_reabsorbed_lvn  f_reabsorbed_lvn_m2  f_reabsorbed_lvn_mx  LI__M2EXBI_k  LI__MXEXBI_k  sigma_s__Carm_lvn  sigma_s__Carm_lvn_m2  sigma_s__Carm_lvntot  sigma_s__Aurine_lvn  sigma_s__Aurine_lvn_m2  sigma_s__Aurine_lvntot  sigma_s__Afeces_lvn  sigma_s__Afeces_lvn_m2  sigma_s__Afeces_lvntot  sigma_s__Carm_free_uc_lvn  sigma_s__Carm_free_lvn                message                                                  x                                                 x0
+0    0     True  2.415735 -1737.978393    17.132174    95.246878       0.865615       3.201408      2.141954      0.171614  10689.800279  0.302068          0.585268             0.115144             0.832262      1.711287      0.023949           0.187442               0.57808              0.505726             0.001001                   0.001                0.001003             0.001001                0.143419                0.320344                   0.311393                0.441506  RelativeCostTolerance  [17.132174, 95.246878, 0.865615, 3.201408, 2.1...  [17.110113, 95.233267, 0.865626, 3.204346, 2.1...
+--------------------------------------------------------------------------------
+Optimal parameters:
+	>>> !Optimal parameter 'ftissue_lvn' within 5% of upper bound! <<<
+	>>> !Optimal parameter 'f_reabsorbed_lvn_mx' within 5% of upper bound! <<<
+	>>> !Optimal parameter 'sigma_s__Aurine_lvn' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__Aurine_lvn_m2' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__Aurine_lvntot' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__Afeces_lvn' within 5% of lower bound! <<<
+	'lag_ref_lvn': Q(17.1321737215898, 'min'),  # [1.0 - 60.0]
+	't50_dis_lvn': Q(95.24687772302556, 'min'),  # [8.317764 - 831.7764]
+	'shape_dis_lvn': Q(0.8656153797859396, 'dimensionless'),  # [0.5 - 4.0]
+	'f_lag_fed_lvn': Q(3.201408104443832, 'dimensionless'),  # [1.0 - 20.0]
+	'LI__LVN2MX_k': Q(2.1419537302716116, '1/min'),  # [0.33122317596566525 - 33.122317596566525]
+	'LI__LVN2M2_k': Q(0.171613536000759, '1/min'),  # [0.006624463519313305 - 1.9873390557939916]
+	'ftissue_lvn': Q(10689.800279244942, 'l/min'),  # [2.723286215529562 - 13616.431077647809]
+	'Kp_lvn': Q(0.302067981804498, 'dimensionless'),  # [0.05 - 5.0]
+	'f_reabsorbed_lvn': Q(0.5852678931825173, 'dimensionless'),  # [0.001 - 0.9596]
+	'f_reabsorbed_lvn_m2': Q(0.1151440065959512, 'dimensionless'),  # [0.001 - 0.9596]
+	'f_reabsorbed_lvn_mx': Q(0.8322623202613487, 'dimensionless'),  # [0.001 - 0.9596]
+	'LI__M2EXBI_k': Q(1.711286838190817, '1/min'),  # [0.006624463519313305 - 33.122317596566525]
+	'LI__MXEXBI_k': Q(0.023949201045559115, '1/min'),  # [0.0006624463519313306 - 0.6624463519313305]
+	'sigma_s__Carm_lvn': Q(0.18744202366588242, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Carm_lvn_m2': Q(0.5780798341522989, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Carm_lvntot': Q(0.5057262501878955, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Aurine_lvn': Q(0.0010008602306423458, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Aurine_lvn_m2': Q(0.0010001718021623788, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Aurine_lvntot': Q(0.001002848656678797, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Afeces_lvn': Q(0.0010012558197633249, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Afeces_lvn_m2': Q(0.14341881330909756, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Afeces_lvntot': Q(0.32034377927178975, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Carm_free_uc_lvn': Q(0.3113928250499795, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__Carm_free_lvn': Q(0.4415055402231999, 'dimensionless'),  # [0.001 - 10.0]
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Identifiability 'PK_20261211_095325__9cbe1'
+--------------------------------------------------------------------------------
+parameter set: PK_20261211_095325__9cbe1_0
+cost: -1737.98
+cost_min: -1737.98
+alpha: 0.95
+degrees of freedom: 1
+threshold: -1736.06
+reoptimize: False
+duration: 1.2 s
+
+  parameter     value unit  lower_bound  upper_bound  ci_lower  ci_upper identifiability  n_points     cost_min  converged
+lag_ref_lvn 17.132174  min          1.0         60.0 15.773999 17.948606    identifiable         8 -1737.978393       True
+--------------------------------------------------------------------------------

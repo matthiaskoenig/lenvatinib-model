@@ -1,0 +1,22 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Nakamichi2015	all	9	NA	disease	9	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	advanced solid tumors (Table 1): leiomyosarcoma 6, endometrial stromal sarcoma 1, colorectal 1, melanoma 1; sarcoma and melanoma are missing from the vocabulary
+Nakamichi2015	all	9	NA	age	9	NA	NA	NA	41.0	NA	NA	NA	30.0	59.0	NA	NA	NA	yr	NA
+Nakamichi2015	all	9	NA	ethnicity	9	NA	japanese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	all	9	NA	fasting	9	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	all	9	NA	healthy	9	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	all	9	NA	sex	7	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	all	9	NA	sex	2	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	all	9	NA	species	9	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_20	3	all	age	3	NA	NA	NA	38.0	NA	NA	NA	32.0	59.0	NA	NA	NA	yr	NA
+Nakamichi2015	LVN_20	3	all	ecog	3	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Nakamichi2015	LVN_20	3	all	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_20	3	all	weight	3	NA	NA	NA	48.0	NA	NA	NA	44.0	48.0	NA	NA	NA	kg	NA
+Nakamichi2015	LVN_20_D1	3	LVN_20	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_20_D15	3	LVN_20	species	3	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_24	6	all	age	6	NA	NA	NA	44.0	NA	NA	NA	30.0	59.0	NA	NA	NA	yr	NA
+Nakamichi2015	LVN_24	6	all	ecog	6	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Nakamichi2015	LVN_24	6	all	sex	4	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_24	6	all	sex	2	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_24	6	all	weight	6	NA	NA	NA	60.0	NA	NA	NA	53.0	66.0	NA	NA	NA	kg	NA
+Nakamichi2015	LVN_24_D1	6	LVN_24	species	6	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Nakamichi2015	LVN_24_D15	6	LVN_24	species	6	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

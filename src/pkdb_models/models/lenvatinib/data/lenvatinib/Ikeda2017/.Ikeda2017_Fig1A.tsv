@@ -1,0 +1,24 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	0.0	month	NA	99.9798	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	Kaplan-Meier estimate of the time to progression by IRRC assessment (mRECIST), in percent of patients without progression; one row per time, the lower vertex of each drop; censoring marks not digitized; patients at risk printed below the figure: 46, 35, 31, 20, 15, 10, 9, 5, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 (19 numbers for the ticks 0 to 20 months, spacing not stated); median 7.4 months (95% CI 5.5 to 9.4)
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	0.572	month	NA	97.7778	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	1.404	month	NA	95.1515	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	1.508	month	NA	93.0303	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	1.821	month	NA	85.8303	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	3.641	month	NA	80.6061	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	4.941	month	NA	78.1818	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	5.358	month	NA	75.0505	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	5.462	month	NA	59.7576	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	5.566	month	NA	54.3798	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	7.23	month	NA	52.2747	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	7.386	month	NA	46.6667	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	7.49	month	NA	43.8384	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	7.594	month	NA	41.0303	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	9.155	month	NA	35.3535	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	9.415	month	NA	32.5253	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	11.131	month	NA	28.8889	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	12.796	month	NA	25.6566	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	13.108	month	NA	17.9919	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	13.992	month	NA	14.2828	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	14.772	month	NA	11.1111	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	16.697	month	NA	5.4546	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA
+Ikeda2017	all	NA	46	LVN12	time to progression probability	sample mean	NA	NA	NA	mRECIST independent review	LVN12_TTP	18.361	month	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	percent	NA

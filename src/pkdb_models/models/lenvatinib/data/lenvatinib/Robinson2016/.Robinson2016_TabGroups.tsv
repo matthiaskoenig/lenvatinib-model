@@ -1,0 +1,57 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Robinson2016	all	392	NA	disease	392	NA	differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as radioiodine-refractory differentiated thyroid cancer (RR-DTC); the histology per arm is in the disease rows of LVN and PLA (Supplemental Table 1)
+Robinson2016	all	392	NA	healthy	392	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	all	392	NA	species	392	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	all	392	NA	sex	192	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	all	392	NA	sex	200	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN	261	all	age	261	NA	NA	NA	64.0	NA	NA	NA	27.0	89.0	NA	NA	NA	yr	NA
+Robinson2016	LVN	261	all	disease	53	NA	follicular thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Follicular, non-Hürthle cell; histology by investigator report
+Robinson2016	LVN	261	all	disease	48	NA	Hurthle cell thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hürthle cell; histology by investigator report
+Robinson2016	LVN	261	all	disease	132	NA	papillary thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Papillary; histology by investigator report
+Robinson2016	LVN	261	all	disease	28	NA	poorly differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Poorly differentiated; histology by investigator report
+Robinson2016	LVN	261	all	ecog	1	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	LVN	261	all	ecog	104	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	LVN	261	all	ecog	12	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	LVN	261	all	ecog	144	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	LVN	261	all	sex	136	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN	261	all	sex	125	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN	261	all	tumor size	61	NA	NA	NA	NA	NA	NA	NA	92.0	NA	NA	NA	NA	mm	tumor burden at baseline printed as > 92 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	LVN	261	all	tumor size	63	NA	NA	NA	NA	NA	NA	NA	61.0	92.0	NA	NA	NA	mm	tumor burden at baseline printed as 61-92 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	LVN	261	all	tumor size	65	NA	NA	NA	NA	NA	NA	NA	NA	35.0	NA	NA	NA	mm	tumor burden at baseline printed as <= 35 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	LVN	261	all	tumor size	72	NA	NA	NA	NA	NA	NA	NA	36.0	60.0	NA	NA	NA	mm	tumor burden at baseline printed as 36-60 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	LVN	261	all	tumor size	261	NA	NA	NA	59.1	NA	NA	NA	15.1	331.2	NA	NA	NA	mm	median tumor size at baseline as measured by the sum of diameters of target lesions for all patients receiving lenvatinib
+Robinson2016	LVN_bone	34	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_liver	14	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_lung	189	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_lymph	119	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_nonR	92	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_nonR_eval	76	LVN_nonR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_PD	16	LVN_nonR_eval	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_SD	60	LVN_nonR_eval	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_R	169	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_R24	NA	LVN_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_Rlt24	NA	LVN_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_TSlarge	NA	LVN	tumor size	NA	NA	NA	NA	NA	NA	NA	NA	59.1	NA	NA	NA	NA	mm	median baseline tumor size or greater; the median of all lenvatinib patients is 59.1 mm (TabText2), the median that splits the subgroups is not printed
+Robinson2016	LVN_TSsmall	NA	LVN	tumor size	NA	NA	NA	NA	NA	NA	NA	NA	NA	59.1	NA	NA	NA	mm	less than the median baseline tumor size; the median of all lenvatinib patients is 59.1 mm (TabText2), the median that splits the subgroups is not printed
+Robinson2016	LVN_Tx1y	NA	LVN	medication duration	NA	NA	NA	NA	NA	NA	NA	NA	1.0	NA	NA	NA	NA	yr	1 or more years of lenvatinib treatment
+Robinson2016	LVN_Txlt1y	NA	LVN	medication duration	NA	NA	NA	NA	NA	NA	NA	NA	NA	1.0	NA	NA	NA	yr	less than 1 year of lenvatinib treatment
+Robinson2016	LVN_W8gt	NA	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	LVN_W8lt	NA	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA	131	all	age	131	NA	NA	NA	61.0	NA	NA	NA	21.0	81.0	NA	NA	NA	yr	NA
+Robinson2016	PLA	131	all	disease	22	NA	follicular thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Follicular, non-Hürthle cell; histology by investigator report
+Robinson2016	PLA	131	all	disease	22	NA	Hurthle cell thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hürthle cell; histology by investigator report
+Robinson2016	PLA	131	all	disease	68	NA	papillary thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Papillary; histology by investigator report
+Robinson2016	PLA	131	all	disease	19	NA	poorly differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Poorly differentiated; histology by investigator report
+Robinson2016	PLA	131	all	ecog	2	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	PLA	131	all	ecog	61	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	PLA	131	all	ecog	68	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Robinson2016	PLA	131	all	sex	56	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA	131	all	sex	75	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA	131	all	tumor size	28	NA	NA	NA	NA	NA	NA	NA	NA	35.0	NA	NA	NA	mm	tumor burden at baseline printed as <= 35 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	PLA	131	all	tumor size	32	NA	NA	NA	NA	NA	NA	NA	36.0	60.0	NA	NA	NA	mm	tumor burden at baseline printed as 36-60 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	PLA	131	all	tumor size	34	NA	NA	NA	NA	NA	NA	NA	61.0	92.0	NA	NA	NA	mm	tumor burden at baseline printed as 61-92 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	PLA	131	all	tumor size	37	NA	NA	NA	NA	NA	NA	NA	92.0	NA	NA	NA	NA	mm	tumor burden at baseline printed as > 92 mm; the patients of this category (sum of target lesion diameters)
+Robinson2016	PLA_bone	16	PLA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA_liver	12	PLA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA_lung	103	PLA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Robinson2016	PLA_lymph	55	PLA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

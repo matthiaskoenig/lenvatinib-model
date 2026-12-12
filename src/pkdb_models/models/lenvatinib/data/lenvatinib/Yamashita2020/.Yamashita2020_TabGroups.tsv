@@ -1,0 +1,49 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Yamashita2020	all	168	NA	sex	31	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	sum of the arms of Table 1 (16 + 15)
+Yamashita2020	all	168	NA	sex	137	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	sum of the arms of Table 1 (65 + 72)
+Yamashita2020	all	168	NA	ethnicity	168	NA	japanese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	patients enrolled in Japan
+Yamashita2020	all	168	NA	disease	168	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	unresectable hepatocellular carcinoma, Child-Pugh class A, BCLC stage B or C, ECOG PS 0 or 1, at least one measurable target lesion (mRECIST)
+Yamashita2020	all	168	NA	healthy	168	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	all	168	NA	species	168	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	LVN	81	all	age	18	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Yamashita2020	LVN	81	all	age	21	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Yamashita2020	LVN	81	all	age	42	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65-75 years
+Yamashita2020	LVN	81	all	child-pugh score	81	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	Child-Pugh class B: 0 patients
+Yamashita2020	LVN	81	all	child-pugh score numeric	23	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	C-P score 6
+Yamashita2020	LVN	81	all	child-pugh score numeric	58	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	C-P score 5
+Yamashita2020	LVN	81	all	concentration	81	alpha-fetoprotein	NA	NA	57.1	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	median baseline total AFP; <200 ng/ml: 50, >=200 ng/ml: 31; the count is the size of the arm, the table prints no missing values
+Yamashita2020	LVN	81	all	disease	10	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: printed as Alcohol
+Yamashita2020	LVN	81	all	disease	37	NA	hcv	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: printed as Hepatitis C
+Yamashita2020	LVN	81	all	disease	23	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: hepatitis B
+Yamashita2020	LVN	81	all	ecog	5	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Yamashita2020	LVN	81	all	ecog	76	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Yamashita2020	LVN	81	all	extrahepatic metastasis	40	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	extrahepatic spread (EHS)
+Yamashita2020	LVN	81	all	extrahepatic metastasis	41	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	extrahepatic spread (EHS)
+Yamashita2020	LVN	81	all	portal vein invasion	66	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Yamashita2020	LVN	81	all	portal vein invasion	15	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Yamashita2020	LVN	81	all	sex	16	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	LVN	81	all	sex	65	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	LVN	81	all	weight	40	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Yamashita2020	LVN	81	all	weight	41	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Yamashita2020	LVN_ge60	40	LVN	weight	40	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg (starting dose 12 mg/day)
+Yamashita2020	LVN_lt60	41	LVN	weight	41	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg (starting dose 8 mg/day)
+Yamashita2020	SOF	87	all	age	26	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Yamashita2020	SOF	87	all	age	30	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Yamashita2020	SOF	87	all	age	31	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65-75 years
+Yamashita2020	SOF	87	all	child-pugh score	87	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	Child-Pugh class B: 0 patients
+Yamashita2020	SOF	87	all	child-pugh score numeric	20	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	C-P score 6
+Yamashita2020	SOF	87	all	child-pugh score numeric	67	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	C-P score 5
+Yamashita2020	SOF	87	all	concentration	87	alpha-fetoprotein	NA	NA	49.8	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	median baseline total AFP; <200 ng/ml: 59, >=200 ng/ml: 28; the count is the size of the arm, the table prints no missing values
+Yamashita2020	SOF	87	all	disease	6	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: printed as Alcohol
+Yamashita2020	SOF	87	all	disease	49	NA	hcv	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: printed as Hepatitis C
+Yamashita2020	SOF	87	all	disease	19	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of chronic liver disease: hepatitis B
+Yamashita2020	SOF	87	all	ecog	12	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Yamashita2020	SOF	87	all	ecog	75	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Yamashita2020	SOF	87	all	extrahepatic metastasis	42	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	extrahepatic spread (EHS)
+Yamashita2020	SOF	87	all	extrahepatic metastasis	45	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	extrahepatic spread (EHS)
+Yamashita2020	SOF	87	all	portal vein invasion	72	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Yamashita2020	SOF	87	all	portal vein invasion	15	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Yamashita2020	SOF	87	all	sex	15	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	SOF	87	all	sex	72	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Yamashita2020	SOF	87	all	weight	41	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Yamashita2020	SOF	87	all	weight	46	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg

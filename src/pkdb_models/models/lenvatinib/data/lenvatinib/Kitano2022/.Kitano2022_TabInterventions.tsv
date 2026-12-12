@@ -1,0 +1,4 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Kitano2022	LVN20	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	20.0	mg	NA
+Kitano2022	LVN20M	0.0	NA	day	1.0	21	oral	multiple dose	dosing	capsule	lenvatinib	20.0	mg	NA
+Kitano2022	PZB200	0.0	NA	day	NA	NA	iv	multiple dose	dosing	solution	pembrolizumab	200.0	mg	200 mg intravenous pembrolizumab every 3 weeks (Q3W) in 21-day cycles; the duration of the infusion is not reported.

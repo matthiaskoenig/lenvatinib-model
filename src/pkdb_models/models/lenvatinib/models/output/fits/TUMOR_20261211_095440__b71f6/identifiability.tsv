@@ -1,0 +1,2 @@
+parameter	value	unit	lower_bound	upper_bound	ci_lower	ci_upper	identifiability	n_points	cost_min	converged
+PD__kd_tumor	0.00029017542535273637	1/min	3.4722222222222224e-06	0.003472222222222222			non_identifiable	9	-69.92227288843787	True

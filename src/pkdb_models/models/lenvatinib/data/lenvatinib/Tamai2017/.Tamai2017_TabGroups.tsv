@@ -1,0 +1,40 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Tamai2017	all	452	NA	age	452	NA	NA	48.7	50.0	16.7	NA	NA	18.0	85.0	NA	NA	NA	yr	NA
+Tamai2017	all	452	NA	clearance	452	creatinine	NA	103.9	103.6	36.3	NA	NA	17.0	268.0	NA	NA	NA	ml/min	baseline creatinine clearance; the method of estimation is not reported
+Tamai2017	all	452	NA	concentration	452	albumin	NA	39.7	40.0	5.4	NA	NA	24.0	52.0	NA	NA	NA	g/l	baseline albumin; the matrix is not reported
+Tamai2017	all	452	NA	concentration	452	alp	NA	160.4	81.5	168.8	NA	NA	19.0	1133.0	NA	NA	NA	IU/l	baseline alkaline phosphatase; the matrix is not reported
+Tamai2017	all	452	NA	concentration	452	alt	NA	29.1	21.0	36.9	NA	NA	5.0	660.0	NA	NA	NA	IU/l	baseline alanine aminotransferase; the matrix is not reported
+Tamai2017	all	452	NA	concentration	452	ast	NA	33.8	22.0	49.0	NA	NA	8.0	930.0	NA	NA	NA	IU/l	baseline aspartate aminotransferase; the matrix is not reported
+Tamai2017	all	452	NA	concentration	452	bilirubin	NA	11.7	10.3	8.5	NA	NA	2.0	101.1	NA	NA	NA	µmol/l	baseline bilirubin; the matrix is not reported
+Tamai2017	all	452	NA	disease	220	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	HCC 65 and other tumor 155 (Table 1)
+Tamai2017	all	452	NA	ecog	2	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 2; missing in 298 subjects
+Tamai2017	all	452	NA	ecog	61	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 1; missing in 298 subjects
+Tamai2017	all	452	NA	ecog	91	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 0; missing in 298 subjects
+Tamai2017	all	452	NA	ethnicity	4	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Other Asian
+Tamai2017	all	452	NA	ethnicity	66	NA	black	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	ethnicity	253	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Tamai2017	all	452	NA	ethnicity	6	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	ethnicity	90	NA	japanese	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	ethnicity	33	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	healthy	220	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	subjects with HCC (65) and other tumors (155) of Table 1
+Tamai2017	all	452	NA	healthy	232	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Healthy subjects of Table 1
+Tamai2017	all	452	NA	sex	162	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	sex	290	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	species	452	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	all	452	NA	weight	452	NA	NA	75.8	75.1	17.7	NA	NA	42.7	147.0	NA	NA	NA	kg	NA
+Tamai2017	HCC	65	all	disease	65	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	advanced hepatocellular carcinoma
+Tamai2017	HCC	65	all	healthy	65	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	HCC	65	all	weight	65	NA	NA	NA	58.8	NA	NA	NA	NA	NA	NA	NA	NA	kg	Discussion: subjects with HCC in Study 202 had low body weight (median 58.8 kg)
+Tamai2017	HCC_ER	45	HCC	child-pugh score	45	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	phase 2 expansion of Study 202 in subjects with HCC Child-Pugh class A
+Tamai2017	early_DM	21	HCC_ER	weight	21	NA	NA	NA	54.3	NA	NA	NA	42.8	78.8	NA	NA	NA	kg	printed n = 21; 1 subject was not evaluable
+Tamai2017	no_early_DM	24	HCC_ER	weight	24	NA	NA	NA	67.6	NA	NA	NA	48.1	85.5	NA	NA	NA	kg	NA
+Tamai2017	Q1	NA	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	Q2	NA	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	Q3	NA	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	Q4	NA	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	T1	15	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	T2	15	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	T3	15	HCC_ER	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	healthy	232	all	healthy	232	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tamai2017	solid_tumor	155	all	disease	155	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	solid tumors of mixed types (Other tumor of Table 1)
+Tamai2017	solid_tumor	155	all	healthy	155	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

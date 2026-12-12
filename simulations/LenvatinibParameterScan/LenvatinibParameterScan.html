@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LenvatinibParameterScan | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>LenvatinibParameterScan</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>1</b></span>
+<span class="badge">datasets <b>0</b></span>
+<span class="badge">figures <b>10</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <p class="empty">The experiment has no datasets.</p>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (10)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">timecourse__dose_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_timecourse__dose_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__dose_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="timecourse__dose_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__dose_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_timecourse__dose_scan.svg" alt="timecourse__dose_scan" width="1296" height="1152">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">timecourse__food_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_timecourse__food_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__food_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="timecourse__food_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__food_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_timecourse__food_scan.svg" alt="timecourse__food_scan" width="1296" height="1152">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">timecourse__hepatic_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_timecourse__hepatic_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__hepatic_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="timecourse__hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__hepatic_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_timecourse__hepatic_scan.svg" alt="timecourse__hepatic_scan" width="1296" height="1152">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">timecourse__renal_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_timecourse__renal_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__renal_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="timecourse__renal_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__renal_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_timecourse__renal_scan.svg" alt="timecourse__renal_scan" width="1296" height="1152">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">timecourse__cyp3a4_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_timecourse__cyp3a4_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__cyp3a4_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="timecourse__cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__cyp3a4_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_timecourse__cyp3a4_scan.svg" alt="timecourse__cyp3a4_scan" width="1296" height="1152">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_dose_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_pk_dose_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_dose_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_dose_scan" data-figure-spec-src="LenvatinibParameterScan_pk_dose_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_pk_dose_scan.svg" alt="pk_dose_scan" width="2160" height="720">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_food_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_pk_food_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_food_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_food_scan" data-figure-spec-src="LenvatinibParameterScan_pk_food_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_pk_food_scan.svg" alt="pk_food_scan" width="2160" height="720">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_hepatic_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_pk_hepatic_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_hepatic_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_pk_hepatic_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_pk_hepatic_scan.svg" alt="pk_hepatic_scan" width="2160" height="720">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_renal_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_pk_renal_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_renal_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_renal_scan" data-figure-spec-src="LenvatinibParameterScan_pk_renal_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_pk_renal_scan.svg" alt="pk_renal_scan" width="2160" height="720">
+</figure>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_cyp3a4_scan</span>
+      <span class="exp">
+<a href="LenvatinibParameterScan_pk_cyp3a4_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_cyp3a4_scan.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_pk_cyp3a4_scan.spec.js">
+  <img loading="lazy" src="LenvatinibParameterScan_pk_cyp3a4_scan.svg" alt="pk_cyp3a4_scan" width="2160" height="720">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/scans/scan_parameters.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/scans/scan_parameters.py">scan_parameters.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Parameter scans of the lenvatinib model.&#34;&#34;&#34;
+
+from collections.abc import Mapping
+from typing import Any, ClassVar, Literal, NamedTuple, NotRequired, TypedDict, override
+
+import numpy as np
+import pandas as pd
+from sbmlsim import Q
+from sbmlsim.engine import import_core
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, ColorMap
+from sbmlsim.result import ScanResult
+from sbmlsim.result.scan import (
+    point_band,
+    point_timecourse,
+    scan_dimensions,
+    start_values,
+)
+from sbmlsim.simulation import Dimension, Scan, Simulation
+from sbmlsim.units import Quantity
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments.base_experiment import (
+    LenvatinibSimulationExperiment,
+)
+from pkdb_models.models.lenvatinib.lenvatinib_pk import summarize
+
+
+class ScanSpec(TypedDict):
+    &#34;&#34;&#34;Definition of a single parameter scan.
+
+    The parameters are scanned together, with the same values (e.g. the
+    activity of CYP3A4 in the intestine and in the liver); the first one is
+    the x axis of the figures.
+    &#34;&#34;&#34;
+
+    parameters: tuple[str, ...]
+    default: float
+    range: np.ndarray
+    scale: Literal[&#34;linear&#34;, &#34;log&#34;]
+    units: str
+    label: str
+    #: the colormap, a sequential or diverging colormap of matplotlib by its
+    #: name (a color scale of sbmlsim-core) or the colors at positions from 0
+    #: to 1 along the range
+    colormap: str | list[tuple[float, str]]
+    #: the labels of the ticks of the colorbar, the minimum, the default and
+    #: the maximum of the range without
+    ticks: NotRequired[dict[float, str]]
+    #: the name of the default in the legends, the dashed line of the
+    #: figures over the scan (`reference: 24 mg`)
+    reference: NotRequired[str]
+
+
+class Panel(NamedTuple):
+    &#34;&#34;&#34;A panel of the timecourses of a scan.&#34;&#34;&#34;
+
+    sid: str
+    #: the end of the time axis [hr]
+    tend: float
+    #: the distance of the ticks of the time axis [hr], matplotlib&#39;s
+    tick: float
+    #: a logarithmic axis
+    log: bool
+
+
+def _position(value: float, vmin: float, vmax: float) -&gt; float:
+    &#34;&#34;&#34;Get the position of a value on a logarithmic axis from vmin to vmax.&#34;&#34;&#34;
+    return float((np.log10(value) - np.log10(vmin)) / (np.log10(vmax) - np.log10(vmin)))
+
+
+def _with(values: np.ndarray, *extra: float) -&gt; np.ndarray:
+    &#34;&#34;&#34;Get the sorted values of a scan with the values `extra` added.&#34;&#34;&#34;
+    return np.unique(np.concatenate([values, np.asarray(extra, dtype=float)]))
+
+
+_CIRRHOSIS = LenvatinibSimulationExperiment.cirrhosis_map
+_CIRRHOSIS_COLORS = LenvatinibSimulationExperiment.cirrhosis_colors
+_RENAL = LenvatinibSimulationExperiment.renal_map
+_RENAL_COLORS = LenvatinibSimulationExperiment.renal_colors
+#: the diverging colormaps, whose light center is left out
+_DIVERGING = {&#34;RdBu&#34;, &#34;PuOr&#34;}
+
+
+class LenvatinibParameterScan(LenvatinibSimulationExperiment):
+    &#34;&#34;&#34;Scan the effect of parameters on the pharmacokinetics of an oral dose.
+
+    A single oral dose of 24 mg lenvatinib (capsules, the dose of the label),
+    simulated for 21 days: the terminal half-life is 36 hr, longer with the
+    strongest cirrhosis of the scans. The figures show the first day and the
+    7 days after the dose, lenvatinib, its metabolite M2 and the total
+    radioactivity (lenvatinib and its metabolites) in plasma, their excretion,
+    and the pharmacokinetic parameters of the non-compartmental analysis
+    (`lenvatinib_pk`) of lenvatinib and M2 in plasma over the scanned
+    parameter.
+
+    In a run over the draws of the fitted parameters (`run_simulation
+    pkdb_models.models.lenvatinib --uncertainty`) every point of a scan is
+    simulated for every draw; the figures draw the median of the draws with
+    the band of their quantiles.
+    &#34;&#34;&#34;
+
+    #: the end of the simulations [hr], 21 days
+    tend = 21 * 24
+    #: the end of the timecourses of the first day and of the later phase
+    #: [hr]; the scan is simulated to `tend` for the pharmacokinetic parameters
+    tend_day = 24
+    tend_plot = 7 * 24
+    #: the output times of a run over the draws [hr]: every 0.05 hr in the
+    #: first day (absorption and maximum, tmax about 3 hr), every hour after
+    #: it
+    times_uncertainty: ClassVar[tuple[float, ...]] = tuple(
+        np.unique(
+            np.concatenate([np.linspace(0, 24, 481), np.linspace(24, tend, 481)])
+        ).tolist()
+    )
+    #: the decades of the logarithmic axes of the concentrations
+    log_decades = 4
+    #: the oral dose of the scans [mg]
+    dose_lvn = 24
+    #: the opacity of the bands of the draws of the fitted parameters
+    band_alpha = 0.15
+    #: the share of the AUC which is extrapolated above which the analysis of
+    #: a point is marked
+    auc_extrap_warning = 0.2
+
+    #: the variables of the figures and of the pharmacokinetic parameters
+    selections = (
+        &#34;time&#34;,
+        &#34;PODOSE_lvn&#34;,
+        &#34;Carm_lvn&#34;,
+        &#34;Carm_lvn_m2&#34;,
+        &#34;Carm_lvntot&#34;,
+        &#34;Aurine_lvntot&#34;,
+        &#34;Aurine_lvn&#34;,
+        &#34;Afeces_lvntot&#34;,
+        &#34;CP_severity&#34;,
+        &#34;f_renal_function&#34;,
+        &#34;FED&#34;,
+        &#34;LI__f_cyp3a4&#34;,
+    )
+    #: the concentrations of the timecourses, lenvatinib first
+    concentrations: ClassVar[tuple[str, ...]] = (
+        &#34;Carm_lvn&#34;,
+        &#34;Carm_lvn_m2&#34;,
+        &#34;Carm_lvntot&#34;,
+    )
+    #: the excreted amounts of the timecourses
+    amounts: ClassVar[tuple[str, ...]] = (
+        &#34;Aurine_lvn&#34;,
+        &#34;Aurine_lvntot&#34;,
+        &#34;Afeces_lvntot&#34;,
+    )
+
+    #: the pharmacokinetic parameters of the analytes of `lenvatinib_pk`
+    pk_parameters: ClassVar[dict[str, tuple[str, ...]]] = {
+        &#34;lvn&#34;: (&#34;auc_inf_obs&#34;, &#34;cmax&#34;, &#34;tmax&#34;, &#34;thalf&#34;, &#34;cl_f&#34;, &#34;vz_f&#34;),
+        &#34;lvn_m2&#34;: (&#34;auc_inf_obs&#34;, &#34;cmax&#34;, &#34;tmax&#34;, &#34;thalf&#34;),
+    }
+    pk_names: ClassVar[dict[str, str]] = {
+        &#34;lvn&#34;: &#34;plasma lenvatinib&#34;,
+        &#34;lvn_m2&#34;: &#34;plasma M2&#34;,
+    }
+    pk_labels: ClassVar[Mapping[str, str]] = {
+        &#34;auc_inf_obs&#34;: &#34;AUC&#34;,
+        &#34;cmax&#34;: &#34;Cmax&#34;,
+        &#34;tmax&#34;: &#34;Tmax&#34;,
+        &#34;thalf&#34;: &#34;Half-life&#34;,
+        &#34;cl_f&#34;: &#34;CL/F&#34;,
+        &#34;vz_f&#34;: &#34;Vz/F&#34;,
+    }
+    pk_units: ClassVar[Mapping[str, str]] = {
+        &#34;auc_inf_obs&#34;: &#34;nM*hr&#34;,
+        &#34;cmax&#34;: &#34;nM&#34;,
+        &#34;tmax&#34;: &#34;hr&#34;,
+        &#34;thalf&#34;: &#34;hr&#34;,
+        &#34;cl_f&#34;: &#34;l/hr&#34;,
+        &#34;vz_f&#34;: &#34;l&#34;,
+    }
+
+    num_points = 10
+    scan_map: ClassVar[dict[str, ScanSpec]] = {
+        &#34;dose_scan&#34;: {
+            &#34;reference&#34;: &#34;24 mg&#34;,
+            &#34;parameters&#34;: (&#34;PODOSE_lvn&#34;,),
+            &#34;default&#34;: dose_lvn,
+            # the doses of the studies
+            &#34;range&#34;: np.array([2, 4, 8, 10, 12, 14, 18, 20, 24, 32]),
+            &#34;scale&#34;: &#34;linear&#34;,
+            &#34;units&#34;: &#34;mg&#34;,
+            &#34;label&#34;: &#34;dose [mg]&#34;,
+            &#34;colormap&#34;: &#34;Purples&#34;,
+        },
+        &#34;food_scan&#34;: {
+            &#34;reference&#34;: &#34;fasted&#34;,
+            &#34;parameters&#34;: (&#34;FED&#34;,),
+            &#34;default&#34;: 0.0,
+            # fasted (0) to a high fat meal (1)
+            &#34;range&#34;: np.linspace(0, 1, num=11),
+            &#34;scale&#34;: &#34;linear&#34;,
+            &#34;units&#34;: &#34;dimensionless&#34;,
+            &#34;label&#34;: &#34;fed state&#34;,
+            &#34;colormap&#34;: &#34;YlOrBr&#34;,
+            &#34;ticks&#34;: {0.0: &#34;0\nfasted&#34;, 0.5: &#34;0.5&#34;, 1.0: &#34;1\nfed&#34;},
+        },
+        &#34;hepatic_scan&#34;: {
+            &#34;reference&#34;: &#34;healthy&#34;,
+            &#34;parameters&#34;: (&#34;CP_severity&#34;,),
+            &#34;default&#34;: 0.0,
+            # healthy and the Child-Pugh classes A, B, C (1, 2, 3) of the
+            # library, 10 points as the old scan of the cirrhosis degree
+            &#34;range&#34;: np.linspace(0, 3, 10),
+            &#34;scale&#34;: &#34;linear&#34;,
+            &#34;units&#34;: &#34;dimensionless&#34;,
+            &#34;label&#34;: &#34;Child-Pugh class&#34;,
+            # the colors of the classes at their severity (of 0 to 3)
+            &#34;colormap&#34;: [
+                (0.0, &#34;#d0e1f2&#34;),
+                *(
+                    (_CIRRHOSIS[key] / 3, _CIRRHOSIS_COLORS[key])
+                    for key in (
+                        &#34;Mild cirrhosis&#34;,
+                        &#34;Moderate cirrhosis&#34;,
+                    )
+                ),
+                (1.0, _CIRRHOSIS_COLORS[&#34;Severe cirrhosis&#34;]),
+            ],
+            &#34;ticks&#34;: {
+                0.0: &#34;0&#34;,
+                _CIRRHOSIS[&#34;Mild cirrhosis&#34;]: &#34;CPA&#34;,
+                _CIRRHOSIS[&#34;Moderate cirrhosis&#34;]: &#34;CPB&#34;,
+                _CIRRHOSIS[&#34;Severe cirrhosis&#34;]: &#34;CPC&#34;,
+            },
+        },
+        &#34;renal_scan&#34;: {
+            &#34;reference&#34;: &#34;normal function&#34;,
+            &#34;parameters&#34;: (&#34;f_renal_function&#34;,),
+            &#34;default&#34;: 1.0,
+            # 0.1 to 2, with the default and the limits of the classes of the
+            # GFR; the classes are scaled to the healthy GFR of the reference
+            # individual (`ScaledRenalMap`), so the normal class (0.808) is not
+            # the default 1.0, which the range needs for its black curve
+            &#34;range&#34;: _with(
+                np.array([0.1, 0.14, 0.27, 0.7, 1.4, 2.0]),
+                1.0,
+                *(v for k, v in _RENAL.items() if k != &#34;End stage renal disease&#34;),
+            ),
+            &#34;scale&#34;: &#34;log&#34;,
+            &#34;units&#34;: &#34;dimensionless&#34;,
+            &#34;label&#34;: &#34;renal function (fold of normal)&#34;,
+            # the colors of the classes at their renal function (of 0.1 to 2),
+            # light greens for a normal and an increased renal function
+            &#34;colormap&#34;: [
+                (0.0, _RENAL_COLORS[&#34;End stage renal disease&#34;]),
+                *(
+                    (_position(_RENAL[key], 0.1, 2), _RENAL_COLORS[key])
+                    for key in (
+                        &#34;Severe renal impairment&#34;,
+                        &#34;Moderate renal impairment&#34;,
+                        &#34;Mild renal impairment&#34;,
+                    )
+                ),
+                (_position(1.0, 0.1, 2), &#34;#a1d99b&#34;),
+                (1.0, &#34;#d9f0d3&#34;),
+            ],
+            &#34;ticks&#34;: {0.1: &#34;0.1&#34;, 1.0: &#34;1&#34;, 2.0: &#34;2&#34;},
+        },
+        &#34;cyp3a4_scan&#34;: {
+            &#34;reference&#34;: &#34;normal activity&#34;,
+            &#34;parameters&#34;: (&#34;LI__f_cyp3a4&#34;,),
+            &#34;default&#34;: 1.0,
+            # inhibition (&lt; 1) and induction (&gt; 1) of hepatic CYP3A4, with
+            # the activities of the interaction studies (ketoconazole 0.05,
+            # rifampicin for 14 days 2.5)
+            &#34;range&#34;: _with(np.logspace(-1, 1, num=num_points), 0.05, 1.0, 2.5),
+            &#34;scale&#34;: &#34;log&#34;,
+            &#34;units&#34;: &#34;dimensionless&#34;,
+            &#34;label&#34;: &#34;hepatic CYP3A4 activity (fold)&#34;,
+            &#34;colormap&#34;: &#34;RdBu&#34;,
+            &#34;ticks&#34;: {0.05: &#34;0.05\ninhibition&#34;, 1.0: &#34;1&#34;, 10.0: &#34;10\ninduction&#34;},
+        },
+    }
+
+    @override
+    def simulations(self) -&gt; Mapping[str, Scan | Simulation]:
+        scans: dict[str, Scan | Simulation] = {}
+        grid: dict[str, Any] = (
+            {} if self.uncertainty is None else {&#34;times&#34;: self.times_uncertainty}
+        )
+        for scan_key, scan_data in self.scan_map.items():
+            # the simulation does not set what the dimension scans (the dose
+            # of the dose scan), the dimension would replace it
+            preinit_changes = {
+                **self.default_changes(),
+                &#34;PODOSE_lvn&#34;: Q(self.dose_lvn, &#34;mg&#34;),
+            }
+            for parameter in scan_data[&#34;parameters&#34;]:
+                preinit_changes.pop(parameter, None)
+            scans[f&#34;scan_po_{scan_key}&#34;] = Scan(
+                simulation=Simulation(
+                    time_unit=&#34;hr&#34;,
+                    end=self.tend,
+                    preinit_changes=preinit_changes,
+                    **grid,
+                ),
+                dimensions=[
+                    Dimension(
+                        &#34;dim_scan&#34;,
+                        values={
+                            parameter: Q(scan_data[&#34;range&#34;], scan_data[&#34;units&#34;])
+                            for parameter in scan_data[&#34;parameters&#34;]
+                        },
+                    ),
+                ],
+            )
+
+        return scans
+
+    def _across(self) -&gt; str | None:
+        &#34;&#34;&#34;Get the dimension of the draws of the fitted parameters, `None` without.&#34;&#34;&#34;
+        return None if self.uncertainty is None else self.uncertainty.id
+
+    def _scanned(self, res: ScanResult, parameter_id: str) -&gt; Quantity:
+        &#34;&#34;&#34;Get the values of the scanned parameter at the points of the scan.&#34;&#34;&#34;
+        values = start_values(res, parameter_id)
+        across = self._across()
+        if across is not None:
+            values = values.isel({across: 0})
+        return Q(values.values, res.units[parameter_id])
+
+    @staticmethod
+    def _scale(scan: ScanSpec) -&gt; tuple[ColorMap, float]:
+        &#34;&#34;&#34;Get the colormap of a scan and the part of it the range starts at.
+
+        The scans of the cirrhosis and of the renal function have the colors
+        of the classes of the impairments (`pkpdsim.impairment`) at the values
+        of the classes as stops. The colormaps of matplotlib leave out their
+        lightest colors, so that every curve is visible on white: the start of
+        a sequential colormap (the part 0.3 to 1), the center of a diverging
+        one (its parts 0 to 0.4 and 0.6 to 1 as stops).
+        &#34;&#34;&#34;
+        colormap = scan[&#34;colormap&#34;]
+        if not isinstance(colormap, str):
+            return colormap, 0.0
+        if colormap not in _DIVERGING:
+            return colormap.lower(), 0.3
+        core = import_core()
+        stops: list[tuple[float, str]] = []
+        # the halves of the colormap end next to the middle, as the 256 colors
+        # of matplotlib&#39;s `LinearSegmentedColormap.from_list` of them
+        for parts, positions in (
+            (np.linspace(0.0, 0.4, 9), np.linspace(0.0, 127 / 255, 9)),
+            (np.linspace(0.6, 1.0, 9), np.linspace(128 / 255, 1.0, 9)),
+        ):
+            colors = core.color_scale(colormap.lower(), 0.0, 1.0, parts.tolist())
+            stops.extend((float(x), c) for x, c in zip(positions, colors, strict=True))
+        return stops, 0.0
+
+    def _colors(self, scan: ScanSpec, values: np.ndarray) -&gt; list[str]:
+        &#34;&#34;&#34;Get the colors of values of a scan on its colormap (`_scale`).&#34;&#34;&#34;
+        rmin, rmax = float(scan[&#34;range&#34;][0]), float(scan[&#34;range&#34;][-1])
+        colormap, start = self._scale(scan)
+        return import_core().color_scale(
+            colormap,
+            rmin,
+            rmax,
+            np.asarray(values, dtype=float).tolist(),
+            log=scan[&#34;scale&#34;] == &#34;log&#34;,
+            start=start,
+        )
+
+    def _timecourse(
+        self, res: ScanResult, panel: Panel, point: dict[str, int]
+    ) -&gt; tuple[np.ndarray, np.ndarray, np.ndarray | None, np.ndarray | None]:
+        &#34;&#34;&#34;Get the timecourse of a point of a scan with the band of its draws.
+
+        Returns:
+            The time and the values (the median of the draws in a run over
+            them) until the end of the panel, and the lower and the upper
+            quantile of the draws, `None` without draws.
+        &#34;&#34;&#34;
+        sid = panel.sid
+        run = self.uncertainty
+        if run is None:
+            time, values = point_timecourse(res, sid, **point)
+            lower = upper = None
+        else:
+            time, lower, values, upper = point_band(
+                res, sid, across=run.id, quantiles=run.quantiles, **point
+            )
+        t = Q(time, res.units[&#34;time&#34;]).to(self.units[&#34;time&#34;]).magnitude
+        shown = t &lt;= panel.tend
+
+        def convert(v: np.ndarray | None) -&gt; np.ndarray | None:
+            &#34;&#34;&#34;Get the values until the end of the panel in the unit of the figure.&#34;&#34;&#34;
+            if v is None:
+                return None
+            return Q(v[shown], res.units[sid]).to(self.units[sid]).magnitude
+
+        return (
+            t[shown],
+            Q(values[shown], res.units[sid]).to(self.units[sid]).magnitude,
+            convert(lower),
+            convert(upper),
+        )
+
+    def _panels(self) -&gt; tuple[list[Panel], int]:
+        &#34;&#34;&#34;Get the panels of the timecourses of the scans and the number of columns.
+
+        The concentrations in the first day (linear) and in the 7 days after
+        the dose (logarithmic), the excreted amounts in the 7 days.
+        &#34;&#34;&#34;
+        panels = [
+            *(Panel(sid, self.tend_day, 4, log=False) for sid in self.concentrations),
+            *(Panel(sid, self.tend_plot, 24, log=True) for sid in self.concentrations),
+            *(Panel(sid, self.tend_plot, 24, log=False) for sid in self.amounts),
+        ]
+        return panels, len(self.concentrations)
+
+    @override
+    def charts(self) -&gt; dict[str, Chart]:
+        &#34;&#34;&#34;Get the figures of the scans, charts of sbmlsim.&#34;&#34;&#34;
+        # the pharmacokinetic parameters, per draw in a run over the draws
+        self.pk_dfs = self.calculate_lenvatinib_pk()
+
+        return {
+            **self._charts_timecourses(),
+            **self._charts_pharmacokinetics(),
+        }
+
+    def _colorbar(self, plot: ChartPlot, scan: ScanSpec) -&gt; None:
+        &#34;&#34;&#34;Draw the colorbar of a scan above the panels, the default marked.
+
+        As matplotlib&#39;s colorbar above the panels: 40 % of their width, the
+        ticks with their labels of several lines.
+        &#34;&#34;&#34;
+        rmin, rmax = float(scan[&#34;range&#34;][0]), float(scan[&#34;range&#34;][-1])
+        colormap, start = self._scale(scan)
+        ticks = scan.get(
+            &#34;ticks&#34;,
+            {value: f&#34;{value:g}&#34; for value in sorted({rmin, rmax, scan[&#34;default&#34;]})},
+        )
+        plot.colorbar(
+            colormap,
+            rmin,
+            rmax,
+            label=scan[&#34;label&#34;],
+            log=scan[&#34;scale&#34;] == &#34;log&#34;,
+            start=start,
+            ticks=list(ticks),
+            tick_labels=list(ticks.values()),
+            marks=[scan[&#34;default&#34;]],
+            placement=&#34;top&#34;,
+            length=0.4,
+        )
+
+    def _fonts(self, font: Mapping[str, Any]) -&gt; dict[str, float | str]:
+        &#34;&#34;&#34;Get the fonts of a chart of the scans, its titles and labels in `font`.&#34;&#34;&#34;
+        return {
+            &#34;title&#34;: font[&#34;size&#34;],
+            &#34;title_weight&#34;: font[&#34;weight&#34;],
+            &#34;label&#34;: font[&#34;size&#34;],
+            &#34;label_weight&#34;: font[&#34;weight&#34;],
+            &#34;tick&#34;: self.tick_font_size,
+            &#34;legend&#34;: self.tick_font_size - 3,
+        }
+
+    def _charts_timecourses(self) -&gt; dict[str, Chart]:
+        &#34;&#34;&#34;Timecourses of the variables for the values of every scan.
+
+        The default of the scanned parameter is black and drawn on top; the
+        axes include the bands of the draws.
+        &#34;&#34;&#34;
+        figures = {}
+        for scan_key, scan_data in self.scan_map.items():
+            panels, ncols = self._panels()
+            nrows = len(panels) // ncols
+            # a panel of 6 x 5 inch, the colorbar above the panels
+            chart = Chart(
+                6 * 72 * ncols,
+                72 * (5 * nrows + 1),
+                rows=nrows,
+                columns=ncols,
+                fonts=self._fonts(self.scan_font),
+            )
+            res = self.results[f&#34;task_scan_po_{scan_key}&#34;]
+            (scandim,) = scan_dimensions(res, self._across())
+            par_vec = self._scanned(res, scan_data[&#34;parameters&#34;][0]).magnitude
+            colors = self._colors(scan_data, par_vec)
+
+            for k, panel in enumerate(panels):
+                row, column = divmod(k, ncols)
+                curves = [
+                    self._timecourse(res, panel, {scandim: k_par})
+                    for k_par in range(len(par_vec))
+                ]
+                # the axes include the bands of the draws
+                top = max(
+                    float(np.max(c if upper is None else upper))
+                    for _, c, _, upper in curves
+                )
+                ends = [
+                    float((c if lower is None else lower)[-1])
+                    for _, c, lower, _ in curves
+                ]
+                bottom = min((end for end in ends if end &gt; 0), default=np.inf)
+                y_label = f&#34;{self.labels[panel.sid]} [{self.units[panel.sid]}]&#34;
+                if panel.log and np.isfinite(bottom):
+                    # from the lowest value at the end to the highest value,
+                    # at most `log_decades` below it
+                    y = ChartAxis(
+                        label=y_label,
+                        scale=&#34;log&#34;,
+                        min=max(0.5 * bottom, 10.0 ** (-self.log_decades) * top),
+                        max=2.0 * top,
+                    )
+                else:
+                    y = ChartAxis(
+                        label=y_label, min=0.0, max=1.05 * top if top &gt; 0 else 1.0
+                    )
+                plot = chart.plot(
+                    row,
+                    column,
+                    x=ChartAxis(
+                        label=self.axis_text(self.label_time, self.units[&#34;time&#34;]),
+                        min=0.0,
+                        max=float(panel.tend),
+                        ticks=np.arange(0, panel.tend + 1, panel.tick).tolist(),
+                    ),
+                    y=y,
+                    legend=False,
+                )
+                if k == 0:
+                    self._colorbar(plot, scan_data)
+                default = None
+                for k_par, (t, c, lower, upper) in enumerate(curves):
+                    color = colors[k_par]
+                    if np.isclose(scan_data[&#34;default&#34;], par_vec[k_par]):
+                        color = &#34;black&#34;
+                        default = (t, c)
+                    if lower is not None and upper is not None:
+                        plot.band(
+                            t,
+                            lower,
+                            upper,
+                            color=color,
+                            fill_opacity=self.band_alpha,
+                            line=&#34;none&#34;,
+                        )
+                    plot.curve(t, c, color=color, width=2.0)
+                # the default on top
+                if default is not None:
+                    plot.curve(*default, color=&#34;black&#34;, width=2.0)
+
+            figures[f&#34;timecourse__{scan_key}&#34;] = chart
+
+        return figures
+
+    def _summary(
+        self, df: pd.DataFrame, key: str, unit: str, target: str
+    ) -&gt; tuple[Quantity, Quantity, Quantity]:
+        &#34;&#34;&#34;Get a parameter at the points of a scan, the median and the band of the draws.
+
+        Returns:
+            The values (the median of the draws in a run over them), and the
+            lower and the upper quantile, the values without draws.
+        &#34;&#34;&#34;
+        run = self.uncertainty
+        if run is None:
+            values = Q(df[key].to_numpy(dtype=float), unit).to(target)
+            return values, values, values
+        summary = summarize(df, key, run.quantiles)
+        median, lower, upper = (
+            Q(summary[column].to_numpy(), unit).to(target)
+            for column in [&#34;median&#34;, &#34;lower&#34;, &#34;upper&#34;]
+        )
+        return median, lower, upper
+
+    def _charts_pharmacokinetics(self) -&gt; dict[str, Chart]:
+        &#34;&#34;&#34;Pharmacokinetic parameters over the scanned parameter.
+
+        A row per analyte, lenvatinib and its metabolite M2 in plasma. A
+        point whose AUC is extrapolated by more than `auc_extrap_warning` (in
+        a run over the draws in any draw) is a diamond.
+        &#34;&#34;&#34;
+        figures = {}
+        ncols = max(len(keys) for keys in self.pk_parameters.values())
+        for scan_key, scan_data in self.scan_map.items():
+            substances = list(self.pk_parameters)
+            chart = Chart(
+                5 * 72 * ncols,
+                5 * 72 * len(substances),
+                rows=len(substances),
+                columns=ncols,
+                fonts=self._fonts(self.scan_font),
+            )
+            sim_key = f&#34;scan_po_{scan_key}&#34;
+            res = self.results[f&#34;task_{sim_key}&#34;]
+            df_all = self.pk_dfs[sim_key]
+            x = self._scanned(res, scan_data[&#34;parameters&#34;][0]).magnitude
+            # the default black, as in the timecourses
+            colors = [
+                &#34;black&#34; if np.isclose(v, scan_data[&#34;default&#34;]) else color
+                for v, color in zip(x, self._colors(scan_data, x), strict=True)
+            ]
+
+            for krow, substance in enumerate(substances):
+                df = df_all[df_all.substance == substance]
+                warning = (
+                    (df[&#34;auc_extrap_fraction&#34;] &gt; self.auc_extrap_warning)
+                    .groupby(df[&#34;point&#34;])
+                    .any()
+                    .to_numpy()
+                )
+                for k, pk_key in enumerate(self.pk_parameters[substance]):
+                    y, y_lower, y_upper = self._summary(
+                        df,
+                        pk_key,
+                        df[f&#34;{pk_key}_unit&#34;].iloc[0],
+                        self.pk_units[pk_key],
+                    )
+                    legend = k == 0 and bool(warning.any())
+                    plot = chart.plot(
+                        krow,
+                        k,
+                        title=self.pk_names[substance],
+                        x=ChartAxis(label=scan_data[&#34;label&#34;], scale=scan_data[&#34;scale&#34;]),
+                        y=ChartAxis(
+                            label=self.axis_text(
+                                self.pk_labels[pk_key], self.pk_units[pk_key]
+                            ),
+                            min=0.0,
+                            max=1.1 * float(np.nanmax(y_upper.magnitude)),
+                        ),
+                        legend=legend,
+                        legend_swatches={
+                            &#34;auc_extrap&#34;: {
+                                &#34;line&#34;: &#34;none&#34;,
+                                &#34;marker&#34;: &#34;diamond&#34;,
+                                &#34;size&#34;: 9.0,
+                                &#34;marker_fill&#34;: &#34;white&#34;,
+                                &#34;marker_edge&#34;: &#34;black&#34;,
+                                &#34;marker_edge_width&#34;: 1.5,
+                            }
+                        }
+                        if legend
+                        else None,
+                    )
+                    plot.rule(
+                        scan_data[&#34;default&#34;],
+                        orientation=&#34;vertical&#34;,
+                        color=&#34;grey&#34;,
+                        line=&#34;dashed&#34;,
+                        width=1.5,
+                    )
+                    if self.uncertainty is not None:
+                        plot.band(
+                            x,
+                            y_lower.magnitude,
+                            y_upper.magnitude,
+                            color=&#34;black&#34;,
+                            fill_opacity=self.band_alpha,
+                            line=&#34;none&#34;,
+                        )
+                    plot.curve(x, y.magnitude, color=&#34;black&#34;, width=2.0)
+                    labelled = False
+                    for kp, (xp, yp, color) in enumerate(
+                        zip(x, y.magnitude, colors, strict=True)
+                    ):
+                        label = None
+                        if warning[kp] and legend and not labelled:
+                            label = f&#34;AUC extrapolated &gt; {100 * self.auc_extrap_warning:g} %&#34;
+                            labelled = True
+                        plot.curve(
+                            [xp],
+                            [yp],
+                            line=&#34;none&#34;,
+                            marker=&#34;diamond&#34; if warning[kp] else &#34;circle&#34;,
+                            size=9.0,
+                            color=color,
+                            marker_edge=&#34;black&#34;,
+                            marker_edge_width=1.5,
+                            label=label,
+                            legend=&#34;auc_extrap&#34; if label is not None else None,
+                        )
+
+            figures[f&#34;pk_{scan_key}&#34;] = chart
+
+        return figures
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(
+        LenvatinibParameterScan, output_dir=LenvatinibParameterScan.__name__
+    )
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/scans/scan_parameters.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/scans/scan_parameters.py">scan_parameters.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

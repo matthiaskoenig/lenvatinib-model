@@ -1,0 +1,34 @@
+{
+  "study": "Robinson2016",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "e625288dcea14a8480fe99713421d8455649937ee8d089b8b5ad2532032d43c7",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Robinson2016_Fig1.tsv": "ef88cff11548ca2992826eabbbd9da36cea2d0f367b5ef5f1a0d8562500cd27e",
+    ".Robinson2016_Fig2A.tsv": "29d3522910ad83c96a919b92e319143390caacf152d20d0ad15e455703b2cb82",
+    ".Robinson2016_Fig2B.tsv": "72062242bc313574baa6b50fb994dd85b18f953fa8fda1b9c3e9720ea19449b9",
+    ".Robinson2016_Fig2C.tsv": "9023fddcc4a20d4177ccf713cf7a2d50c42c36c4c5daee444b12b5c236e76c5c",
+    ".Robinson2016_Fig3A.tsv": "40148a2b36f228300195725382e8c6dec1b2792eb1dbfffa28601eab22ec027c",
+    ".Robinson2016_Fig3B.tsv": "44a19fae34259dafbbda10f792432606734f083daafb4d552788ff30b9d89ecd",
+    ".Robinson2016_Fig4.tsv": "09075d1bb9e85c9799f528d09df577ffb52fe7cdb8daaa6c69fa04779534bdd7",
+    ".Robinson2016_Tab1.tsv": "96dfe176a2d3f1acf1c7e69b756b3d84b73c46a33e62c6d1dbc68d60f562978c",
+    ".Robinson2016_TabGroups.tsv": "1efa264c8e619762d3dcdbb1cb764cd97d7db09513f94651628a66800af12d2c",
+    ".Robinson2016_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Robinson2016_TabInterventions.tsv": "aba821c25e9e40f3dc4b2cb3f25bd1bdbcdb83fd8a3b37adfe35e9755f8afbba",
+    ".Robinson2016_TabText3.tsv": "c3648e4133b78419cc26f3dc51f6114acf823d74e1114c886c4e5e20fd5d7793",
+    ".Robinson2016_TabText4.tsv": "2b02e98db8a94ab59e306afd339c565399bc88bbdcd1913402ccbc9162486fc8",
+    ".Robinson2016_TabText5.tsv": "777c3b8d5613613d631f0376dc393a3988af9adc1da5e6f9981dc60b05c965cc",
+    ".Robinson2016_TabText6.tsv": "fa1dac0a23d0f323b00d8e2ab598d6b997d833b190a75defc6e133fe06d5efa5",
+    ".Robinson2016_TabText8.tsv": "30c025de257f13c84d64e0b2c4b034c649b207dd77a036367dafc9985995c6e5"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

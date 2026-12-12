@@ -1,0 +1,24 @@
+{
+  "study": "Backes2021",
+  "collected": "2026-07-31",
+  "dating": "git",
+  "dating_commit": "7098e2260610407cd20755bce24ad293f55b264c",
+  "updated": "2026-12-09",
+  "released": "2026-07-31",
+  "pkdb_id": "PKDB01197",
+  "source_digest": "266c3c0e78fab12451907ba69e2222ba4da7d398b3c893511f1b32f4ea7be366",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Backes2021_FigS1.tsv": "9a34ea198812259c3aeed4a7e05503fba1034a5c80fb54ef5bcdf624c9b10a3e",
+    ".Backes2021_TabGroups.tsv": "e1ec45db04249e874a302534e809c6cd97a3dcebcb95a83e7f94b0a0be8123b1",
+    ".Backes2021_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Backes2021_TabInterventions.tsv": "a40321c5f8ed0ab1f96fd6ec9471a827534822880c9f4a6e85d3dfc144a03c50",
+    ".Backes2021_TabS1.tsv": "61286d89a9c3be67e13d2fe68e22d454047f030f30242436a123435f726205b7",
+    ".Backes2021_TabS2.tsv": "8cee8c68a01c1b5b12d3333118d4d2ec293790845ee777a166ee8169fc360012"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

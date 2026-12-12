@@ -1,0 +1,7 @@
+parameter	value	unit	lower_bound	upper_bound	ci_lower	ci_upper	identifiability	n_points	cost_min	converged
+PD__Emax_VEGF	0.6368287954338743	dimensionless	0.01	0.99			non_identifiable	12	0.03487459416111588	True
+PD__Emax_ANG2	0.6890286354688793	dimensionless	0.01	0.99			non_identifiable	14	0.03487459416111588	True
+PD__Emax_FGF19	4.120311391716513	dimensionless	0.01	50.0			non_identifiable	12	0.03487459416111588	True
+PD__Emax_FGF23	4.40391224433017	dimensionless	0.01	50.0			non_identifiable	14	0.03487459416111588	True
+PD__kout_FGF19	3.1904226619250856e-05	1/min	2.3104906018664845e-06	0.0004813522087221842			structural	7	0.03487459416111588	True
+PD__kout_FGF23	3.236602352709961e-05	1/min	2.3104906018664845e-06	0.0004813522087221842			structural	9	0.03487459416111588	True

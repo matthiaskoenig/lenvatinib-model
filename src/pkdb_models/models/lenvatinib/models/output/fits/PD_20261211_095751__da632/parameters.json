@@ -1,0 +1,33 @@
+{
+  "sets": [
+    {
+      "sid": "PD_20261211_095751__da632_0",
+      "values": {
+        "PD__Emax_VEGF": 0.7422540186443939,
+        "PD__Emax_ANG2": 0.8129545197348692,
+        "PD__Emax_FGF19": 5.1914875761681,
+        "PD__Emax_FGF23": 5.420547690884097,
+        "PD__kout_FGF19": 2.8490796719481546e-05,
+        "PD__kout_FGF23": 3.5349719894518485e-05,
+        "sigma_s__PD__VEGF_ratio": 0.0010000013351340721,
+        "sigma_s__PD__ANG2_ratio": 0.0010000016148723058,
+        "sigma_s__PD__FGF19_ratio": 0.0010000021758575287,
+        "sigma_s__PD__FGF23_ratio": 0.0010000020949133027
+      },
+      "units": {
+        "PD__Emax_VEGF": "dimensionless",
+        "PD__Emax_ANG2": "dimensionless",
+        "PD__Emax_FGF19": "dimensionless",
+        "PD__Emax_FGF23": "dimensionless",
+        "PD__kout_FGF19": "1/min",
+        "PD__kout_FGF23": "1/min",
+        "sigma_s__PD__VEGF_ratio": "dimensionless",
+        "sigma_s__PD__ANG2_ratio": "dimensionless",
+        "sigma_s__PD__FGF19_ratio": "dimensionless",
+        "sigma_s__PD__FGF23_ratio": "dimensionless"
+      },
+      "cost": 6.025706308910912,
+      "provenance": "optimization 'PD_20261211_095751__da632', run '0'"
+    }
+  ]
+}

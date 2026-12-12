@@ -1,0 +1,25 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Li2020a	fasted_CC	NA	9	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_end_lenvatinib_plasma_LVN8_fasted_CC	120.0	hr	NA	NA	552.6	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 484.7-635.8
+Li2020a	fasted_CC	NA	9	LVN8	auc_inf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_inf_lenvatinib_plasma_LVN8_fasted_CC	NA	NA	NA	NA	589.0	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 511.0-658.7
+Li2020a	fasted_CC	NA	9	LVN8	clearance	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	clearance_lenvatinib_plasma_LVN8_fasted_CC	NA	NA	NA	NA	13.6	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	interquartile range 12.2-15.7
+Li2020a	fasted_CC	NA	9	LVN8	cmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	cmax_lenvatinib_plasma_LVN8_fasted_CC	NA	NA	NA	NA	53.5	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	interquartile range 45.8-63.2
+Li2020a	fasted_CC	NA	9	LVN8	thalf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	thalf_lenvatinib_plasma_LVN8_fasted_CC	NA	NA	NA	NA	17.4	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 16.5-30.4
+Li2020a	fasted_CC	NA	9	LVN8	tmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	tmax_lenvatinib_plasma_LVN8_fasted_CC	NA	NA	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 1.5-2.5
+Li2020a	fed_CC	NA	4	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_end_lenvatinib_plasma_LVN8_fed_CC	120.0	hr	NA	NA	761.4	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 582.2-895.0
+Li2020a	fed_CC	NA	4	LVN8	auc_inf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_inf_lenvatinib_plasma_LVN8_fed_CC	NA	NA	NA	NA	784.1	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 604.1-914.8
+Li2020a	fed_CC	NA	4	LVN8	clearance	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	clearance_lenvatinib_plasma_LVN8_fed_CC	NA	NA	NA	NA	10.4	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	interquartile range 8.6-13.3
+Li2020a	fed_CC	NA	4	LVN8	cmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	cmax_lenvatinib_plasma_LVN8_fed_CC	NA	NA	NA	NA	49.9	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	interquartile range 46.6-55.2
+Li2020a	fed_CC	NA	4	LVN8	thalf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	thalf_lenvatinib_plasma_LVN8_fed_CC	NA	NA	NA	NA	20.9	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 16.8-29.4
+Li2020a	fed_CC	NA	4	LVN8	tmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	tmax_lenvatinib_plasma_LVN8_fed_CC	NA	NA	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 4.3-5.0
+Li2020a	fasted_CT+TT	NA	7	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_end_lenvatinib_plasma_LVN8_fasted_CT_TT	120.0	hr	NA	NA	701.8	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 533.4-1010.3
+Li2020a	fasted_CT+TT	NA	7	LVN8	auc_inf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_inf_lenvatinib_plasma_LVN8_fasted_CT_TT	NA	NA	NA	NA	722.2	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 553.1-1045.2
+Li2020a	fasted_CT+TT	NA	7	LVN8	clearance	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	clearance_lenvatinib_plasma_LVN8_fasted_CT_TT	NA	NA	NA	NA	11.1	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	interquartile range 7.6-14.5
+Li2020a	fasted_CT+TT	NA	7	LVN8	cmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	cmax_lenvatinib_plasma_LVN8_fasted_CT_TT	NA	NA	NA	NA	59.8	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	interquartile range 43.6-80.2
+Li2020a	fasted_CT+TT	NA	7	LVN8	thalf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	thalf_lenvatinib_plasma_LVN8_fasted_CT_TT	NA	NA	NA	NA	16.9	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 16.3-22.7
+Li2020a	fasted_CT+TT	NA	7	LVN8	tmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	tmax_lenvatinib_plasma_LVN8_fasted_CT_TT	NA	NA	NA	NA	2.5	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 2.0-3.0
+Li2020a	fed_CT+TT	NA	12	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_end_lenvatinib_plasma_LVN8_fed_CT_TT	120.0	hr	NA	NA	849.0	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 794.6-918.4
+Li2020a	fed_CT+TT	NA	12	LVN8	auc_inf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	auc_inf_lenvatinib_plasma_LVN8_fed_CT_TT	NA	NA	NA	NA	877.3	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	interquartile range 825.3-963.0
+Li2020a	fed_CT+TT	NA	12	LVN8	clearance	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	clearance_lenvatinib_plasma_LVN8_fed_CT_TT	NA	NA	NA	NA	9.1	NA	NA	NA	NA	NA	NA	NA	NA	l/hr	interquartile range 8.3-9.7
+Li2020a	fed_CT+TT	NA	12	LVN8	cmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	cmax_lenvatinib_plasma_LVN8_fed_CT_TT	NA	NA	NA	NA	56.9	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	interquartile range 46.6-72.9
+Li2020a	fed_CT+TT	NA	12	LVN8	thalf	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	thalf_lenvatinib_plasma_LVN8_fed_CT_TT	NA	NA	NA	NA	25.1	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 11.7-30.6
+Li2020a	fed_CT+TT	NA	12	LVN8	tmax	sample mean	NA	lenvatinib	plasma	UPLC MS/MS	tmax_lenvatinib_plasma_LVN8_fed_CT_TT	NA	NA	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	hr	interquartile range 5.0-5.8

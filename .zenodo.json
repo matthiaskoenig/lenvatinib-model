@@ -1,0 +1,42 @@
+{
+  "upload_type": "software",
+  "title": "Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib",
+  "creators": [
+    {
+      "orcid": "0009-0005-9147-0028",
+      "affiliation": "Freie Universität Berlin",
+      "name": "Bedón, Shelee"
+    },
+    {
+      "orcid": "0009-0000-7769-2154",
+      "affiliation": "Humboldt-Universität zu Berlin, Faculty of Life Sciences, Department of Biology, Institute of Theoretical Biology, Systems Medicine of the Liver",
+      "name": "Myshkina, Mariia"
+    },
+    {
+      "orcid": "0000-0003-1725-179X",
+      "affiliation": "University of Lübeck, Lübeck, Germany; University Hospital Schleswig-Holstein, Campus Lübeck, First Department of Medicine, Lübeck, Germany; Humboldt-Universität zu Berlin, Faculty of Life Sciences, Department of Biology, Institute of Theoretical Biology, Berlin, Germany",
+      "name": "König, Matthias"
+    }
+  ],
+  "description": "<p>This repository provides the lenvatinib physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model: its oral absorption and the effect of food, its distribution into the tissues, its hepatic metabolism by CYP3A4, aldehyde oxidase and non-enzymatic pathways, the biliary and renal excretion of lenvatinib and its metabolites, the changes of the exposure in patients with cancer, the circulating biomarkers VEGF, ANG2, FGF19 and FGF23, and the tumour response, thyroglobulin and progression-free survival in differentiated thyroid cancer and hepatocellular carcinoma.</p>\n<p>If you have any questions or problems please <a href=\"https://github.com/matthiaskoenig/lenvatinib-model/issues\">open an issue</a></p>\n<h2>Funding</h2><p>Mariia Myshkina was supported by the Federal Ministry of Education and Research (BMBF, Germany) within ATLAS by grant number 031L0304B and by the German Research Foundation (DFG) within Priority Programme SPP 2311 by grant number 465194077 (Subproject SimLivA). Matthias König was supported by the Federal Ministry of Research, Technology and Space (BMFTR, Germany) within ATLAS by grant number 031L0304B and by the German Research Foundation (DFG) within the Research Unit Program FOR 5151 QuaLiPerF (Quantifying Liver Perfusion-Function Relationship in Complex Resection - A Systems Medicine Approach) by grant number 436883643 and by grant number 465194077 (Priority Programme SPP 2311, Subproject SimLivA). This work was supported by the BMBF-funded de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) (031A537B, 031A533A, 031A538A, 031A533B, 031A535A, 031A537C, 031A534A, 031A532B).</p>",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "model",
+    "lenvatinib",
+    "tyrosine kinase inhibitor",
+    "pharmacokinetics",
+    "PBPK",
+    "physiologically based pharmacokinetic model",
+    "pharmacodynamics",
+    "PBPK/PD",
+    "thyroid cancer",
+    "hepatocellular carcinoma",
+    "tumour growth",
+    "SBML"
+  ],
+  "contributors": [],
+  "communities": [],
+  "grants": [],
+  "notes": "<h2>License</h2><ul><li>Source Code: <a href=\"https://opensource.org/license/MIT\">MIT</a></li><li>Documentation: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></li><li>Models: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></li></ul>"
+}

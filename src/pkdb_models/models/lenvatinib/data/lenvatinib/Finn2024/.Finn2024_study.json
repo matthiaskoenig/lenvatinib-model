@@ -1,0 +1,27 @@
+{
+  "study": "Finn2024",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "95f728e7ba1eb2ee0d3b445803d6369887d8f6ecaa3145cccf7dfac4f8628e68",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Finn2024_Fig1A.tsv": "93035a91fe70630d349dcb974cca133eaa7d3edb2f7d46f2ddae60265de15fb6",
+    ".Finn2024_Fig1B.tsv": "176e9260ab8efb5c70fbfd71d026f3091ad0120e408903dbdb8128b34c1cae51",
+    ".Finn2024_Fig2A.tsv": "d1492fd43e036c84889fb55acba09d7987033fae2071150303bf5126eaeb3257",
+    ".Finn2024_Fig2B.tsv": "522a585ac0666ce0bf0ab8dac325bedc2a7ca172b969cc612b92dc6abed1825c",
+    ".Finn2024_Tab1.tsv": "67b4316eb5ec70ee62530736d6b0c20c8d3fb6ac8afc08ada7464569dd28a233",
+    ".Finn2024_TabGroups.tsv": "bf65332c413c033460b97c29785fa3439ef04df4763b5490156c321adea84436",
+    ".Finn2024_TabIndividuals.tsv": "aa94e9091077b55c53ec7660685cc758b164ae3d55f273c999071028dfcf8847",
+    ".Finn2024_TabInterventions.tsv": "ab7462fc9e14b2e76865fa51a18c3e0f92da96e5dda7aa9923e7ac005a370cff",
+    ".Finn2024_TabText2.tsv": "13939d7ae44d275d87d0357ebce9c1b3135d1587ccfa0705fe4c7cc2ec6c580a"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

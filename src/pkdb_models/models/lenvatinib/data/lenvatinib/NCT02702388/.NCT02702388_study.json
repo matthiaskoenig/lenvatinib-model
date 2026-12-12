@@ -1,0 +1,27 @@
+{
+  "study": "NCT02702388",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "efff8212b636ab92738e1f6507ac0af623d4dfd144e40b9a03f085cf96a35570",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".NCT02702388_TabGroups.tsv": "debc0cf2b3d56e6af4347d3c664dea247278ee9b08c9559a56ce59186010a4c6",
+    ".NCT02702388_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".NCT02702388_TabInterventions.tsv": "326c55f75ce70d5a3de5b4473e5f2c0fd3f93a8fd47f315ddc6c935d8fde3e47",
+    ".NCT02702388_TabOM1.tsv": "8aadee18a873b62091056720dbcae39fd10c165731276b558f173b4db27c8e0c",
+    ".NCT02702388_TabOM10.tsv": "dee073fa9b37687a4f41d706851f237d0db92a9cd957976b37aa5205f1852bc9",
+    ".NCT02702388_TabOM3.tsv": "0ae47bf5ca1c2e279bd6cb9a75bf13bebac83aaf903ff04bb99c2119ca2b7313",
+    ".NCT02702388_TabOM7.tsv": "05e4007cdd26a187ad39f4b1d7e92ba4f14ab95aab18e53b51f11710f96e55c7",
+    ".NCT02702388_TabOM8.tsv": "056cf86fc96046d2b745a11b870024407a884f2916d230904bedf6c712c44536",
+    ".NCT02702388_TabOM9.tsv": "c96342f273f683f385c772b1a5e7f85e171d322618214eb6ce4afc163dc98b59"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "study": "Kitano2022",
+  "collected": "2026-08-14",
+  "dating": "git",
+  "dating_commit": "9a5c7a98e02501a1b75e0d905f5057faaf844147",
+  "updated": "2026-12-09",
+  "released": "2026-08-14",
+  "pkdb_id": "PKDB01212",
+  "source_digest": "3de1917703d749dd620891318f9fd546aa029688841cb44764bd5ff1d58fb2c1",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Kitano2022_FigS2.tsv": "1d3d7309b32370d4b9bdbc3f30847d9b1fbd908fa6760f032a3d8d0c7110b386",
+    ".Kitano2022_FigS3.tsv": "3e890fd2cff6b6d5bf76bd522d05b2dabe4155e8c8fea2e4e979272d18f87932",
+    ".Kitano2022_TabGroups.tsv": "3a1d5ab9ca463ca349fa2920ef903b9650f5f0a93109701795c27abb6d5fbd27",
+    ".Kitano2022_TabIndividuals.tsv": "16f08eee8ce89d38bfb9c3dd0e671c149a438a1cb31503a81448ae855f127d08",
+    ".Kitano2022_TabInterventions.tsv": "bb1c8380bc4b91d9645236d99a04288795ae46039f01858dc9b31726c09ca854",
+    ".Kitano2022_TabS5.tsv": "af7caf5dda67992682cc1f3068c9af8a9eb860c37aefc3352bb51043f1040e13"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

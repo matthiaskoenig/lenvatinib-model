@@ -1,0 +1,3 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Finn2024	LVN8	0.0	NA	day	NA	NA	oral	multiple dose	dosing	NR	lenvatinib	8.0	mg	lenvatinib 8 mg/day for patients with bodyweight <60 kg, in 28-day cycles; time 0 is the first dose (cycle 1 day 1); the dose form, the number of doses and dose modifications are not reported
+Finn2024	LVN12	0.0	NA	day	NA	NA	oral	multiple dose	dosing	NR	lenvatinib	12.0	mg	lenvatinib 12 mg/day for patients with bodyweight >=60 kg, in 28-day cycles; time 0 is the first dose (cycle 1 day 1); the dose form, the number of doses and dose modifications are not reported

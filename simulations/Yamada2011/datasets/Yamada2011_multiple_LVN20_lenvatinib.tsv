@@ -1,0 +1,8 @@
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	0.0	hr		ng/ml	0.00029353886520170545			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	1.0	hr		ng/ml	0.0006379140701869466			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	3.0	hr		ng/ml	0.0009113058145527808			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	5.0	hr		ng/ml	0.00060394508738228			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	6.0	hr		ng/ml	0.000494072998172703			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	8.0	hr		ng/ml	0.00032610223492479965			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Yamada2011	multiple		1	dimensionless	LVN20M	concentration	sample mean		lenvatinib	plasma	LC MS/MS	multiple_LVN20_lenvatinib	12.0	hr		ng/ml	0.00019629386684158741			mole/meter^3		ng/ml					ng/ml		dimensionless		

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig6Interactions | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>Fig6Interactions</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>2</b></span>
+<span class="badge">datasets <b>8</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model_female</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml">lenvatinib_body_female_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">dataset</th><th data-sort="text">file</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">Shumaker2015a__KTZ400_LVN5_lenvatinib</td><td><a href="datasets/Fig6Interactions_Shumaker2015a__KTZ400_LVN5_lenvatinib.tsv">datasets/Fig6Interactions_Shumaker2015a__KTZ400_LVN5_lenvatinib.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2015a__LVN5_lenvatinib</td><td><a href="datasets/Fig6Interactions_Shumaker2015a__LVN5_lenvatinib.tsv">datasets/Fig6Interactions_Shumaker2015a__LVN5_lenvatinib.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_RMP600M_multi</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600M_multi.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600M_multi.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_RMP600M_multi_free</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600M_multi_free.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600M_multi_free.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_RMP600_single</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600_single.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600_single.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_RMP600_single_free</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600_single_free.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_RMP600_single_free.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_alone</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_alone.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_alone.tsv</a></td></tr>
+      <tr><td class="mono">Shumaker2014a__LVN24_alone_free</td><td><a href="datasets/Fig6Interactions_Shumaker2014a__LVN24_alone_free.tsv">datasets/Fig6Interactions_Shumaker2014a__LVN24_alone_free.tsv</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">Fig6</span>
+      <span class="exp">
+<a href="Fig6Interactions_Fig6.svg">svg</a><a href="Fig6Interactions_Fig6.json">spec</a>      </span>
+    </header>
+    <figure data-figure="Fig6" data-figure-spec-src="Fig6Interactions_Fig6.spec.js">
+  <img loading="lazy" src="Fig6Interactions_Fig6.svg" alt="Fig6" width="1320" height="810">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig6_interactions.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig6_interactions.py">fig6_interactions.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Figure 6 of the manuscript: the CYP3A4 interactions of lenvatinib.
+
+A: plasma lenvatinib after 24 mg over the hepatic CYP3A4 activity (0.05- to
+10-fold of normal; normal black). B, C: AUC and Cmax relative to the normal
+activity with ketoconazole (Shumaker2015a) and rifampicin for 14 days and as
+a single dose (Shumaker2014a; open: unbound). A single
+rifampicin dose inhibits P-gp and the hepatic uptake, not CYP3A4, and is
+drawn at the normal activity. Purple and gold: the co-medications without an
+effect on CYP3A4, paclitaxel (Backes2021, 8 to 20 mg, left to right) and
+pembrolizumab (Kitano2022), whose studies have no arm without them: the
+reported AUC (until the end of the sampling) and Cmax over the ones of the
+model, drawn beside the normal activity. D: M2. E: Shumaker2015a, 5 mg with placebo or
+ketoconazole. F, G: Shumaker2014a, 24 mg alone and with rifampicin, total
+and unbound. H-L: the predictions of the patients over the hepatic CYP3A4
+activity, the labelled daily doses (DTC 24 mg, HCC 12 mg in Child-Pugh class
+A) over 52 weeks: the biomarkers on day 85 (H: DTC, I: HCC), the tumour size
+(J: DTC, SLD of RECIST 1.1; K: HCC, viable SLD of mRECIST) and its maximal
+change (L).
+&#34;&#34;&#34;
+
+from collections.abc import Mapping
+from typing import ClassVar, override
+
+from pkpdsim.pbpk import Sex
+from sbmlsim.plot.chart import Chart, ChartPlot
+from sbmlsim.simulation import Scan, Simulation
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments.manuscript.base import (
+    SEPARATOR,
+    ManuscriptFigure,
+)
+from pkdb_models.models.lenvatinib.experiments.manuscript.reported import (
+    ARMS_BY_SID,
+    SCAN_KEYS,
+    Ratio,
+    Value,
+    ratio,
+    ratio_counts,
+    reported_values,
+)
+from pkdb_models.models.lenvatinib.experiments.misc.pk_parameters import (
+    PKParametersExperiment,
+    arm_simulation,
+)
+from pkdb_models.models.lenvatinib.experiments.scans.scan_parameters import (
+    LenvatinibParameterScan,
+    ScanSpec,
+)
+from pkdb_models.models.lenvatinib.experiments.studies import (
+    Shumaker2014a,
+    Shumaker2015a,
+)
+
+_ACTIVITY = ManuscriptFigure.cyp3a4_interaction
+
+#: the arms with a perpetrator against the arm without
+RATIOS: tuple[Ratio, ...] = (
+    Ratio(
+        &#34;Shumaker2015a_KTZ400_LVN5&#34;,
+        &#34;Shumaker2015a_LVN5&#34;,
+        _ACTIVITY[&#34;ketoconazole&#34;],
+        &#34;ketoconazole&#34;,
+    ),
+    Ratio(
+        &#34;Shumaker2014a_multi&#34;,
+        &#34;Shumaker2014a_alone&#34;,
+        _ACTIVITY[&#34;rifampicin multiple&#34;],
+        &#34;rifampicin 14 days&#34;,
+    ),
+    Ratio(
+        &#34;Shumaker2014a_single&#34;,
+        &#34;Shumaker2014a_alone&#34;,
+        _ACTIVITY[&#34;rifampicin single&#34;],
+        &#34;rifampicin single dose&#34;,
+    ),
+)
+#: the arms with a co-medication which does not act on CYP3A4 (`ARMS` of
+#: `pk_parameters`): the key of the arm, its label, its color and its position
+#: on the axis of the activity, beside the normal activity. Backes2021: the
+#: first dose of 8 to 20 mg with paclitaxel 80 mg/m2 (women with endometrial
+#: cancer); Kitano2022: the first dose of 20 mg with pembrolizumab 200 mg
+#: (HCC). Their studies have no arm without the co-medication, so the ratio is
+#: the reported value to the one of the model without it.
+COMEDICATIONS: tuple[tuple[str, str, str, float], ...] = (
+    (&#34;Backes2021_8&#34;, &#34;paclitaxel / model&#34;, &#34;tab:purple&#34;, 0.66),
+    (&#34;Backes2021_12&#34;, &#34;paclitaxel / model&#34;, &#34;tab:purple&#34;, 0.73),
+    (&#34;Backes2021_16&#34;, &#34;paclitaxel / model&#34;, &#34;tab:purple&#34;, 0.81),
+    (&#34;Backes2021_20&#34;, &#34;paclitaxel / model&#34;, &#34;tab:purple&#34;, 0.89),
+    (&#34;Kitano2022&#34;, &#34;pembrolizumab / model&#34;, &#34;#e6ab02&#34;, 1.2),
+)
+#: the perpetrator of a group of the studies -&gt; its key of `cyp3a4_interaction`
+PERPETRATORS: dict[str, str] = {
+    &#34;LVN5&#34;: &#34;none&#34;,
+    &#34;KTZ400_LVN5&#34;: &#34;ketoconazole&#34;,
+    &#34;alone&#34;: &#34;none&#34;,
+    &#34;single&#34;: &#34;rifampicin single&#34;,
+    &#34;multi&#34;: &#34;rifampicin multiple&#34;,
+}
+#: the single dose of rifampicin, which does not change the activity of CYP3A4
+RIFAMPICIN_SINGLE_COLOR = &#34;tab:green&#34;
+#: the offset of the unbound ratios on the axis of the activity, beside the
+#: total ones
+UNBOUND_OFFSET = 1.12
+#: the labels of the groups of Shumaker2014a
+LABELS_2014: dict[str, str] = {
+    &#34;alone&#34;: &#34;alone&#34;,
+    &#34;single&#34;: &#34;+ rifampicin, single dose&#34;,
+    &#34;multi&#34;: &#34;+ rifampicin, 14 days&#34;,
+}
+#: the datasets of the groups of Shumaker2014a
+DATASETS_2014: dict[str, str] = {
+    &#34;alone&#34;: &#34;LVN24_alone&#34;,
+    &#34;single&#34;: &#34;LVN24_RMP600_single&#34;,
+    &#34;multi&#34;: &#34;LVN24_RMP600M_multi&#34;,
+}
+
+
+class Fig6Interactions(ManuscriptFigure):
+    &#34;&#34;&#34;Figure 6: the interactions via CYP3A4, the scan of its activity and the studies.&#34;&#34;&#34;
+
+    figure_id = &#34;Fig6&#34;
+    studies = (Shumaker2015a, Shumaker2014a)
+    scan_map: ClassVar[dict[str, ScanSpec]] = {
+        &#34;cyp3a4_scan&#34;: LenvatinibParameterScan.scan_map[&#34;cyp3a4_scan&#34;],
+    }
+
+    simulation_sexes: ClassVar[Mapping[str, Sex]] = {
+        sid: ARMS_BY_SID[sid].sex
+        for sid, *_ in COMEDICATIONS
+        if ARMS_BY_SID[sid].sex == Sex.FEMALE
+    }
+
+    def _pk_experiment(self) -&gt; PKParametersExperiment:
+        &#34;&#34;&#34;Get the experiment of the reported parameters, which reads their tables.&#34;&#34;&#34;
+        return PKParametersExperiment(
+            sid=PKParametersExperiment.__name__,
+            data_path=self.data_path,
+            ureg=self.ureg,
+        )
+
+    @override
+    def own_simulations(self) -&gt; Mapping[str, Scan | Simulation]:
+        &#34;&#34;&#34;Get the labelled daily doses of the patients over the activity of CYP3A4.
+
+        And the arms with a co-medication without an effect on CYP3A4, as
+        `PKParametersExperiment` simulates them (`arm_simulation`).
+        &#34;&#34;&#34;
+        return {
+            **self.pd_scans(&#34;cyp3a4_scan&#34;),
+            **{
+                sid: arm_simulation(self, ARMS_BY_SID[sid]) for sid, *_ in COMEDICATIONS
+            },
+        }
+
+    def _comedications(self, plot: ChartPlot, parameter: str, labels: bool) -&gt; None:
+        &#34;&#34;&#34;Draw the reported AUC or Cmax of the arms with a co-medication to the model.
+
+        The area is the one until the end of the sampling of the study, the
+        ratio the reported value over the one of the simulation of the arm
+        without the co-medication; the error bar is the spread of the reported
+        value.
+        &#34;&#34;&#34;
+        experiment = self._pk_experiment()
+        counts: dict[str, list[float]] = {}
+        for sid, label, *_ in COMEDICATIONS:
+            counts.setdefault(label, []).extend(
+                item.count for item in experiment.reported(ARMS_BY_SID[sid])[:1]
+            )
+        seen: set[str] = set()
+        for sid, label, color, x in COMEDICATIONS:
+            points = experiment.arm_points(
+                ARMS_BY_SID[sid], self.results[f&#34;task_{sid}&#34;]
+            )
+            for point, (low, high) in points:
+                if point.free or point.parameter not in (
+                    (&#34;auc_inf&#34;, &#34;auc_end&#34;) if parameter == &#34;auc&#34; else (parameter,)
+                ):
+                    continue
+                self.reported_point(
+                    plot,
+                    x,
+                    Value(
+                        point.observed / point.predicted,
+                        low / point.predicted,
+                        high / point.predicted,
+                    ),
+                    color=color,
+                    label=self.with_n(label, counts[label])
+                    if labels and label not in seen
+                    else None,
+                )
+                seen.add(label)
+                break
+
+    def _color(self, group: str) -&gt; str:
+        &#34;&#34;&#34;Get the color of a group at the activity of CYP3A4 of its perpetrator.&#34;&#34;&#34;
+        perpetrator = PERPETRATORS[group]
+        if perpetrator == &#34;none&#34;:
+            return &#34;black&#34;
+        if perpetrator == &#34;rifampicin single&#34;:
+            return RIFAMPICIN_SINGLE_COLOR
+        return self.scan_colors(&#34;cyp3a4_scan&#34;, [_ACTIVITY[perpetrator]])[0]
+
+    def _unbound(self, plot: ChartPlot, measurement: str) -&gt; None:
+        &#34;&#34;&#34;Draw the ratios of the unbound lenvatinib of Shumaker2014a to the arm alone.
+
+        The geometric means of the unbound AUC to infinity and Cmax of Table
+        2, as open squares in the color of the arm, beside the total ones.
+        &#34;&#34;&#34;
+        df = self.load_dataframe(&#34;Tab2&#34;, study=Shumaker2014a.__name__)
+        self.mark_validation(plot)
+        rows = df[
+            (df[&#34;measurement_type&#34;] == measurement)
+            &amp; df[&#34;comments&#34;].astype(str).str.startswith(&#34;unbound&#34;)
+        ]
+        gmean = {
+            group: float(rows[rows[&#34;group&#34;] == group][&#34;gmean&#34;].iloc[0])
+            for group in (&#34;alone&#34;, &#34;single&#34;, &#34;multi&#34;)
+        }
+        count = {
+            group: float(rows[rows[&#34;group&#34;] == group][&#34;count&#34;].iloc[0])
+            for group in (&#34;alone&#34;, &#34;single&#34;, &#34;multi&#34;)
+        }
+        for group, label in ((&#34;multi&#34;, &#34;14 days&#34;), (&#34;single&#34;, &#34;single dose&#34;)):
+            perpetrator = PERPETRATORS[group]
+            color = self._color(group)
+            plot.curve(
+                [_ACTIVITY[perpetrator] * UNBOUND_OFFSET],
+                [gmean[group] / gmean[&#34;alone&#34;]],
+                line=&#34;none&#34;,
+                marker=&#34;square&#34;,
+                color=color,
+                marker_fill=&#34;white&#34;,
+                marker_edge=color,
+                marker_edge_width=1.5,
+                label=self.with_n(
+                    f&#34;rifampicin {label}, unbound&#34;, [count[group], count[&#34;alone&#34;]]
+                )
+                if measurement == &#34;cmax&#34;
+                else None,
+            )
+
+    @override
+    def chart(self) -&gt; Chart:
+        chart = self.new_chart(3, 4)
+        scan = &#34;cyp3a4_scan&#34;
+        reported = reported_values(
+            PKParametersExperiment(
+                sid=PKParametersExperiment.__name__,
+                data_path=self.data_path,
+                ureg=self.ureg,
+            )
+        )
+
+        # A: the scan of the activity of CYP3A4
+        plot = chart.plot(
+            0,
+            0,
+            title=&#34;single dose, CYP3A4 activity&#34;,
+            x=self.time_axis(24, 4),
+            y=self.y_axis(&#34;Carm_lvn&#34;),
+            legend=False,
+        )
+        self.scan_timecourses(plot, scan, &#34;Carm_lvn&#34;, end=24, colorbar=True)
+        self.letter(plot, &#34;A&#34;)
+
+        # B, C: AUC and Cmax relative to the normal activity
+        groups = {
+            &#34;ketoconazole&#34;: &#34;KTZ400_LVN5&#34;,
+            &#34;rifampicin 14 days&#34;: &#34;multi&#34;,
+            &#34;rifampicin single dose&#34;: &#34;single&#34;,
+        }
+        for column, parameter in enumerate((&#34;auc&#34;, &#34;cmax&#34;), start=1):
+            pk_key = SCAN_KEYS[&#34;auc_inf&#34; if parameter == &#34;auc&#34; else parameter]
+            # B names the arms, C the unbound ratios
+            plot = chart.plot(
+                0,
+                column,
+                title=f&#34;{self.pk_labels[pk_key]} / normal&#34;,
+                x=self.scan_axis(scan),
+                y=self.parameter_axis(pk_key, relative=True, high=2.5),
+                legend=True,
+                legend_loc=&#34;upper right&#34;,
+            )
+            self.scan_parameter(plot, scan, pk_key, relative=True)
+            plot.rule(1.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+            for item in RATIOS:
+                self.reported_point(
+                    plot,
+                    item.x,
+                    ratio(reported, item, parameter),
+                    color=self._color(groups[item.label]),
+                    label=self.with_n(
+                        item.label, ratio_counts(reported, RATIOS, item.label)
+                    )
+                    if column == 1
+                    else None,
+                )
+            self._unbound(plot, &#34;auc_inf&#34; if parameter == &#34;auc&#34; else &#34;cmax&#34;)
+            self._comedications(plot, parameter, labels=column == 2)
+            self.letter(plot, &#34;BC&#34;[column - 1])
+
+        # D: M2 over the activity of CYP3A4
+        plot = chart.plot(
+            0,
+            3,
+            title=f&#34;single dose, {self.labels[&#39;Carm_lvn_m2&#39;]}&#34;,
+            x=self.time_axis(24, 4),
+            y=self.y_axis(&#34;Carm_lvn_m2&#34;),
+            legend=False,
+        )
+        self.scan_timecourses(plot, scan, &#34;Carm_lvn_m2&#34;, end=24)
+        self.letter(plot, &#34;D&#34;)
+
+        # E: Shumaker2015a, five days
+        # the absorption and the first two days on a linear axis
+        end, tick = 48, 8
+        plot = chart.plot(
+            1,
+            0,
+            title=&#34;Shumaker2015a, ketoconazole&#34;,
+            x=self.time_axis(end, tick),
+            y=self.y_axis(&#34;Carm_lvn&#34;),
+            legend=True,
+            legend_loc=&#34;upper right&#34;,
+        )
+        for group in Shumaker2015a.groups:
+            color = self._color(group)
+            key = f&#34;{Shumaker2015a.__name__}{SEPARATOR}{group}&#34;
+            label = Shumaker2015a.legend[group]
+            self.simulation_curve(
+                plot, key, &#34;Carm_lvn&#34;, color=color, end=end, label=label
+            )
+            self.data_points(plot, f&#34;{key}_lenvatinib&#34;, color=color, label=label)
+        self.letter(plot, &#34;E&#34;)
+
+        # F, G: Shumaker2014a, total and unbound
+        for column, (sid, suffix) in enumerate(
+            ((&#34;Carm_lvn&#34;, &#34;&#34;), (&#34;Carm_free_lvn&#34;, &#34;_free&#34;)), start=1
+        ):
+            plot = chart.plot(
+                1,
+                column,
+                title=&#34;Shumaker2014a&#34;,
+                x=self.time_axis(24, 4),
+                y=self.y_axis(sid),
+                legend=column == 1,
+                legend_loc=&#34;upper right&#34;,
+            )
+            for group in Shumaker2014a.groups:
+                color = self._color(group)
+                key = f&#34;{Shumaker2014a.__name__}{SEPARATOR}{group}&#34;
+                label = LABELS_2014[group]
+                self.simulation_curve(plot, key, sid, color=color, end=24, label=label)
+                self.data_points(
+                    plot,
+                    f&#34;{Shumaker2014a.__name__}{SEPARATOR}{DATASETS_2014[group]}{suffix}&#34;,
+                    color=color,
+                    marker=&#34;square&#34;,
+                    label=label,
+                )
+            self.letter(plot, &#34;FG&#34;[column - 1])
+
+        # H-L: the biomarkers and the tumour of the patients
+        self.pd_panels(chart, scan, [(1, 3), (2, 0), (2, 1), (2, 2), (2, 3)])
+        return chart
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(Fig6Interactions, output_dir=Fig6Interactions.__name__)
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig6_interactions.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig6_interactions.py">fig6_interactions.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

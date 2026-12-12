@@ -1,0 +1,11 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Dubbelman2015	all	6	NA	age	6	NA	NA	NA	49.0	NA	NA	NA	34.0	64.0	NA	NA	NA	yr	NA
+Dubbelman2015	all	6	NA	body surface area	6	NA	NA	2.17	NA	NA	NA	NA	1.7	3.1	NA	NA	NA	m^2	NA
+Dubbelman2015	all	6	NA	disease	6	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	healthy	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	height	6	NA	NA	179.8	NA	NA	NA	NA	168.0	210.0	NA	NA	NA	cm	NA
+Dubbelman2015	all	6	NA	pregnant	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	sex	3	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	species	6	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Dubbelman2015	all	6	NA	weight	6	NA	NA	95.7	NA	NA	NA	NA	60.0	166.0	NA	NA	NA	kg	NA

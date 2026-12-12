@@ -1,0 +1,27 @@
+{
+  "sets": [
+    {
+      "sid": "TUMOR_20261212_054625__c7ce7_0",
+      "values": {
+        "PD__kg_tumor": 1.995818057244304e-06,
+        "PD__kd_tumor": 0.00028651090647357444,
+        "PD__f_res_tumor": 0.35323324459385824,
+        "PD__Emax_growth_tumor": 3.3401954212488336,
+        "PD__k_clear_tumor": 2.2643450649531113e-05,
+        "sigma_s__PD__SLD_ratio": 0.015600231320905635,
+        "sigma_s__PD__Tg_ratio": 0.2633729477857997
+      },
+      "units": {
+        "PD__kg_tumor": "1/min",
+        "PD__kd_tumor": "1/min",
+        "PD__f_res_tumor": "dimensionless",
+        "PD__Emax_growth_tumor": "dimensionless",
+        "PD__k_clear_tumor": "1/min",
+        "sigma_s__PD__SLD_ratio": "dimensionless",
+        "sigma_s__PD__Tg_ratio": "dimensionless"
+      },
+      "cost": -69.92296091641856,
+      "provenance": "optimization 'TUMOR_20261212_054625__c7ce7', run '0'"
+    }
+  ]
+}

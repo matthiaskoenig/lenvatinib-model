@@ -1,0 +1,43 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+NCT02702388	all	152	NA	age	152	NA	NA	64.4	NA	11.18	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT02702388	all	152	NA	disease	152	NA	differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as 131I-refractory differentiated thyroid cancer (RR-DTC)
+NCT02702388	all	152	NA	ethnicity	22	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Asian
+NCT02702388	all	152	NA	ethnicity	5	NA	black	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Black or African American
+NCT02702388	all	152	NA	ethnicity	86	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): White
+NCT02702388	all	152	NA	ethnicity	7	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Hispanic or Latino
+NCT02702388	all	152	NA	ethnicity	138	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Not Hispanic or Latino; ethnicity unknown or not reported: 7
+NCT02702388	all	152	NA	ethnicity	38	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Unknown or Not Reported; American Indian or Alaska Native 0, More than one race 0
+NCT02702388	all	152	NA	ethnicity	1	NA	pacific islander	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Native Hawaiian or Other Pacific Islander
+NCT02702388	all	152	NA	sex	74	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	all	152	NA	sex	78	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	all	152	NA	healthy	152	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	all	152	NA	species	152	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18	77	all	age	77	NA	NA	64.4	NA	11.79	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT02702388	G18	77	all	ethnicity	11	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Asian
+NCT02702388	G18	77	all	ethnicity	2	NA	black	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Black or African American
+NCT02702388	G18	77	all	ethnicity	40	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): White
+NCT02702388	G18	77	all	ethnicity	4	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Hispanic or Latino
+NCT02702388	G18	77	all	ethnicity	67	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Not Hispanic or Latino; ethnicity unknown or not reported: 6
+NCT02702388	G18	77	all	ethnicity	23	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Unknown or Not Reported; American Indian or Alaska Native 0, More than one race 0
+NCT02702388	G18	77	all	ethnicity	1	NA	pacific islander	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Native Hawaiian or Other Pacific Islander
+NCT02702388	G18	77	all	sex	40	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18	77	all	sex	37	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18_DR	45	G18	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18_DR1	20	G18_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18_DR2	13	G18_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18_DR3	8	G18_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G18_DR4	4	G18_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24	75	all	age	75	NA	NA	64.3	NA	10.58	NA	NA	NA	NA	NA	NA	NA	yr	NA
+NCT02702388	G24	75	all	ethnicity	11	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Asian
+NCT02702388	G24	75	all	ethnicity	3	NA	black	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Black or African American
+NCT02702388	G24	75	all	ethnicity	46	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): White
+NCT02702388	G24	75	all	ethnicity	3	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Hispanic or Latino
+NCT02702388	G24	75	all	ethnicity	71	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Ethnicity (NIH/OMB): Not Hispanic or Latino; ethnicity unknown or not reported: 1
+NCT02702388	G24	75	all	ethnicity	15	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Race (NIH/OMB): Unknown or Not Reported; American Indian or Alaska Native 0, More than one race 0
+NCT02702388	G24	75	all	sex	34	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24	75	all	sex	41	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24_DR	53	G24	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24_DR1	17	G24_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24_DR2	20	G24_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24_DR3	13	G24_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+NCT02702388	G24_DR4	3	G24_DR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

@@ -1,0 +1,33 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Tahara2017	all	392	NA	age	392	NA	NA	61.9	NA	NA	NA	NA	21.0	89.0	NA	NA	NA	yr	NA
+Tahara2017	all	392	NA	ecog	15	NA	NA	NA	NA	NA	NA	NA	2.0	3.0	NA	NA	NA	dimensionless	ECOG performance status 2-3
+Tahara2017	all	392	NA	ecog	377	NA	NA	NA	NA	NA	NA	NA	0.0	1.0	NA	NA	NA	dimensionless	ECOG performance status 0-1
+Tahara2017	all	392	NA	sex	192	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	all	392	NA	sex	200	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	not printed; computed as the group size 392 minus 192 female patients
+Tahara2017	all	392	NA	disease	392	NA	differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	radioiodine-refractory differentiated thyroid cancer of mixed histology (Table 1: follicular 133 (34%) of which Hürthle cell 58 (15%), papillary 259 (66%) of which poorly differentiated 47 (12%)); no group of the paper has a single histology, so the subjects inherit differentiated thyroid cancer; poorly differentiated carcinomas were classified as papillary (no central review of histology)
+Tahara2017	all	392	NA	healthy	392	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	all	392	NA	species	392	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	blood	387	all	age	387	NA	NA	61.9	NA	NA	NA	NA	21.0	89.0	NA	NA	NA	yr	NA
+Tahara2017	blood	387	all	ecog	15	NA	NA	NA	NA	NA	NA	NA	2.0	3.0	NA	NA	NA	dimensionless	ECOG performance status 2-3
+Tahara2017	blood	387	all	ecog	372	NA	NA	NA	NA	NA	NA	NA	0.0	1.0	NA	NA	NA	dimensionless	ECOG performance status 0-1
+Tahara2017	blood	387	all	sex	189	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	blood	387	all	sex	198	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	not printed; computed as the group size 387 minus 189 female patients
+Tahara2017	LEN	261	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_blood	NA	LEN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_CRPR	NA	LEN_blood	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_other	NA	LEN_blood	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_tumour	123	LEN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_BRAFwt	97	LEN_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	LEN_RASwt	88	LEN_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO	131	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_blood	NA	PBO	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_tumour	60	PBO	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_BRAFmu	19	PBO_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_BRAFwt	40	PBO_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_RASmu	7	PBO_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	PBO_RASwt	53	PBO_tumour	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	tumour	183	all	age	183	NA	NA	61.3	NA	NA	NA	NA	21.0	85.0	NA	NA	NA	yr	NA
+Tahara2017	tumour	183	all	ecog	178	NA	NA	NA	NA	NA	NA	NA	0.0	1.0	NA	NA	NA	dimensionless	ECOG performance status 0-1
+Tahara2017	tumour	183	all	ecog	5	NA	NA	NA	NA	NA	NA	NA	2.0	3.0	NA	NA	NA	dimensionless	ECOG performance status 2-3
+Tahara2017	tumour	183	all	sex	80	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Tahara2017	tumour	183	all	sex	103	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	not printed; computed as the group size 183 minus 80 female patients

@@ -1,0 +1,51 @@
+[project]
+site_name = "Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib"
+site_url = "https://matthiaskoenig.github.io/lenvatinib-model/"
+site_description = "This repository provides the lenvatinib physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model: its oral absorption and the effect of food, its distribution into the tissues, its hepatic metabolism by CYP3A4, aldehyde oxidase and non-enzymatic pathways, the biliary and renal excretion of lenvatinib and its metabolites, the changes of the exposure in patients with cancer, the circulating biomarkers VEGF, ANG2, FGF19 and FGF23, and the tumour response, thyroglobulin and progression-free survival in differentiated thyroid cancer and hepatocellular carcinoma."
+site_author = "Shelee Bedón, Mariia Myshkina and Matthias König"
+
+copyright = "Copyright &copy; 2026 Shelee Bedón, Mariia Myshkina and Matthias König"
+
+# pages as `simulations.html`, so the reports which the docs workflow copies into
+# the site (`simulations/`, `fit/`) do not replace the pages of the same name
+use_directory_urls = false
+
+repo_url = "https://github.com/matthiaskoenig/lenvatinib-model"
+repo_name = "matthiaskoenig/lenvatinib-model"
+
+nav = [
+  { "Home" = "index.md" },
+  { "App" = "app.md" },
+  { "Running the model" = "running.md" },
+  { "Models" = "models.md" },
+  { "Simulations" = "simulations.md" },
+  { "Fit" = "fit.md" },
+  { "Credibility" = "credibility.md" },
+  { "Release notes" = "release-notes.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "teal"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "teal"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/matthiaskoenig/lenvatinib-model"

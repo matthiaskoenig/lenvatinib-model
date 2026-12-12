@@ -1,0 +1,26 @@
+{
+  "study": "Li2020a",
+  "collected": "2026-06-28",
+  "dating": "git",
+  "dating_commit": "dcaf9ff6baa40fbb039046b462f2ab50f6c5771c",
+  "updated": "2026-12-09",
+  "released": "2026-06-05",
+  "pkdb_id": "PKDB01179",
+  "source_digest": "15e4990b2e85960735e976777545370883ed89ba2ac171838c35c5bf1e9587aa",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Li2020a_Fig1.tsv": "fa0d695b78ce13cba539262e041df1378ae13fe264e02c9434e896a4741c2f2e",
+    ".Li2020a_Tab2S.tsv": "5dc70186f655971bd122788050a35b4007ac2dd8d7e3e04b1a18f19dc783cde0",
+    ".Li2020a_Tab3.tsv": "c40f8f73a08ff9890b6fbff9e54b958a95b0b33841f320f20d41af286c036b33",
+    ".Li2020a_Tab3S.tsv": "f20d63038fa67185cedafa8a50e92ad99a7d46fb8ab97c8e6a906d8776a097ad",
+    ".Li2020a_Tab4.tsv": "045159f3dc86534404f6f6f25c00384409c0fa06f1346881649ba13c1ef5cdf6",
+    ".Li2020a_TabGroups.tsv": "df5b2e1bbf69496c06d7c11cf838eae516d251a97da80d5fda835def5470444b",
+    ".Li2020a_TabIndividuals.tsv": "eb0575759928568456247a436361fd1e5c1879c1cf90367c30e0124bcfe5ab57",
+    ".Li2020a_TabInterventions.tsv": "e58dd20f58f9ef9856d1a9c6e2fbad4cc7b335426ec34d52cd0e6b5adf3d5450"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

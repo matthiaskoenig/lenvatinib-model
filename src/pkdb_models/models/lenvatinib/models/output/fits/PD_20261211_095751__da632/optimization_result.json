@@ -1,0 +1,464 @@
+{
+  "sid": "PD_20261211_095751__da632",
+  "opid": "PD_20261211_095751__da632",
+  "parameters": [
+    {
+      "pid": "PD__Emax_VEGF",
+      "start_value": 0.6404557870690296,
+      "lower_bound": 0.01,
+      "upper_bound": 0.99,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_ANG2",
+      "start_value": 0.6975565303584526,
+      "lower_bound": 0.01,
+      "upper_bound": 0.99,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_FGF19",
+      "start_value": 4.326534433539943,
+      "lower_bound": 0.01,
+      "upper_bound": 50.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_FGF23",
+      "start_value": 4.511687821278783,
+      "lower_bound": 0.01,
+      "upper_bound": 50.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__kout_FGF19",
+      "start_value": 2.8985773542905282e-05,
+      "lower_bound": 2.3104906018664845e-06,
+      "upper_bound": 0.0004813522087221842,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__kout_FGF23",
+      "start_value": 3.602963443241117e-05,
+      "lower_bound": 2.3104906018664845e-06,
+      "upper_bound": 0.0004813522087221842,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "sigma_s__PD__VEGF_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__VEGF_ratio'",
+      "group": "PD__VEGF_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__ANG2_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__ANG2_ratio'",
+      "group": "PD__ANG2_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__FGF19_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__FGF19_ratio'",
+      "group": "PD__FGF19_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__FGF23_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__FGF23_ratio'",
+      "group": "PD__FGF23_ratio",
+      "role": "s"
+    }
+  ],
+  "fits": [
+    {
+      "x": [
+        0.7422540186443939,
+        0.8129545197348692,
+        5.1914875761681,
+        5.420547690884097,
+        2.8490796719481546e-05,
+        3.5349719894518485e-05,
+        0.0010000013351340721,
+        0.0010000016148723058,
+        0.0010000021758575287,
+        0.0010000020949133027
+      ],
+      "x0": [
+        0.6404557870690296,
+        0.6975565303584526,
+        4.326534433539943,
+        4.511687821278783,
+        2.8985773542905282e-05,
+        3.602963443241117e-05,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "cost": 6.025706308910912,
+      "success": true,
+      "status": "RelativeCostTolerance",
+      "message": "RelativeCostTolerance",
+      "duration": 11.022517961,
+      "nfev": 4,
+      "algorithm": "LEAST_SQUARE",
+      "optimizer_kwargs": {
+        "method": "trf",
+        "jac": "2-point",
+        "loss": "linear",
+        "x_scale": 1.0,
+        "max_nfev": 1000,
+        "ftol": 1e-06,
+        "xtol": 1e-06,
+        "gtol": 1e-06,
+        "jacobian": "difference_quotient"
+      }
+    }
+  ],
+  "trajectories": [
+    []
+  ],
+  "units": {
+    "PD__Emax_VEGF": "dimensionless",
+    "PD__Emax_ANG2": "dimensionless",
+    "PD__Emax_FGF19": "dimensionless",
+    "PD__Emax_FGF23": "dimensionless",
+    "PD__kout_FGF19": "1/min",
+    "PD__kout_FGF23": "1/min",
+    "sigma_s__PD__VEGF_ratio": "dimensionless",
+    "sigma_s__PD__ANG2_ratio": "dimensionless",
+    "sigma_s__PD__FGF19_ratio": "dimensionless",
+    "sigma_s__PD__FGF23_ratio": "dimensionless"
+  },
+  "settings": {
+    "residual": "NORMALIZED",
+    "parameter_scale": "LOG10",
+    "loss_function": "LINEAR",
+    "weighting_curves": [
+      "MAPPING",
+      "POINTS"
+    ],
+    "weighting_points": "ERROR_WEIGHTING",
+    "relative_tolerance": 1e-06,
+    "absolute_tolerance": {
+      "amount": 1e-13,
+      "concentration": 1e-13,
+      "other": 1e-06,
+      "ids": {
+        "PD__ANG2_ratio": 1e-08,
+        "PD__FGF19_ratio": 1e-08,
+        "PD__FGF23_ratio": 1e-08,
+        "PD__VEGF_ratio": 1e-08
+      },
+      "relative": null,
+      "scales": {}
+    },
+    "initial_time_step": 0.0,
+    "data_at_change": "before",
+    "objective": "likelihood",
+    "count_weighting": "row",
+    "error_model": {
+      "kind": "log",
+      "bounds": {},
+      "start": {},
+      "on_nonpositive": "exclude"
+    }
+  },
+  "provenance": {
+    "created": "2026-12-11T08:58:42+00:00",
+    "arguments": {
+      "size": 1,
+      "algorithm": "LEAST_SQUARE",
+      "strategy": "ALL",
+      "seed": 2,
+      "study_ids": null,
+      "timeout": null,
+      "optimizer": {
+        "sampling": "SamplingType.START"
+      },
+      "start": "/datam2/worktrees/pkdb-lvn-thyroid/pkdb_models/models/lenvatinib/results/fit/PD_20261211_094700__44df5",
+      "fixed_fits": [
+        "PK_20261211_095325__9cbe1"
+      ]
+    },
+    "seed": 2,
+    "run_seeds": [
+      null
+    ],
+    "versions": {
+      "python": "3.14.10",
+      "sbmlsim": "0.73.0",
+      "sbmlsim-core": "0.80.0",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5"
+    },
+    "git": {
+      "root": "/datam2/worktrees/pkdb-lvn-thyroid",
+      "sha": "db4508290b33c638605c9ee69102e13420f5301d",
+      "dirty": false
+    },
+    "files": {
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_FigS1.tsv": "9a34ea198812259c3aeed4a7e05503fba1034a5c80fb54ef5bcdf624c9b10a3e",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_TabGroups.tsv": "e1ec45db04249e874a302534e809c6cd97a3dcebcb95a83e7f94b0a0be8123b1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_TabInterventions.tsv": "a40321c5f8ed0ab1f96fd6ec9471a827534822880c9f4a6e85d3dfc144a03c50",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_TabS1.tsv": "61286d89a9c3be67e13d2fe68e22d454047f030f30242436a123435f726205b7",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_TabS2.tsv": "8cee8c68a01c1b5b12d3333118d4d2ec293790845ee777a166ee8169fc360012",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_study.json": "37e937216cd1df1dfeab43b5660aa75e32386655f764a60f66f0903ebe09a8b5",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_Fig2.tsv": "f7c715ae4f346df22a0f280b5526b8315947521e6880a5e7e57f0a6b3a886fea",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_Fig3.tsv": "cfbae2ad26f1d4b5ff240151a01ffd6bf3bfbbd382117ab4b3ffcab810d5e430",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_Tab1.tsv": "487f9ff2f56b6f9671d500750f38bc779a63c7651e0418bca0a68b50c9aadc27",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_Tab2.tsv": "2e1e7b66d1ea6da84acc51f4a5a98525752f04d757e86b33cad7896e9d2ad4df",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_TabGroups.tsv": "e76090f5adba85b172e5372efec37f3a584a93a9789fb74302fd203e94f3fc33",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_TabInterventions.tsv": "2a110a5ea9d6f1c60602c5398d3728dc159fdac7eca9be4ad296912e80bc4025",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Dubbelman2015/.Dubbelman2015_study.json": "df620c9ffdf2d69c296022bdcd74738a6cd5142f85ddda51a25f6cdf3e3f5a86",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_FigS2.tsv": "cb025bb30d1fee61165528aaec34cd609a2b4e8722ea6ae0d9149b7a4762a860",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabGroups.tsv": "59158b5e71418bd45d76974ccd35d478785ae1134c8f61f0e3825c63be9c0efa",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabInterventions.tsv": "3614d1096da759fc085883c25dfdb0b70c6b287a5190c46225997b95193a43a0",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabS3.tsv": "251e9dfb15543a5ce124925e5beebd051d157358ae5a8c18200781a9e0be28ae",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabS4.tsv": "41fbecb589f81ee2ebcb521164bdfd21a841c6994bd04036b15f1989d8cb15e5",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_TabText1.tsv": "52c2efc5472b1ef4792d35712ac17d277e0c23e00c4a54bebed4cac60622b441",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Finn2021/.Finn2021_study.json": "ea44fa36f312795a208940e30d1459de36e4c4af26808f56790f8c3bb369fee9",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_Fig2.tsv": "5ec010f345078a615bb8c5aa2e20ba2afc3fae05030c552f3db8ec141cf46fcc",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_Tab3.tsv": "c3d01a999e0eb022164cc94e5f8e0e84b954a23367929b3f84112d9e1d1f6566",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_TabGroups.tsv": "84c5030b6c89e3dda140498cce45ba4b857deef60048eca68d72b38d807865c1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_TabInterventions.tsv": "334284eeadfc5412e0b824c6c8372d4859a27ba16b9851b291b0f3b968204f76",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Hong2015a/.Hong2015a_study.json": "c6528b42c37993956df151a29afb286b477edb6711b6bad984539f45e88c9d98",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_Fig1.tsv": "b4fea547a971700322db2ff6e8efa80c709d64c42a7277ea34252ac988744177",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_Tab3.tsv": "6017e1951582f9a0123f8c978706ca235ce6d2093875c4751531badaf73c8ce1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_TabGroups.tsv": "d69a30b25a7c9107c5aa14107e934b638667d3f95899e085e9fb450fc9b5d60d",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_TabInterventions.tsv": "015ec8b63ab797ba6fc3ba11e351f67281644de288751b7af1676f7b7249d389",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Ikeda2016/.Ikeda2016_study.json": "818b595e4e18d3000273588620c4af73d506c3b5f746e57a99f0c2d894fd8663",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_FigS2.tsv": "1d3d7309b32370d4b9bdbc3f30847d9b1fbd908fa6760f032a3d8d0c7110b386",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_FigS3.tsv": "3e890fd2cff6b6d5bf76bd522d05b2dabe4155e8c8fea2e4e979272d18f87932",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_TabGroups.tsv": "3a1d5ab9ca463ca349fa2920ef903b9650f5f0a93109701795c27abb6d5fbd27",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_TabIndividuals.tsv": "16f08eee8ce89d38bfb9c3dd0e671c149a438a1cb31503a81448ae855f127d08",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_TabInterventions.tsv": "bb1c8380bc4b91d9645236d99a04288795ae46039f01858dc9b31726c09ca854",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_TabS5.tsv": "af7caf5dda67992682cc1f3068c9af8a9eb860c37aefc3352bb51043f1040e13",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Kitano2022/.Kitano2022_study.json": "bb25583c0c6b8347b661e80b58a37a90f42eaee9f867a1c4f01f96f223733179",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_Fig1.tsv": "fa0d695b78ce13cba539262e041df1378ae13fe264e02c9434e896a4741c2f2e",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_Tab2S.tsv": "5dc70186f655971bd122788050a35b4007ac2dd8d7e3e04b1a18f19dc783cde0",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_Tab3.tsv": "c40f8f73a08ff9890b6fbff9e54b958a95b0b33841f320f20d41af286c036b33",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_Tab3S.tsv": "f20d63038fa67185cedafa8a50e92ad99a7d46fb8ab97c8e6a906d8776a097ad",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_Tab4.tsv": "045159f3dc86534404f6f6f25c00384409c0fa06f1346881649ba13c1ef5cdf6",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_TabGroups.tsv": "df5b2e1bbf69496c06d7c11cf838eae516d251a97da80d5fda835def5470444b",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_TabIndividuals.tsv": "eb0575759928568456247a436361fd1e5c1879c1cf90367c30e0124bcfe5ab57",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_TabInterventions.tsv": "e58dd20f58f9ef9856d1a9c6e2fbad4cc7b335426ec34d52cd0e6b5adf3d5450",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Li2020a/.Li2020a_study.json": "74f8c002fa57859ffb15980bf81c5afc25444aa6a7a89cc8d63665570066c9c2",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_Fig1.tsv": "5966e8fde02d0f856fb6c27f29db3c85cae7b12c42edb1c7fcbb79edb0936fdb",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_Fig3.tsv": "78f3045741b3cb9c65698d54b9b07bab29ba148dd23345b35c16c3b669247a6b",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_Tab3.tsv": "96aea449eaba0671c0d8b29db3483c7e5c5d15e3ca0b460aab8139ec7b4ea367",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_TabGroups.tsv": "7886bd27fe425cbbce4ba0c7d721631077846dc2542ff3a0971a0b78a68a1461",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_TabInterventions.tsv": "c10c3e18842dc20169977c964dfddb0ee43480b4cea34f7843029c0671fe3203",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Nakamichi2015/.Nakamichi2015_study.json": "74432329d52eba0e203f5deee40dda07c8f7cfe328e0e5806984246c7dc47bfb",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Fig13-1.tsv": "387ec415ec12f96d7f2f44dc44c1ee079835c41a038f46d4dd5c6f1d9cce0f39",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Fig13-2.tsv": "971ad94044cba823fcbe269e2b716d5890423f107eb935f2d3bb3495e92f0bc5",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Fig14-1.tsv": "c0741b9e57e598428d45faa42ec1b248b574b27f96dbe759bb78dc169ab2f1b1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-3.tsv": "72859abe6e3ea0356977cd6848f7663628c9f18a79822a24fa77152ecd6f6f8a",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-4.tsv": "c8dd81c72e9fc58ca0085a5623a37421735c075d747153ed66e68337bd80cffc",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-5.tsv": "7969a1e85f05ef9d667540ccb5c0204d2d5c6693b3697b957202313b88259d16",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-6.tsv": "cb31f2c5b500d38aa46ec9c743e917fe204fc2501dfb5f7554e4ea98d8fd8821",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-7.tsv": "0fb8000ff3ac155767be1f7b1585964eeb6fd31c60334dc907c48b37b2a28e3e",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab13-8.tsv": "f11d6449a1764b52a78f35d61eb75003a1bafd431e20c4583302697e7dad0ef4",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_Tab14-3.tsv": "e2edfdca6e1a82665eef934af5edb361cfa25fdb80f04f386a586e35de2258d6",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_TabGroups.tsv": "d38ea7e7415d807d45094ad22b08b31cf3dade497db6f809d97f00603b7690b1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_TabInterventions.tsv": "0362ecb9ba09a8d9662d482348a82a3402af479e85d06390a3c6fb1e9b50457b",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/PMDA2015/.PMDA2015_study.json": "ff4750df90c9d18a4096d425742f63dc8c49ebdec66ddd6e4a4a2920c168a50f",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Robinson2016/.Robinson2016_Fig2A.tsv": "5982f6a42b98f684a845b95b90150dabe13aab72a8bb3b163a26deff973335e1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Robinson2016/.Robinson2016_Fig2C.tsv": "b651aefa3ecc35de83c9b5f2e82a6d41f0604ae078eafe2ac13309393f2baf9a",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_Fig1.tsv": "563d40da8ae3273e73074d9a7edf82e9ea5a891466823715d4c11e98e6700198",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_Tab1.tsv": "51c68ce4170d3413a441db37f96e7e885467fcfe630f029146edbf4b08779d90",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_TabGroups.tsv": "1a70b9343b3f89831e0880cd0ca90a3b73cece15070c725e59f7c6c63ed122de",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_TabInterventions.tsv": "fd7c5056bdb209a0113c9485b7c9dd1cebfee564748474031ebad4d9980c1472",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shao2024/.Shao2024_study.json": "ef476f8e4e45b63deadd0a9ff214cc2373481974d3bb77aeb7333d85659f4230",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_Fig1.tsv": "61aed4205e02140734a34c3ec57e4fd239751f1931284b0a11d059ba4a59ab04",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_Tab2.tsv": "08659675431103f2d410b4a27c0a9982920c251a2cb5031f5184f9fdbbe97b7f",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_Tab3.tsv": "9711810d1bc44b0a7b3829f5fc27d850dd7e356f23189ab04e5727320a53db9f",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_TabGroups.tsv": "c951342ed2d95b1f47ab830ea336711a21083cf2e6cf6e60dd1b5b8810d68cbc",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_TabInterventions.tsv": "0aa703e8e66cc08962dfb5c56c5a669081bb1ee3480212026bd8d3f741aad03d",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2014a/.Shumaker2014a_study.json": "78229028d39ab265050c2747d1c1bca18bfd6202b59aad4a2e3ebf8ce0a9495c",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_Fig1.tsv": "347d4c1ed769629e0530144bc0bba68c1f6f63ccb579f9776e9d910ba7413ced",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_FigS2.tsv": "8554a97e923cb43e1bc2d776e82e819c7a6d79a13d600a39f576aa76357667cb",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_Tab2.tsv": "74e7879a83690cc4a5130f99a14cc26933fd79788e81961e2af1a8a8dab28156",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_Tab3.tsv": "c765d0249fc012221c2ca733b0fc4d62ff247c520fb690a4535967f8575b9e70",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_TabGroups.tsv": "ccadfbd2e3bd01b042aae5dae91d4647ea7a824ed3f399279a516a508dd98479",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_TabInterventions.tsv": "d7394858f1a953552530c5e3c1f1a118cbb96e920b08186d01d2a156b013d651",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_TabText1.tsv": "ed5c82cebd930f07f0095adb5cef7c3b0715ad5b3a2e710c364cee9202f65e0b",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015/.Shumaker2015_study.json": "e2b62293ad79d8af2e8cee31ce9765159913137509c625340494b9ebeaaee115",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_Fig1.tsv": "994de2ecdcef2db94b8a942be34af17cc8f33227fedd419eddd8ff345df9b139",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_Tab1.tsv": "90ce63b35eb02182822eea509923af017ff591fc67bb50675334c1a1e25d9ff7",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_TabGroups.tsv": "8de31239dcd6829c8273e2abb2c6b52b91564d439c68a33abe1b4139e808ab6a",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_TabInterventions.tsv": "5c1b4d1115cccf682754e11a5218f0ff4b9d57c167fbc585530da5dae8cc05af",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2015a/.Shumaker2015a_study.json": "2061550382e5a29924c2c29f5447d6aa89b260438dde0bbc431f779b6591be60",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_Tab2.tsv": "61ca1ec824ac76496408e611a18d2e0efccdb7b28661fc25fa109e7258c9d5db",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_Tab4.tsv": "e797d200db87744dbcfda9c07355ab2baa0aa1d82ffa9bc9b41dcbb991ef18f1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_TabGroups.tsv": "949988faad954717ccca61c3b81c913acbe99712a0c9b789c90ff021792c18e1",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_TabInterventions.tsv": "2dfcfd7dbe863e0f41f196ca19455fb2249e2316916ded552c19fafa1bf51631",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Shumaker2020/.Shumaker2020_study.json": "b1ece894c37f022030e1dd4bb8995d05dcfa481ff8e1f457a9b2288b43cdc02b",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_Fig3A.tsv": "b97f77cd5e055018deecc782eaa948fd7aa71fdf1243d321429f1c9a6820a348",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_Fig3C.tsv": "92e87ffb26118457e814b89b98fb8a868d4097c092723176f5b69dfe67de146f",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_Fig3D.tsv": "dc6ea3ccf0c42364e20fe1c135b32d649cda2f30761d210ac904a2942c719a13",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_TabGroups.tsv": "788971e64c99c19f54411cf88f8064493b6d36497107e20b78f961880471df39",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_TabInterventions.tsv": "1e02de89aac9add911c4b0412a86b49f54647d8e10a50d9c0cef0b7eed67e5ef",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Tahara2017/.Tahara2017_study.json": "6c40be6bcffad6fe2148cb002490271b7b0bc668959ff8178ae4b1776923e9b2",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_Fig1.tsv": "f90580b0656a0c45a7935ad55d0a4ca8525a05c82304912227bca04eac771c01",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_Fig1C.tsv": "a2638fb71a81d78eb710dfcbd1ce25c91ca07f38a0bc4000d17cd5f4f29fb894",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_Fig1D.tsv": "3bcc11c374f13c72ac68dfe8e4c9761c6166fd53375a9e49b3aad2471cdb0d3d",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_Tab3.tsv": "3484abcc7ec778eaf62338069acb9d7cf0d6d3977f160e7064fb0bcf529d0dd8",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_TabGroups.tsv": "eda9eb2d98dad2aab5a7e35ae65e481243e2692759ddd6bcb4d3fea05ec68af2",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_TabIndividuals.tsv": "54fcc9382a3f4647cbf66d4e2af58c6de92bb867b682267f59397e55957ef596",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_TabInterventions.tsv": "43332fcd06828db381e18548e6ba355d816d688e33586fae0914863a960070f3",
+      "pkdb_models/models/lenvatinib/data/lenvatinib/Yamada2011/.Yamada2011_study.json": "6e99cd20c1627c1cd2d391fee7664c822a0deecda26498a2a6a9f270a84066a5",
+      "pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml": "54f9611be0eb2be6c51a010b71b0866cb2d7f17d39ce83e1d9655db2f15d8640",
+      "pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml": "5cf84d632f4a53df309a6970a5af76b0566632121d772e3bd64ce49fbe85d862"
+    },
+    "start_values": {
+      "PD__Emax_VEGF": 0.6404557870690296,
+      "PD__Emax_ANG2": 0.6975565303584526,
+      "PD__Emax_FGF19": 4.326534433539943,
+      "PD__Emax_FGF23": 4.511687821278783,
+      "PD__kout_FGF19": 2.8985773542905282e-05,
+      "PD__kout_FGF23": 3.602963443241117e-05,
+      "sigma_s__PD__VEGF_ratio": 0.1,
+      "sigma_s__PD__ANG2_ratio": 0.1,
+      "sigma_s__PD__FGF19_ratio": 0.1,
+      "sigma_s__PD__FGF23_ratio": 0.1
+    },
+    "fixed_values": {
+      "lag_ref_lvn": 17.1321737215898,
+      "t50_dis_lvn": 95.24687772302556,
+      "shape_dis_lvn": 0.8656153797859396,
+      "f_lag_fed_lvn": 3.201408104443832,
+      "LI__LVN2MX_k": 2.1419537302716116,
+      "LI__LVN2M2_k": 0.171613536000759,
+      "ftissue_lvn": 10689.800279244942,
+      "Kp_lvn": 0.302067981804498,
+      "f_reabsorbed_lvn": 0.5852678931825173,
+      "f_reabsorbed_lvn_m2": 0.1151440065959512,
+      "f_reabsorbed_lvn_mx": 0.8322623202613487,
+      "LI__M2EXBI_k": 1.711286838190817,
+      "LI__MXEXBI_k": 0.023949201045559115
+    },
+    "sources": null,
+    "draw_seed": null
+  },
+  "optimizer_of": "engine",
+  "error_groups": [
+    {
+      "group": "PD__VEGF_ratio",
+      "name": "PD__VEGF_ratio",
+      "kind": "log",
+      "observables": [
+        {
+          "experiment": "Finn2021",
+          "yid": "PD__VEGF_ratio"
+        },
+        {
+          "experiment": "Tahara2017",
+          "yid": "PD__VEGF_ratio"
+        }
+      ]
+    },
+    {
+      "group": "PD__ANG2_ratio",
+      "name": "PD__ANG2_ratio",
+      "kind": "log",
+      "observables": [
+        {
+          "experiment": "Finn2021",
+          "yid": "PD__ANG2_ratio"
+        }
+      ]
+    },
+    {
+      "group": "PD__FGF19_ratio",
+      "name": "PD__FGF19_ratio",
+      "kind": "log",
+      "observables": [
+        {
+          "experiment": "Finn2021",
+          "yid": "PD__FGF19_ratio"
+        }
+      ]
+    },
+    {
+      "group": "PD__FGF23_ratio",
+      "name": "PD__FGF23_ratio",
+      "kind": "log",
+      "observables": [
+        {
+          "experiment": "Finn2021",
+          "yid": "PD__FGF23_ratio"
+        },
+        {
+          "experiment": "Tahara2017",
+          "yid": "PD__FGF23_ratio"
+        }
+      ]
+    }
+  ]
+}

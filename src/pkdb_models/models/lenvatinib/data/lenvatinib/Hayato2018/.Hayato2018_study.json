@@ -1,0 +1,23 @@
+{
+  "study": "Hayato2018",
+  "collected": "2026-12-11",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-11",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "47a7ad3e5169a9c66e4a5bd27c32669e6f9d0a9cbfcbcf8d6460a39899ff109a",
+  "pkdb_data_commit": "f0006859005c342c7863b6d66f661c552cebbd90",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Hayato2018_Fig1A.tsv": "a095d93386be8c495eb751e2307dd2d4980fbec2f6c4b01a15365af4a0e20646",
+    ".Hayato2018_Fig1B.tsv": "a744eed9ffc472170ec1ac7b561d41928d36b7a99d1b6e7e31c5efdf7e3b268e",
+    ".Hayato2018_TabGroups.tsv": "760ec82dd60f9ba6ae5ee678613b41a166c9b47f04dd4e3335758954ad0f1f95",
+    ".Hayato2018_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Hayato2018_TabInterventions.tsv": "cd8d402f258facf96ddb5c6df93cded0199b8488f01a6ae9afe52f92c0c75cbb"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.23"
+  }
+}

@@ -1,0 +1,96 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Yamada2011	all	LVN20_patient1	1	LVN20	auc_end	NA	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN20_LVN20_patient1	24.0	hr	2270.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	all	LVN20_patient1	1	LVN20	auc_inf	NA	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN20_LVN20_patient1	NA	NA	2849.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	all	LVN20_patient1	1	LVN20	cmax	NA	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN20_LVN20_patient1	NA	NA	329.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	all	LVN20_patient1	1	LVN20	thalf	NA	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN20_LVN20_patient1	NA	NA	38.1	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	all	LVN20_patient1	1	LVN20	tmax	NA	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN20_LVN20_patient1	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	all	LVN20_patient1	1	LVN20M	auc_end	NA	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN20M_LVN20_patient1	12.0	hr	2519.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	all	LVN20_patient1	1	LVN20M	cmax	NA	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN20M_LVN20_patient1	NA	NA	393.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	all	LVN20_patient1	1	LVN20M	cmin	NA	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN20M_LVN20_patient1	NA	NA	85.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	all	LVN20_patient1	1	LVN20M	thalf	NA	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN20M_LVN20_patient1	NA	NA	38.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	all	LVN20_patient1	1	LVN20M	tmax	NA	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN20M_LVN20_patient1	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	all	LVN20_patient2	1	LVN20	auc_end	NA	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN20_LVN20_patient2	24.0	hr	4751.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	all	LVN20_patient2	1	LVN20	auc_inf	NA	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN20_LVN20_patient2	NA	NA	5405.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	all	LVN20_patient2	1	LVN20	cmax	NA	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN20_LVN20_patient2	NA	NA	674.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	all	LVN20_patient2	1	LVN20	thalf	NA	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN20_LVN20_patient2	NA	NA	31.6	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	all	LVN20_patient2	1	LVN20	tmax	NA	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN20_LVN20_patient2	NA	NA	3.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN0_5M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN0_5M_multiple_Tab3	12.0	hr	NA	128.0	NA	36.0	20.7846096908265	0.28125	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN0_5M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN0_5M_multiple_Tab3	NA	NA	NA	16.7	NA	5.2	3.00222139978605	0.31137724550898205	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN0_5M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN0_5M_multiple	NA	NA	NA	7.2	NA	2.6	1.50111069989303	0.3611111111111111	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN0_5M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN0_5M_multiple	NA	NA	NA	37.1	NA	1.0	0.5773502691896258	0.026954177897574122	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN0_5M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN0_5M_multiple	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN1M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN1M_multiple_Tab3	12.0	hr	NA	198.0	NA	86.0	49.6521231503078	0.43434343434343436	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN1M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN1M_multiple_Tab3	NA	NA	NA	23.7	NA	9.4	5.42709253038248	0.3966244725738397	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN1M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN1M_multiple	NA	NA	NA	9.5	NA	4.6	2.65581123827228	0.4842105263157894	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN1M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN1M_multiple	NA	NA	NA	32.7	NA	3.4	1.9629909152447276	0.1039755351681957	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN1M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN1M_multiple	NA	NA	NA	NA	3.0	NA	NA	NA	3.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN2M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN2M_multiple_Tab3	12.0	hr	NA	483.0	NA	117.0	67.5499814951862	0.2422360248447205	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN2M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN2M_multiple_Tab3	NA	NA	NA	68.6	NA	23.3	13.4522612721183	0.3396501457725948	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN2M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN2M_multiple	NA	NA	NA	20.3	NA	3.8	2.19393102292058	0.18719211822660098	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN2M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN2M_multiple	NA	NA	NA	36.3	NA	6.4	3.695041722813605	0.17630853994490361	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN2M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN2M_multiple	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN4M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN4M_multiple_Tab3	12.0	hr	NA	1022.0	NA	246.0	142.028166220648	0.24070450097847357	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN4M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN4M_multiple_Tab3	NA	NA	NA	154.0	NA	33.8	19.5144390986094	0.21948051948051947	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN4M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN4M_multiple	NA	NA	NA	39.6	NA	7.7	4.44559707276012	0.19444444444444445	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN4M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN4M_multiple	NA	NA	NA	36.3	NA	1.7	0.9814954576223638	0.046831955922865015	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN4M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN4M_multiple	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN6M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN6M_multiple_Tab3	12.0	hr	NA	1186.0	NA	141.0	81.4063879557372	0.11888701517706576	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN6M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN6M_multiple_Tab3	NA	NA	NA	178.2	NA	38.0	21.9393102292058	0.2132435465768799	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN6M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN6M_multiple	NA	NA	NA	57.1	NA	21.4	12.355295760658	0.37478108581436076	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN6M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN6M_multiple	NA	NA	NA	32.6	NA	2.5	1.4433756729740645	0.07668711656441718	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN6M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN6M_multiple	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	6.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN9M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN9M_multiple_Tab3	12.0	hr	NA	2169.0	NA	803.0	463.61226615927	0.3702166897187644	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN9M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN9M_multiple_Tab3	NA	NA	NA	384.4	NA	168.5	97.283520358452	0.4383454734651405	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN9M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN9M_multiple	NA	NA	NA	74.4	NA	32.6	18.8216187755818	0.4381720430107527	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN9M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN9M_multiple	NA	NA	NA	32.8	NA	2.7	1.5588457268119897	0.08231707317073172	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN9M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN9M_multiple	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	1.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN13M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN13M_multiple_Tab3	12.0	hr	NA	3824.0	NA	622.0	359.111867435947	0.16265690376569036	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN13M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN13M_multiple_Tab3	NA	NA	NA	556.8	NA	108.7	62.7579742609123	0.1952227011494253	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN13M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN13M_multiple	NA	NA	NA	138.3	NA	40.1	23.151745794504	0.28994938539407084	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN13M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN13M_multiple	NA	NA	NA	32.6	NA	6.8	3.925981830489455	0.2085889570552147	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN13M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN13M_multiple	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN16M_multiple_Tab3	12.0	hr	NA	4228.0	NA	1485.0	857.365149746594	0.3512298959318827	NA	NA	NA	NA	NA	ng*hr/ml	AUC0-t of Table 3, the AUC over the dosing interval (AUC0-tau of Figure 1D).
+Yamada2011	multiple	NA	3	LVN16M	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN16M_multiple_Tab3	NA	NA	NA	713.3	NA	276.8	159.810554511688	0.38805551661292587	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN16M	cmin	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmin_lenvatinib_plasma_LVN16M_multiple	NA	NA	NA	149.4	NA	52.5	30.3108891324554	0.3514056224899598	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	multiple	NA	3	LVN16M	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN16M_multiple	NA	NA	NA	25.6	NA	7.1	4.099186911246343	0.27734374999999994	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	multiple	NA	3	LVN16M	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN16M_multiple	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN0_5	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN0_5_single	24.0	hr	NA	41.0	NA	2.0	1.15470053837925	0.04878048780487805	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN0_5	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN0_5_single	NA	NA	NA	115.0	NA	27.0	15.5884572681199	0.23478260869565218	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN0_5	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN0_5_single	NA	NA	NA	2.5	NA	0.2	0.115470053837925	0.08	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN0_5	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN0_5_single	NA	NA	NA	46.5	NA	5.9	3.40636658821879	0.12688172043010754	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN0_5	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN0_5_single	NA	NA	NA	NA	5.0	NA	NA	NA	3.0	5.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN1	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN1_single	24.0	hr	NA	75.0	NA	30.0	17.3205080756888	0.4	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN1	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN1_single	NA	NA	NA	164.0	NA	76.0	43.8786204584116	0.4634146341463415	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN1	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN1_single	NA	NA	NA	5.3	NA	2.5	1.44337567297406	0.4716981132075472	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN1	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN1_single	NA	NA	NA	30.3	NA	8.9	5.13841739578767	0.29372937293729373	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN1	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN1_single	NA	NA	NA	NA	3.0	NA	NA	NA	3.0	5.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN2	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN2_single	24.0	hr	NA	218.0	NA	33.0	19.0525588832577	0.15137614678899083	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN2	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN2_single	NA	NA	NA	429.0	NA	89.0	51.3841739578767	0.20745920745920746	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN2	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN2_single	NA	NA	NA	18.4	NA	3.5	2.02072594216369	0.19021739130434784	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN2	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN2_single	NA	NA	NA	36.4	NA	4.0	2.3094010767585	0.10989010989010989	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN2	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN2_single	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN4	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN4_single	24.0	hr	NA	511.0	NA	111.0	64.0858798800485	0.2172211350293542	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN4	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN4_single	NA	NA	NA	759.0	NA	89.0	51.3841739578767	0.11725955204216074	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN4	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN4_single	NA	NA	NA	61.3	NA	25.6	14.7801668912544	0.4176182707993475	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN4	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN4_single	NA	NA	NA	32.0	NA	5.9	3.40636658821879	0.184375	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN4	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN4_single	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	4	LVN6	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN6_single	24.0	hr	NA	876.0	NA	165.0	82.5	0.18835616438356165	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	4	LVN6	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN6_single	NA	NA	NA	1202.0	NA	265.0	132.5	0.22046589018302828	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	4	LVN6	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN6_single	NA	NA	NA	99.3	NA	20.6	10.3	0.20745216515609266	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	4	LVN6	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN6_single	NA	NA	NA	31.6	NA	5.0	2.5	0.1582278481012658	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	4	LVN6	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN6_single	NA	NA	NA	NA	3.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN9	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN9_single	24.0	hr	NA	1329.0	NA	379.0	218.815752022868	0.28517682468021066	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN9	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN9_single	NA	NA	NA	1658.0	NA	460.0	265.581123827228	0.27744270205066346	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN9	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN9_single	NA	NA	NA	201.4	NA	49.4	28.5211032979675	0.2452830188679245	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN9	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN9_single	NA	NA	NA	28.6	NA	4.0	2.3094010767585	0.13986013986013984	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN9	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN9_single	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN13	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN13_single	24.0	hr	NA	2319.0	NA	339.0	195.721741255283	0.1461836998706339	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN13	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN13_single	NA	NA	NA	2744.0	NA	418.0	241.332412521264	0.152332361516035	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN13	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN13_single	NA	NA	NA	302.7	NA	72.5	41.8578945162479	0.2395110670630988	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN13	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN13_single	NA	NA	NA	25.0	NA	8.2	4.73427220735493	0.32799999999999996	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN13	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN13_single	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	3.0	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN16	auc_end	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_end_lenvatinib_plasma_LVN16_single	24.0	hr	NA	3047.0	NA	597.0	344.678110706207	0.19593042336724648	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN16	auc_inf	sample mean	NA	lenvatinib	plasma	LC MS/MS	auc_inf_lenvatinib_plasma_LVN16_single	NA	NA	NA	3419.0	NA	515.0	297.335388632657	0.1506288388417666	NA	NA	NA	NA	NA	ng*hr/ml	NA
+Yamada2011	single	NA	3	LVN16	cmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	cmax_lenvatinib_plasma_LVN16_single	NA	NA	NA	471.5	NA	151.7	87.5840358360662	0.3217391304347826	NA	NA	NA	NA	NA	ng/ml	NA
+Yamada2011	single	NA	3	LVN16	thalf	sample mean	NA	lenvatinib	plasma	LC MS/MS	thalf_lenvatinib_plasma_LVN16_single	NA	NA	NA	19.1	NA	13.0	7.50555349946514	0.6806282722513088	NA	NA	NA	NA	NA	hr	NA
+Yamada2011	single	NA	3	LVN16	tmax	sample mean	NA	lenvatinib	plasma	LC MS/MS	tmax_lenvatinib_plasma_LVN16_single	NA	NA	NA	NA	1.0	NA	NA	NA	1.0	1.0	NA	NA	NA	hr	NA

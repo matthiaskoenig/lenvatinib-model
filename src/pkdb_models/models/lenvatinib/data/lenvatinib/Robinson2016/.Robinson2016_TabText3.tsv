@@ -1,0 +1,3 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Robinson2016	LVN_PD	NA	16	LVN24	tumor size change minimum	sample mean	NA	NA	NA	NA	tumor_size_change_minimum_LVN24_LVN_PD	NA	NA	NA	NA	-15.7	NA	NA	NA	-37.8	65.6	NA	NA	NA	percent	median target lesion reduction (maximum percentage change) of the nonresponders with progressive disease
+Robinson2016	LVN_SD	NA	60	LVN24	tumor size change minimum	sample mean	NA	NA	NA	NA	tumor_size_change_minimum_LVN24_LVN_SD	NA	NA	NA	NA	-20.3	NA	NA	NA	-37.4	-2.9	NA	NA	NA	percent	median target lesion reduction (maximum percentage change) of the nonresponders with stable disease

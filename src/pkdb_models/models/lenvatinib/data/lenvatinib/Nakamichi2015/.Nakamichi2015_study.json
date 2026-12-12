@@ -1,0 +1,24 @@
+{
+  "study": "Nakamichi2015",
+  "collected": "2026-06-22",
+  "dating": "git",
+  "dating_commit": "86dcb0e14549a3b08b2d78436b8f1369db984bb7",
+  "updated": "2026-12-09",
+  "released": "2026-06-05",
+  "pkdb_id": "PKDB01180",
+  "source_digest": "4e493b47f55ff99774d20f47fa4ce00d535c92dcb5a54639473b74df012c1e28",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Nakamichi2015_Fig1.tsv": "5966e8fde02d0f856fb6c27f29db3c85cae7b12c42edb1c7fcbb79edb0936fdb",
+    ".Nakamichi2015_Fig3.tsv": "78f3045741b3cb9c65698d54b9b07bab29ba148dd23345b35c16c3b669247a6b",
+    ".Nakamichi2015_Tab3.tsv": "96aea449eaba0671c0d8b29db3483c7e5c5d15e3ca0b460aab8139ec7b4ea367",
+    ".Nakamichi2015_TabGroups.tsv": "7886bd27fe425cbbce4ba0c7d721631077846dc2542ff3a0971a0b78a68a1461",
+    ".Nakamichi2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Nakamichi2015_TabInterventions.tsv": "c10c3e18842dc20169977c964dfddb0ee43480b4cea34f7843029c0671fe3203"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

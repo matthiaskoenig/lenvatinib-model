@@ -1,0 +1,39 @@
+{
+  "sets": [
+    {
+      "sid": "PK_20261209_222833__6d5bd_0",
+      "values": {
+        "lag_ref_lvn": 5.220292829569745,
+        "t50_dis_lvn": 101.22678288120352,
+        "shape_dis_lvn": 0.9239196189350957,
+        "f_lag_fed_lvn": 19.99999999967566,
+        "LI__LVN2MX_k": 1.7647407565455662,
+        "LI__LVN2M2_k": 0.1225129085238335,
+        "ftissue_lvn": 13616.429249732802,
+        "Kp_lvn": 0.42829808910562156,
+        "f_reabsorbed_lvn": 0.610907415179047,
+        "f_reabsorbed_lvn_m2": 0.00100000000000158,
+        "f_reabsorbed_lvn_mx": 0.020895938731212992,
+        "LI__M2EXBI_k": 1.801283164253902,
+        "LI__MXEXBI_k": 0.11655650567557162
+      },
+      "units": {
+        "lag_ref_lvn": "min",
+        "t50_dis_lvn": "min",
+        "shape_dis_lvn": "dimensionless",
+        "f_lag_fed_lvn": "dimensionless",
+        "LI__LVN2MX_k": "1/min",
+        "LI__LVN2M2_k": "1/min",
+        "ftissue_lvn": "l/min",
+        "Kp_lvn": "dimensionless",
+        "f_reabsorbed_lvn": "dimensionless",
+        "f_reabsorbed_lvn_m2": "dimensionless",
+        "f_reabsorbed_lvn_mx": "dimensionless",
+        "LI__M2EXBI_k": "1/min",
+        "LI__MXEXBI_k": "1/min"
+      },
+      "cost": 13.98174071772001,
+      "provenance": "optimization 'PK_20261209_222833__6d5bd', run '30'"
+    }
+  ]
+}

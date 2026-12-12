@@ -1,0 +1,9 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Ikeda2016	LVN8	0.0	NA	day	NA	NA	oral	single dose	dosing	NR	lenvatinib	8.0	mg	NA
+Ikeda2016	LVN8M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	NR	lenvatinib	8.0	mg	NA
+Ikeda2016	LVN12	0.0	NA	day	NA	NA	oral	single dose	dosing	NR	lenvatinib	12.0	mg	NA
+Ikeda2016	LVN12M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	NR	lenvatinib	12.0	mg	NA
+Ikeda2016	LVN16	0.0	NA	day	NA	NA	oral	single dose	dosing	NR	lenvatinib	16.0	mg	NA
+Ikeda2016	LVN16M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	NR	lenvatinib	16.0	mg	NA
+Ikeda2016	LVN25	0.0	NA	day	NA	NA	oral	single dose	dosing	NR	lenvatinib	25.0	mg	NA
+Ikeda2016	LVN25M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	NR	lenvatinib	25.0	mg	NA

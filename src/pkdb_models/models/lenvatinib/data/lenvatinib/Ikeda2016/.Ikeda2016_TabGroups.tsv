@@ -1,0 +1,63 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2016	all	55	NA	fasting	35	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	fasting	20	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	healthy	55	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	sex	17	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	sex	35	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	all	55	NA	species	55	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	disease	3	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	alcohol, cause of HCC
+Ikeda2016	HCC	20	all	disease	7	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC
+Ikeda2016	HCC	20	all	disease	9	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatitis C, cause of HCC
+Ikeda2016	HCC	20	all	age	20	NA	NA	63.5	NA	NA	NA	NA	47.0	74.0	NA	NA	NA	yr	NA
+Ikeda2016	HCC	20	all	child-pugh score numeric	1	NA	NA	8.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	child-pugh score numeric	10	NA	NA	7.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	child-pugh score numeric	4	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	child-pugh score numeric	5	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	concentration	20	alpha-fetoprotein	NA	257.5	NA	NA	NA	NA	2.3	52000.0	NA	NA	NA	ng/ml	NA
+Ikeda2016	HCC	20	all	disease	20	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	ecog	13	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	ecog	7	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	HCC	20	all	ethnicity	20	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	extrahepatic metastasis	6	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	extrahepatic metastasis	14	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	portal vein invasion	12	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	portal vein invasion	8	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	sex	17	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	HCC	20	all	symptom	14	NA	ascites	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	disease	1	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	alcohol, cause of HCC
+Ikeda2016	CPA	9	HCC	disease	4	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC
+Ikeda2016	CPA	9	HCC	disease	4	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatitis C, cause of HCC
+Ikeda2016	CPA	9	HCC	age	9	NA	NA	62.0	NA	NA	NA	NA	52.0	74.0	NA	NA	NA	yr	NA
+Ikeda2016	CPA	9	HCC	child-pugh score numeric	4	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPA	9	HCC	child-pugh score numeric	5	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPA	9	HCC	concentration	9	alpha-fetoprotein	NA	265.0	NA	NA	NA	NA	4.3	52000.0	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPA	9	HCC	disease	9	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	ecog	4	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPA	9	HCC	ecog	5	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPA	9	HCC	extrahepatic metastasis	2	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	extrahepatic metastasis	7	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	portal vein invasion	4	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	portal vein invasion	5	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	sex	3	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	sex	6	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPA	9	HCC	symptom	3	NA	ascites	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	disease	2	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	alcohol, cause of HCC
+Ikeda2016	CPB	11	HCC	disease	3	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC
+Ikeda2016	CPB	11	HCC	disease	5	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatitis C, cause of HCC
+Ikeda2016	CPB	11	HCC	age	11	NA	NA	65.0	NA	NA	NA	NA	47.0	72.0	NA	NA	NA	yr	NA
+Ikeda2016	CPB	11	HCC	child-pugh score numeric	1	NA	NA	8.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPB	11	HCC	child-pugh score numeric	10	NA	NA	7.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPB	11	HCC	concentration	11	alpha-fetoprotein	NA	202.0	NA	NA	NA	NA	2.3	43800.0	NA	NA	NA	ng/ml	NA
+Ikeda2016	CPB	11	HCC	disease	11	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	ecog	3	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPB	11	HCC	ecog	8	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2016	CPB	11	HCC	extrahepatic metastasis	4	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	extrahepatic metastasis	7	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	portal vein invasion	8	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	portal vein invasion	3	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	sex	11	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	CPB	11	HCC	symptom	11	NA	ascites	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2016	TUMOR	35	all	disease	35	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	advanced solid tumors (reference 19 of the paper, Boss et al. 2012)
+Ikeda2016	TUMOR	35	all	species	20	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

@@ -1,0 +1,31 @@
+{
+  "study": "PMDA2015",
+  "collected": "2026-12-09",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-09",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "5afc257c8484385273c5c9bc660021ce75664ee90aa9adbd0d74e03ea4761b4f",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".PMDA2015_Fig13-1.tsv": "387ec415ec12f96d7f2f44dc44c1ee079835c41a038f46d4dd5c6f1d9cce0f39",
+    ".PMDA2015_Fig13-2.tsv": "971ad94044cba823fcbe269e2b716d5890423f107eb935f2d3bb3495e92f0bc5",
+    ".PMDA2015_Fig14-1.tsv": "c0741b9e57e598428d45faa42ec1b248b574b27f96dbe759bb78dc169ab2f1b1",
+    ".PMDA2015_Tab13-3.tsv": "72859abe6e3ea0356977cd6848f7663628c9f18a79822a24fa77152ecd6f6f8a",
+    ".PMDA2015_Tab13-4.tsv": "c8dd81c72e9fc58ca0085a5623a37421735c075d747153ed66e68337bd80cffc",
+    ".PMDA2015_Tab13-5.tsv": "7969a1e85f05ef9d667540ccb5c0204d2d5c6693b3697b957202313b88259d16",
+    ".PMDA2015_Tab13-6.tsv": "cb31f2c5b500d38aa46ec9c743e917fe204fc2501dfb5f7554e4ea98d8fd8821",
+    ".PMDA2015_Tab13-7.tsv": "0fb8000ff3ac155767be1f7b1585964eeb6fd31c60334dc907c48b37b2a28e3e",
+    ".PMDA2015_Tab13-8.tsv": "f11d6449a1764b52a78f35d61eb75003a1bafd431e20c4583302697e7dad0ef4",
+    ".PMDA2015_Tab14-3.tsv": "e2edfdca6e1a82665eef934af5edb361cfa25fdb80f04f386a586e35de2258d6",
+    ".PMDA2015_TabGroups.tsv": "d38ea7e7415d807d45094ad22b08b31cf3dade497db6f809d97f00603b7690b1",
+    ".PMDA2015_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".PMDA2015_TabInterventions.tsv": "0362ecb9ba09a8d9662d482348a82a3402af479e85d06390a3c6fb1e9b50457b"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

@@ -1,0 +1,35 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Shumaker2020	all	30	NA	disease	30	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	all	30	NA	healthy	30	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	all	30	NA	sex	15	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	all	30	NA	sex	15	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	all	30	NA	species	30	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	age	30	NA	NA	59.4	60.0	12.66	NA	NA	27.0	84.0	NA	NA	NA	yr	NA
+Shumaker2020	group1	30	all	bmi	29	NA	NA	29.33	29.19	5.97	NA	NA	20.12	40.91	NA	NA	NA	kg/m^2	NA
+Shumaker2020	group1	30	all	ecog	21	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Shumaker2020	group1	30	all	ecog	9	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Shumaker2020	group1	30	all	ethnicity	5	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	ethnicity	1	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	ethnicity	19	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	ethnicity	6	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	ethnicity	24	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	ethnicity	5	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	sex	15	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	sex	15	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group1	30	all	weight	30	NA	NA	82.8	84.0	20.1	NA	NA	40.9	111.5	NA	NA	NA	kg	NA
+Shumaker2020	group2	29	all	age	29	NA	NA	59.7	60.0	12.82	NA	NA	27.0	84.0	NA	NA	NA	yr	NA
+Shumaker2020	group2	29	all	bmi	28	NA	NA	29.38	29.53	6.07	NA	NA	20.12	40.91	NA	NA	NA	kg/m^2	NA
+Shumaker2020	group2	29	all	disease	29	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ecog	20	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Shumaker2020	group2	29	all	ecog	9	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Shumaker2020	group2	29	all	ethnicity	5	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ethnicity	1	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ethnicity	18	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ethnicity	6	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ethnicity	23	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	ethnicity	5	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	healthy	29	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	sex	15	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	sex	14	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	species	29	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2020	group2	29	all	weight	29	NA	NA	82.1	83.36	20.04	NA	NA	40.9	111.5	NA	NA	NA	kg	NA

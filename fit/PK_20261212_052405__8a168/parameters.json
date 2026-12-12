@@ -1,0 +1,61 @@
+{
+  "sets": [
+    {
+      "sid": "PK_20261212_052405__8a168_0",
+      "values": {
+        "lag_ref_lvn": 17.10159447059975,
+        "t50_dis_lvn": 91.21789084931838,
+        "shape_dis_lvn": 0.8610592838874203,
+        "f_lag_fed_lvn": 3.2045172473201617,
+        "LI__LVN2MX_k": 2.05820636016692,
+        "LI__LVN2M2_k": 0.2322240814029179,
+        "ftissue_lvn": 13295.511915601002,
+        "Kp_lvn": 0.31744111394508656,
+        "f_reabsorbed_lvn": 0.6159330284729773,
+        "f_reabsorbed_lvn_m2": 0.10108405929921165,
+        "f_reabsorbed_lvn_mx": 0.8549465951709041,
+        "LI__M2EXBI_k": 1.7799864820888722,
+        "LI__MXEXBI_k": 0.020845131666519127,
+        "sigma_s__Carm_lvn": 0.2042398055675698,
+        "sigma_s__Carm_lvn_m2": 0.6400235194252268,
+        "sigma_s__Carm_lvntot": 0.5466260526449571,
+        "sigma_s__Aurine_lvn": 0.0010169832965830985,
+        "sigma_s__Aurine_lvn_m2": 0.0027466652638825396,
+        "sigma_s__Aurine_lvntot": 0.001202511329530555,
+        "sigma_s__Afeces_lvn": 0.0010961931004915906,
+        "sigma_s__Afeces_lvn_m2": 0.07066110167027947,
+        "sigma_s__Afeces_lvntot": 0.3208060508493258,
+        "sigma_s__Carm_free_uc_lvn": 0.32715091883726055,
+        "sigma_s__Carm_free_lvn": 0.45915544716842094
+      },
+      "units": {
+        "lag_ref_lvn": "min",
+        "t50_dis_lvn": "min",
+        "shape_dis_lvn": "dimensionless",
+        "f_lag_fed_lvn": "dimensionless",
+        "LI__LVN2MX_k": "1/min",
+        "LI__LVN2M2_k": "1/min",
+        "ftissue_lvn": "l/min",
+        "Kp_lvn": "dimensionless",
+        "f_reabsorbed_lvn": "dimensionless",
+        "f_reabsorbed_lvn_m2": "dimensionless",
+        "f_reabsorbed_lvn_mx": "dimensionless",
+        "LI__M2EXBI_k": "1/min",
+        "LI__MXEXBI_k": "1/min",
+        "sigma_s__Carm_lvn": "dimensionless",
+        "sigma_s__Carm_lvn_m2": "dimensionless",
+        "sigma_s__Carm_lvntot": "dimensionless",
+        "sigma_s__Aurine_lvn": "dimensionless",
+        "sigma_s__Aurine_lvn_m2": "dimensionless",
+        "sigma_s__Aurine_lvntot": "dimensionless",
+        "sigma_s__Afeces_lvn": "dimensionless",
+        "sigma_s__Afeces_lvn_m2": "dimensionless",
+        "sigma_s__Afeces_lvntot": "dimensionless",
+        "sigma_s__Carm_free_uc_lvn": "dimensionless",
+        "sigma_s__Carm_free_lvn": "dimensionless"
+      },
+      "cost": -1731.2804678000284,
+      "provenance": "optimization 'PK_20261212_052405__8a168', run '0'"
+    }
+  ]
+}

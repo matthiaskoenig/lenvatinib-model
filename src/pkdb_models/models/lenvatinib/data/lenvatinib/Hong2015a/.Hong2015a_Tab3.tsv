@@ -1,0 +1,47 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Hong2015a	melanoma	NA	25	LVN10	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN10_melanoma	6.0	hr	NA	608.0	NA	241.0	48.2	0.3963815789473684	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	melanoma	NA	25	LVN10	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN10_melanoma	24.0	hr	NA	1365.39	NA	647.136	129.4272	0.47395689143761116	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	melanoma	NA	25	LVN10	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN10_melanoma	NA	NA	NA	167.0	NA	68.8	13.76	0.4119760479041916	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	melanoma	NA	25	LVN10	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN10_melanoma	24.0	hr	NA	0.45	NA	0.282	0.05639999999999999	0.6266666666666666	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	melanoma	NA	25	LVN10	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN10_melanoma	NA	NA	NA	NA	2.0	NA	NA	NA	1.0	4.0	NA	NA	NA	hr	NA
+Hong2015a	melanoma	NA	16	LVN10M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN10M_melanoma	6.0	hr	NA	815.0	NA	320.0	80.0	0.39263803680981596	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	melanoma	NA	16	LVN10M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN10M_melanoma	24.0	hr	NA	1984.94	NA	971.427	242.85675	0.4893986720001612	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	melanoma	NA	16	LVN10M	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN10M_melanoma	NA	NA	NA	209.0	NA	107.0	26.75	0.5119617224880383	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	melanoma	NA	14	LVN10M	oral clearance	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	oral_clearance_lenvatinib_plasma_LVN10M_melanoma	NA	NA	NA	7.77	NA	3.02	0.8071289505755217	0.3886743886743887	NA	NA	NA	NA	NA	l/hr	NA
+Hong2015a	melanoma	NA	16	LVN10M	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN10M_melanoma	24.0	hr	NA	0.95	NA	0.987	0.24675	1.0389473684210526	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	melanoma	NA	16	LVN10M	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN10M_melanoma	NA	NA	NA	NA	3.0	NA	NA	NA	0.0	6.0	NA	NA	NA	hr	NA
+Hong2015a	melanoma	NA	10	LVN10M	vd_ss	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	vd_ss_lenvatinib_plasma_LVN10M_melanoma	NA	NA	NA	75.4	NA	24.6	7.7792030440142135	0.32625994694960214	NA	NA	NA	NA	NA	l	NA
+Hong2015a	sched2	NA	3	LVN3.2	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN3_2_sched2	6.0	hr	NA	180.0	NA	68.6	39.606228466408325	0.38111111111111107	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	3	LVN3.2	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN3_2_sched2	24.0	hr	NA	407.38	NA	120.797	69.74218046729922	0.29652167509450633	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	3	LVN3.2	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN3_2_sched2	NA	NA	NA	51.4	NA	30.5	17.609183210283586	0.5933852140077821	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	3	LVN3.2	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN3_2_sched2	24.0	hr	NA	0.37	NA	0.102	0.05888972745734183	0.27567567567567564	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	3	LVN3.2	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN3_2_sched2	NA	NA	NA	NA	2.0	NA	NA	NA	2.0	2.5	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	7	LVN5	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN5_sched2	6.0	hr	NA	245.0	NA	115.0	43.46591439606113	0.46938775510204084	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	7	LVN5	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN5_sched2	24.0	hr	NA	649.7	NA	256.151	96.81597772578657	0.39426042788979526	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	7	LVN5	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN5_sched2	NA	NA	NA	62.6	NA	25.5	9.638094061735293	0.4073482428115016	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	7	LVN5	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN5_sched2	24.0	hr	NA	1.47	NA	0.685	0.25890566401132065	0.46598639455782315	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	7	LVN5	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN5_sched2	NA	NA	NA	NA	2.5	NA	NA	NA	2.0	24.5	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	10	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN8_sched2	6.0	hr	NA	613.0	NA	229.0	72.41615841785588	0.3735725938009788	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	10	LVN8	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN8_sched2	24.0	hr	NA	1302.75	NA	441.924	139.74863926922507	0.339223949337939	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	10	LVN8	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN8_sched2	NA	NA	NA	177.0	NA	60.6	19.163402620620378	0.3423728813559322	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	10	LVN8	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN8_sched2	24.0	hr	NA	0.83	NA	0.351	0.1109959458719101	0.42289156626506025	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	10	LVN8	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN8_sched2	NA	NA	NA	NA	1.5	NA	NA	NA	1.0	4.0	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	6	LVN8M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN8M_sched2	6.0	hr	NA	678.0	NA	262.0	106.96105210153212	0.3864306784660767	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	6	LVN8M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN8M_sched2	24.0	hr	NA	1819.57	NA	735.252	300.16537206013624	0.404080084855213	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	6	LVN8M	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN8M_sched2	NA	NA	NA	168.0	NA	73.4	29.96542452004755	0.43690476190476196	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	6	LVN8M	oral clearance	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	oral_clearance_lenvatinib_plasma_LVN8M_sched2	NA	NA	NA	8.05	NA	3.89	1.5880858499044272	0.4832298136645962	NA	NA	NA	NA	NA	l/hr	NA
+Hong2015a	sched2	NA	6	LVN8M	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN8M_sched2	24.0	hr	NA	1.26	NA	1.168	0.47683400326179204	0.9269841269841269	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	6	LVN8M	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN8M_sched2	NA	NA	NA	NA	2.5	NA	NA	NA	1.5	4.0	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	5	LVN8M	vd_ss	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	vd_ss_lenvatinib_plasma_LVN8M_sched2	NA	NA	NA	86.8	NA	35.7	15.965525359348499	0.4112903225806452	NA	NA	NA	NA	NA	l	NA
+Hong2015a	sched2	NA	4	LVN12	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN12_sched2	6.0	hr	NA	913.0	NA	250.0	125.0	0.2738225629791895	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	4	LVN12	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN12_sched2	24.0	hr	NA	1812.17	NA	649.112	324.556	0.35819597499130873	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	4	LVN12	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN12_sched2	NA	NA	NA	232.0	NA	60.0	30.0	0.25862068965517243	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	4	LVN12	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN12_sched2	24.0	hr	NA	0.68	NA	0.283	0.1415	0.4161764705882352	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	4	LVN12	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN12_sched2	NA	NA	NA	NA	1.5	NA	NA	NA	1.0	1.5	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	6	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN16M_sched2	6.0	hr	NA	1510.0	NA	677.0	276.38409264403526	0.44834437086092715	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	6	LVN16M	auc_end	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	auc_end_lenvatinib_plasma_LVN16M_sched2	24.0	hr	NA	3557.51	NA	688.828	281.21285342364183	0.19362644096573162	NA	NA	NA	NA	NA	ng/ml*hr	NA
+Hong2015a	sched2	NA	6	LVN16M	cmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	cmax_lenvatinib_plasma_LVN16M_sched2	NA	NA	NA	341.0	NA	176.0	71.8516991216399	0.5161290322580645	NA	NA	NA	NA	NA	ng/ml	NA
+Hong2015a	sched2	NA	4	LVN16M	oral clearance	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	oral_clearance_lenvatinib_plasma_LVN16M_sched2	NA	NA	NA	6.09	NA	1.18	0.59	0.19376026272577995	NA	NA	NA	NA	NA	l/hr	NA
+Hong2015a	sched2	NA	6	LVN16M	recovery	sample mean	NA	lenvatinib	urine	HPLC-ESI-MS/MS	recovery_lenvatinib_urine_LVN16M_sched2	24.0	hr	NA	1.35	NA	0.593	0.24209123624507078	0.4392592592592592	NA	NA	NA	NA	NA	percent	NA
+Hong2015a	sched2	NA	6	LVN16M	tmax	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	tmax_lenvatinib_plasma_LVN16M_sched2	NA	NA	NA	NA	2.03	NA	NA	NA	1.0	4.0	NA	NA	NA	hr	NA
+Hong2015a	sched2	NA	3	LVN16M	vd_ss	sample mean	NA	lenvatinib	plasma	HPLC-ESI-MS/MS	vd_ss_lenvatinib_plasma_LVN16M_sched2	NA	NA	NA	68.5	NA	19.0	10.96965511460289	0.2773722627737226	NA	NA	NA	NA	NA	l	NA

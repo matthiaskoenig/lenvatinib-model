@@ -1,0 +1,37 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2017	all	46	NA	age	46	NA	NA	NA	66.5	NA	NA	NA	37.0	80.0	NA	NA	NA	yr	NA
+Ikeda2017	all	46	NA	child-pugh score	45	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2017	all	46	NA	child-pugh score	1	NA	child-pugh class B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2017	all	46	NA	concentration	18	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	NA	ng/ml	AFP value at baseline >=200 ng/mL, 18 patients (39.1 percent); AFP data were unavailable for one patient
+Ikeda2017	all	46	NA	concentration	27	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	ng/ml	AFP value at baseline <200 ng/mL, 27 patients (printed 57.7 percent); AFP data were unavailable for one patient
+Ikeda2017	all	46	NA	disease	2	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC, printed as Alcohol
+Ikeda2017	all	46	NA	disease	27	NA	hcv	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC, printed as Hepatitis C
+Ikeda2017	all	46	NA	disease	15	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC
+Ikeda2017	all	46	NA	disease	46	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	advanced hepatocellular carcinoma
+Ikeda2017	all	46	NA	disease	1	NA	nafld	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	cause of HCC, printed as Non-alcohol-related fatty liver disease; cause unknown in 2 patients
+Ikeda2017	all	46	NA	ecog	38	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2017	all	46	NA	ecog	8	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Ikeda2017	all	46	NA	ethnicity	46	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Table 1 prints the region: Japan 43, South Korea 3
+Ikeda2017	all	46	NA	extrahepatic metastasis	25	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	extrahepatic metastasis	21	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	healthy	46	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	portal vein invasion	41	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	portal vein invasion	5	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	sex	13	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	sex	33	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	species	46	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	all	46	NA	weight	46	NA	NA	NA	56.7	NA	NA	NA	42.8	85.5	NA	NA	NA	kg	NA
+Ikeda2017	AFP_ge200	18	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	AFP_lt200	27	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	early_DM	22	all	weight	22	NA	NA	NA	54.1	NA	NA	NA	42.8	77.6	NA	NA	NA	kg	box plot of Figure 3a; median as printed in the text (54.1 kg), the median line of the figure reads 54.8 kg; Q1 50.8 and Q3 57.9 kg read from the box; whiskers 42.6 to 64.3 kg; two outliers at 75.0 and 77.6 kg (max); min 42.8 kg is the minimum of Table 1, which the lower whisker (42.6 kg) shows
+Ikeda2017	EHS_PVI_no	22	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	EHS_PVI_yes	24	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	HBV	15	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	HCV	27	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	NE	4	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	no_early_DM	24	all	weight	24	NA	NA	NA	67.6	NA	NA	NA	52.5	85.5	NA	NA	NA	kg	box plot of Figure 3a; median as printed in the text (67.6 kg), the median line of the figure reads 67.8 kg; Q1 58.9 and Q3 74.5 kg read from the box; whiskers 52.5 to 85.5 kg (figure 85.5 kg), no outliers; max 85.5 kg is the maximum of Table 1
+Ikeda2017	PD	6	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	PR	17	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	prechemo_no	30	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	prechemo_yes	16	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Ikeda2017	SD	19	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

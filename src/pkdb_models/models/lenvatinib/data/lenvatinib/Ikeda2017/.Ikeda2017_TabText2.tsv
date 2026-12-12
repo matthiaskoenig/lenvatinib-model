@@ -1,0 +1,2 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2017	all	NA	46	LVN12	medication duration	sample mean	NA	lenvatinib	NA	NA	medication_duration_lenvatinib_LVN12_all	NA	NA	NA	9.0	7.3	NA	NA	NA	NA	NA	NA	NA	NA	month	duration of lenvatinib treatment, median 7.3 and mean 9.0 months

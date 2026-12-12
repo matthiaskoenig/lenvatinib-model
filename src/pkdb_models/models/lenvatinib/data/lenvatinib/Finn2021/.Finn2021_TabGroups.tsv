@@ -1,0 +1,123 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Finn2021	all	954	NA	sex	148	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	all	954	NA	sex	806	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	all	954	NA	disease	954	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	unresectable hepatocellular carcinoma without prior therapy for advanced disease
+Finn2021	all	954	NA	healthy	954	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	all	954	NA	species	954	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_ITT	478	all	age	478	NA	NA	NA	63.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	LVN_ITT	478	all	age	150	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	LVN_ITT	478	all	age	270	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	LVN_ITT	478	all	age	58	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	LVN_ITT	478	all	child-pugh score	475	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_ITT	478	all	child-pugh score	3	NA	child-pugh class B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_ITT	478	all	concentration	471	alpha-fetoprotein	NA	NA	133.1	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 255, >=200 ng/ml: 222, missing: 1
+Finn2021	LVN_ITT	478	all	disease	36	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	LVN_ITT	478	all	disease	251	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	LVN_ITT	478	all	disease	91	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	LVN_ITT	478	all	ecog	174	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_ITT	478	all	ecog	304	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_ITT	478	all	ethnicity	334	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_ITT	478	all	ethnicity	135	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	LVN_ITT	478	all	ethnicity	9	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Black/African American, American Indian or Alaska native, native Hawaiian or other Pacific Islander, or other
+Finn2021	LVN_ITT	478	all	sex	73	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_ITT	478	all	sex	405	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_ITT	478	all	weight	153	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	LVN_ITT	478	all	weight	325	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	LVN_gene	34	LVN_ITT	age	34	NA	NA	NA	67.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	LVN_gene	34	LVN_ITT	age	10	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	LVN_gene	34	LVN_ITT	age	16	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	LVN_gene	34	LVN_ITT	age	8	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	LVN_gene	34	LVN_ITT	child-pugh score	34	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_gene	34	LVN_ITT	concentration	33	alpha-fetoprotein	NA	NA	22.1	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 25, >=200 ng/ml: 8, missing: 1
+Finn2021	LVN_gene	34	LVN_ITT	disease	4	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	LVN_gene	34	LVN_ITT	disease	13	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	LVN_gene	34	LVN_ITT	disease	5	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	LVN_gene	34	LVN_ITT	ecog	12	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_gene	34	LVN_ITT	ecog	22	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_gene	34	LVN_ITT	ethnicity	12	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_gene	34	LVN_ITT	ethnicity	21	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	LVN_gene	34	LVN_ITT	ethnicity	1	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Black/African American, American Indian or Alaska native, native Hawaiian or other Pacific Islander, or other
+Finn2021	LVN_gene	34	LVN_ITT	sex	8	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_gene	34	LVN_ITT	sex	26	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_gene	34	LVN_ITT	weight	25	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	LVN_gene	34	LVN_ITT	weight	9	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	LVN_serum	279	LVN_ITT	age	279	NA	NA	NA	65.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	LVN_serum	279	LVN_ITT	age	108	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	LVN_serum	279	LVN_ITT	age	127	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	LVN_serum	279	LVN_ITT	age	44	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	LVN_serum	279	LVN_ITT	child-pugh score	277	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_serum	279	LVN_ITT	child-pugh score	2	NA	child-pugh class B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_serum	279	LVN_ITT	concentration	277	alpha-fetoprotein	NA	NA	74.8	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 163, >=200 ng/ml: 115, missing: 1
+Finn2021	LVN_serum	279	LVN_ITT	disease	31	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	LVN_serum	279	LVN_ITT	disease	100	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	LVN_serum	279	LVN_ITT	disease	74	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	LVN_serum	279	LVN_ITT	ecog	200	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_serum	279	LVN_ITT	ecog	79	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	LVN_serum	279	LVN_ITT	ethnicity	153	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_serum	279	LVN_ITT	ethnicity	117	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	LVN_serum	279	LVN_ITT	ethnicity	9	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Black/African American, American Indian or Alaska native, native Hawaiian or other Pacific Islander, or other
+Finn2021	LVN_serum	279	LVN_ITT	sex	49	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_serum	279	LVN_ITT	sex	230	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_serum	279	LVN_ITT	weight	193	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	LVN_serum	279	LVN_ITT	weight	86	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	LVN_CRPR	NA	LVN_serum	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	LVN_FGF21hi	70	LVN_serum	concentration	70	FGF21	NA	NA	NA	NA	NA	NA	688.0	NA	NA	NA	NA	ng/l	baseline serum FGF21 >=688.0 ng/l (cutoff at the 0.75 quantile of both arms)
+Finn2021	LVN_FGF21lo	191	LVN_serum	concentration	191	FGF21	NA	NA	NA	NA	NA	NA	NA	688.0	NA	NA	NA	ng/l	baseline serum FGF21 <688.0 ng/l (cutoff at the 0.75 quantile of both arms)
+Finn2021	LVN_other	NA	LVN_serum	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_ITT	476	all	age	476	NA	NA	NA	62.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	SOF_ITT	476	all	age	126	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	SOF_ITT	476	all	age	283	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	SOF_ITT	476	all	age	67	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	SOF_ITT	476	all	child-pugh score	471	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_ITT	476	all	child-pugh score	5	NA	child-pugh class B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_ITT	476	all	concentration	463	alpha-fetoprotein	NA	NA	71.2	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 286, >=200 ng/ml: 187, missing: 3
+Finn2021	SOF_ITT	476	all	disease	21	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	SOF_ITT	476	all	disease	228	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	SOF_ITT	476	all	disease	126	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	SOF_ITT	476	all	ecog	175	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_ITT	476	all	ecog	301	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_ITT	476	all	ethnicity	326	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_ITT	476	all	ethnicity	141	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	SOF_ITT	476	all	ethnicity	9	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Black/African American, American Indian or Alaska native, native Hawaiian or other Pacific Islander, or other
+Finn2021	SOF_ITT	476	all	sex	75	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_ITT	476	all	sex	401	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_ITT	476	all	weight	146	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	SOF_ITT	476	all	weight	330	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	SOF_gene	24	SOF_ITT	age	24	NA	NA	NA	65.0	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	SOF_gene	24	SOF_ITT	age	11	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	SOF_gene	24	SOF_ITT	age	5	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	SOF_gene	24	SOF_ITT	age	8	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	SOF_gene	24	SOF_ITT	child-pugh score	23	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_gene	24	SOF_ITT	child-pugh score	1	NA	child-pugh class B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_gene	24	SOF_ITT	concentration	24	alpha-fetoprotein	NA	NA	3.3	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 20, >=200 ng/ml: 4, missing: 0
+Finn2021	SOF_gene	24	SOF_ITT	disease	4	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	SOF_gene	24	SOF_ITT	disease	6	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	SOF_gene	24	SOF_ITT	disease	4	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	SOF_gene	24	SOF_ITT	ethnicity	9	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_gene	24	SOF_ITT	ethnicity	15	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	SOF_gene	24	SOF_ITT	sex	5	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_gene	24	SOF_ITT	sex	19	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_gene	24	SOF_ITT	weight	16	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	SOF_gene	24	SOF_ITT	weight	8	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	SOF_serum	128	SOF_ITT	age	128	NA	NA	NA	65.5	NA	NA	NA	NA	NA	NA	NA	NA	yr	median age of the group
+Finn2021	SOF_serum	128	SOF_ITT	age	21	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2021	SOF_serum	128	SOF_ITT	age	46	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group 65 to <75 years
+Finn2021	SOF_serum	128	SOF_ITT	age	61	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2021	SOF_serum	128	SOF_ITT	child-pugh score	128	NA	child-pugh class A	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_serum	128	SOF_ITT	concentration	124	alpha-fetoprotein	NA	NA	27.6	NA	NA	NA	NA	NA	NA	NA	NA	ng/ml	baseline alpha-fetoprotein; <200 ng/ml: 89, >=200 ng/ml: 37, missing: 2
+Finn2021	SOF_serum	128	SOF_ITT	disease	11	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Alcohol etiology
+Finn2021	SOF_serum	128	SOF_ITT	disease	33	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	hepatocellular carcinoma etiology hepatitis B
+Finn2021	SOF_serum	128	SOF_ITT	disease	49	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2021	SOF_serum	128	SOF_ITT	ecog	36	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_serum	128	SOF_ITT	ecog	92	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Finn2021	SOF_serum	128	SOF_ITT	ethnicity	62	NA	asian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_serum	128	SOF_ITT	ethnicity	62	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as White
+Finn2021	SOF_serum	128	SOF_ITT	ethnicity	4	NA	other	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Black/African American, American Indian or Alaska native, native Hawaiian or other Pacific Islander, or other
+Finn2021	SOF_serum	128	SOF_ITT	sex	19	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_serum	128	SOF_ITT	sex	109	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_serum	128	SOF_ITT	weight	31	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	weight group <60 kg
+Finn2021	SOF_serum	128	SOF_ITT	weight	97	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	weight group >=60 kg
+Finn2021	SOF_CRPR	NA	SOF_serum	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2021	SOF_FGF21hi	27	SOF_serum	concentration	27	FGF21	NA	NA	NA	NA	NA	NA	688.0	NA	NA	NA	NA	ng/l	baseline serum FGF21 >=688.0 ng/l (cutoff at the 0.75 quantile of both arms)
+Finn2021	SOF_FGF21lo	99	SOF_serum	concentration	99	FGF21	NA	NA	NA	NA	NA	NA	NA	688.0	NA	NA	NA	ng/l	baseline serum FGF21 <688.0 ng/l (cutoff at the 0.75 quantile of both arms)
+Finn2021	SOF_other	NA	SOF_serum	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

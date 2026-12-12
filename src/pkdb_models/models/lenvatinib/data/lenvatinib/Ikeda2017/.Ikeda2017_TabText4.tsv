@@ -1,0 +1,4 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Ikeda2017	all	NA	46	LVN12	overall survival	sample mean	NA	NA	NA	NA	overall_survival_LVN12_all	NA	NA	NA	NA	18.7	NA	NA	NA	NA	NA	NA	NA	NA	month	Kaplan-Meier median OS (Figure 1b), 95% CI 12.7 to 25.1
+Ikeda2017	all	NA	46	LVN12	time to progression	sample mean	NA	NA	NA	mRECIST independent review	time_to_progression_LVN12_all	NA	NA	NA	NA	7.4	NA	NA	NA	NA	NA	NA	NA	NA	month	Kaplan-Meier median TTP by IRRC per mRECIST (Figure 1a), 95% CI 5.5 to 9.4
+Ikeda2017	all	NA	46	LVN12	time to progression	sample mean	NA	NA	NA	mRECIST investigator	time_to_progression_LVN12_all	NA	NA	NA	NA	12.8	NA	NA	NA	NA	NA	NA	NA	NA	month	median TTP by investigator assessment (mRECIST), 95% CI 7.2 to 14.7

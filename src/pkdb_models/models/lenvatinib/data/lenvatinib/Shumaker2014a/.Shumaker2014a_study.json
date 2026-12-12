@@ -1,0 +1,24 @@
+{
+  "study": "Shumaker2014a",
+  "collected": "2026-09-07",
+  "dating": "git",
+  "dating_commit": "d6bb3682390fccc707bc70490d9bedf341526111",
+  "updated": "2026-12-09",
+  "released": "2026-09-14",
+  "pkdb_id": "PKDB01234",
+  "source_digest": "224ee2432777b69353be257417c5be870a9413cc782fcaed671b8852ff1f5dc1",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Shumaker2014a_Fig1.tsv": "61aed4205e02140734a34c3ec57e4fd239751f1931284b0a11d059ba4a59ab04",
+    ".Shumaker2014a_Tab2.tsv": "08659675431103f2d410b4a27c0a9982920c251a2cb5031f5184f9fdbbe97b7f",
+    ".Shumaker2014a_Tab3.tsv": "9711810d1bc44b0a7b3829f5fc27d850dd7e356f23189ab04e5727320a53db9f",
+    ".Shumaker2014a_TabGroups.tsv": "c951342ed2d95b1f47ab830ea336711a21083cf2e6cf6e60dd1b5b8810d68cbc",
+    ".Shumaker2014a_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Shumaker2014a_TabInterventions.tsv": "0aa703e8e66cc08962dfb5c56c5a669081bb1ee3480212026bd8d3f741aad03d"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

@@ -1,0 +1,3 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Shumaker2015a	KTZ400	-4.0	NA	day	1.0	18	oral	multiple dose	dosing	capsule	ketoconazole	400.0	mg	NA
+Shumaker2015a	LVN5	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	5.0	mg	NA

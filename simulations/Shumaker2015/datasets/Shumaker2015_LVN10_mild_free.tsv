@@ -1,0 +1,14 @@
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	0.0	hr		ng/ml	0.0			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	0.5	hr		ng/ml	9.594628543156749e-08			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	1.0	hr		ng/ml	4.413529129851942e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	2.0	hr		ng/ml	6.684257885065618e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	3.0	hr		ng/ml	5.628848745318418e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	4.0	hr		ng/ml	7.995523785963665e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	8.0	hr		ng/ml	4.701367986146628e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	12.0	hr		ng/ml	3.006316943522326e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	16.0	hr		ng/ml	1.759015232912006e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	24.0	hr		ng/ml	1.2153196154664786e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	48.0	hr		ng/ml	3.5180304658239937e-07			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	72.0	hr		ng/ml	1.5991047571927352e-07			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	mild		6	dimensionless	LVN10	concentration_unbound	sample mean		lenvatinib	plasma	LC MS/MS	LVN10_mild_free	96.0	hr		ng/ml	9.594628543156749e-08			mole/meter^3		ng/ml					ng/ml		dimensionless		

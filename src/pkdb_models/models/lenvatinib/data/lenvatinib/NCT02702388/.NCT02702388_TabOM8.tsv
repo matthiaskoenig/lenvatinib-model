@@ -1,0 +1,3 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+NCT02702388	G18	NA	77	LVN18	time to first dose reduction	sample mean	NA	lenvatinib	NA	NA	time_to_first_dose_reduction_lenvatinib_LVN18_G18	NA	NA	NA	NA	24.1	NA	NA	NA	NA	NA	NA	NA	NA	week	Kaplan-Meier median (safety analysis set, up to the primary completion date), 95% CI 11.1 to 35.9
+NCT02702388	G24	NA	75	LVN24	time to first dose reduction	sample mean	NA	lenvatinib	NA	NA	time_to_first_dose_reduction_lenvatinib_LVN24_G24	NA	NA	NA	NA	15.3	NA	NA	NA	NA	NA	NA	NA	NA	week	Kaplan-Meier median (safety analysis set, up to the primary completion date), 95% CI 12.1 to 20.1

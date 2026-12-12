@@ -1,0 +1,10 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Hayato2018	all	392	NA	disease	392	NA	differentiated thyroid cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as radioiodine-refractory differentiated thyroid cancer (RR-DTC); the paper does not report the histologies, so the mixed group gets differentiated thyroid cancer
+Hayato2018	all	392	NA	healthy	392	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	all	392	NA	sex	392	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	the paper reports no sex distribution
+Hayato2018	all	392	NA	species	392	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	LVN	261	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	LVN_tumor	248	LVN	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	PLA	131	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	PLA_tumor	126	PLA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hayato2018	safety	391	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

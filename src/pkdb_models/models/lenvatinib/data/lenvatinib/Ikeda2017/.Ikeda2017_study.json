@@ -1,0 +1,29 @@
+{
+  "study": "Ikeda2017",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "a343b78cbd00f177b1016d1d97f1b2a1dd9d86130e76afeb56939c9a01816961",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Ikeda2017_Fig1A.tsv": "cae776c8c0256921e165e6a73b83a3611bd679b7beeb931f668dddcb497b8d48",
+    ".Ikeda2017_Fig2A.tsv": "2b25351ae435f64c809743a05dcc42752a9b3602a4fb7664e9cdcd51fac4b079",
+    ".Ikeda2017_Fig3B.tsv": "6beaa0408a268d05008350cac65b03676550059a02500c47fb81be7d882fa463",
+    ".Ikeda2017_Tab2.tsv": "e681b9851b10b74653d893ea6e9bccb22875317a7576f21e8eda8e940aa56fe7",
+    ".Ikeda2017_TabGroups.tsv": "610025a7157ddcae73ce820b1c1af4d592d4640f774a28756af86e0f4f1c5162",
+    ".Ikeda2017_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Ikeda2017_TabInterventions.tsv": "9185fb304c4e56090c3c8e1b73d35c6bab147d4f68f1f13db5d112ac9b5d3338",
+    ".Ikeda2017_TabS2.tsv": "5c65483c28a9da79f0c99014c9cf94758217761e50a64ebb17f8f1a4f049cce2",
+    ".Ikeda2017_TabText2.tsv": "b94ce473928a4bd0e5c94f335828109da3519b14f9cfccbeb6420f6a7bbc4cd5",
+    ".Ikeda2017_TabText3.tsv": "c89bfd624b2fe7e8f3dd067935f0efa9242c5a8e32b63ffc37738b2d630b753a",
+    ".Ikeda2017_TabText4.tsv": "82ebf50198dbec55f2049ef681cf0a40e6693077974fc1303ba5a19fdcbe6419"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

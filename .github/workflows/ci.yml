@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv and set the python version
+        uses: astral-sh/setup-uv@v10.2.0
+        with:
+          version: "0.13.6"
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install the library of HDF5
+        # h5py, a dependency of sbmlsim, publishes no wheel for the newest python
+        # of the matrix yet (3.15), and its build from the source distribution
+        # fails without the library: `libhdf5.so: cannot open shared object file`
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libhdf5-dev
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Create the models
+        run: uv run python -m sbmlsim.run factory specs/factory.json --out results/factory
+
+      - name: List the analyses and the experiments
+        run: uv run python -m sbmlsim.run list pkdb_models.models.lenvatinib:MODEL --experiments
+
+      - name: Plan the workflow of simrun
+        # every task of the workflow of the analyses is planned by its task type,
+        # which checks its settings, without running it
+        run: |
+          uv run --group simrun simrun estimate specs/analysis.yaml --source model=. --local
+          uv run --group simrun simrun serve --local --stop
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          tags: cicd:latest
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

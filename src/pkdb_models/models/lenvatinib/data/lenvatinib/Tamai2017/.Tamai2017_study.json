@@ -1,0 +1,26 @@
+{
+  "study": "Tamai2017",
+  "collected": "2026-12-11",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-11",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "910a128fa68cdbefedbcc7af6f707576cfad4af3dbeb6b85e422745cad4786ed",
+  "pkdb_data_commit": "56e3fb64076f48a5f17664a2a6ec0ee9475e1381",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Tamai2017_Fig1.tsv": "16bd2f7ecc99db63298fa31b68f5f35fb5f110b7fbec0799b10ddf4ea010e09b",
+    ".Tamai2017_Fig2A.tsv": "242ebd6d8c2abcfaac890fe62bc8ec97c8092182827204dd7f78f12e80faef51",
+    ".Tamai2017_Fig3.tsv": "3666e0fc65860f123ff5ab33f34ad010d05a305d43dd57efe8dbedb688c6edcb",
+    ".Tamai2017_Tab2.tsv": "12b80477c183094cc50bb708b2331e5ff6f0696d8ff8aac7009fced4f9ab3db2",
+    ".Tamai2017_TabGroups.tsv": "c405ff38a2992c24f6af25bc0b540ee0c30914e31a803cb9f9962f844924e1a2",
+    ".Tamai2017_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Tamai2017_TabInterventions.tsv": "0c2f8eee2fc046c3524c7a7bc4378d89d435a1ad3cfa59f9453c78640af933eb",
+    ".Tamai2017_Text.tsv": "0a435be121eefd30f4d89c2c1448b64cd9da178e879e9af6ce795f7db61b00e1"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.23"
+  }
+}

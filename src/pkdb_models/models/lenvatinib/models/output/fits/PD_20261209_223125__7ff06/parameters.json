@@ -1,0 +1,25 @@
+{
+  "sets": [
+    {
+      "sid": "PD_20261209_223125__7ff06_0",
+      "values": {
+        "PD__Emax_VEGF": 0.6368287954338743,
+        "PD__Emax_ANG2": 0.6890286354688793,
+        "PD__Emax_FGF19": 4.120311391716513,
+        "PD__Emax_FGF23": 4.40391224433017,
+        "PD__kout_FGF19": 3.1904226619250856e-05,
+        "PD__kout_FGF23": 3.236602352709961e-05
+      },
+      "units": {
+        "PD__Emax_VEGF": "dimensionless",
+        "PD__Emax_ANG2": "dimensionless",
+        "PD__Emax_FGF19": "dimensionless",
+        "PD__Emax_FGF23": "dimensionless",
+        "PD__kout_FGF19": "1/min",
+        "PD__kout_FGF23": "1/min"
+      },
+      "cost": 0.03487459416111588,
+      "provenance": "optimization 'PD_20261209_223125__7ff06', run '12'"
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig3BodyWeight | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>Fig3BodyWeight</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>1</b></span>
+<span class="badge">datasets <b>0</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <p class="empty">The experiment has no datasets.</p>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">Fig3</span>
+      <span class="exp">
+<a href="Fig3BodyWeight_Fig3.svg">svg</a><a href="Fig3BodyWeight_Fig3.json">spec</a>      </span>
+    </header>
+    <figure data-figure="Fig3" data-figure-spec-src="Fig3BodyWeight_Fig3.spec.js">
+  <img loading="lazy" src="Fig3BodyWeight_Fig3.svg" alt="Fig3" width="1320" height="540">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig3_bodyweight.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig3_bodyweight.py">fig3_bodyweight.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Figure 3 of the manuscript: the dependency of lenvatinib on the body weight.
+
+The organs of the model scale with the body weight, its clearance with the
+liver, so a fixed dose gives a lighter patient more exposure. Body weights of
+40 to 120 kg (black: the reference individual of 73 kg). A, B: Cmax and AUC of
+a single dose of 24 mg over the body weight (dashed: 73 kg) with the reported
+values of the studies which report the body weight of their arms (normalized to
+24 mg, SD of the parameter and of the body weight). C, D: the REFLECT dosing in
+HCC (Child-Pugh A, 12 mg once daily from 60 kg, 8 mg below, 85 days). C: plasma
+lenvatinib on the last day. D: the AUC over the dosing interval at steady state
+(circles: the simulated body weights; dotted: the dose step at 60 kg) with the
+individual AUC of the population PK model of Tamai2017 (HCC of Study 202, Japan
+and Korea, orange; solid tumours of four phase 1 studies, mostly Caucasian,
+grey), scaled from 12 mg to the REFLECT dose of each body weight; the
+population of Tamai2017 includes patients on CYP3A inhibitors and inducers.
+E-H: the predictions of the patients over 52 weeks, HCC at the REFLECT dosing
+and DTC at 24 mg: the biomarkers of HCC on day 85 (E), the tumour size of HCC
+(F, viable SLD of mRECIST) and of DTC (G, SLD of RECIST 1.1) and its maximal
+change (H).
+&#34;&#34;&#34;
+
+from collections.abc import Mapping
+from typing import ClassVar, override
+
+import numpy as np
+from sbmlsim import Q
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, LineType
+from sbmlsim.simulation import Change, Scan, Simulation
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments.base_experiment import CANCER_SEVERITY
+from pkdb_models.models.lenvatinib.experiments.manuscript.base import (
+    DAYS,
+    PD_WEEKS,
+    TIMES_UNCERTAINTY,
+    ManuscriptFigure,
+    PDPoint,
+)
+from pkdb_models.models.lenvatinib.experiments.manuscript.reported import (
+    ARMS_BY_SID,
+    Value,
+    group_bodyweight,
+    reported_values,
+)
+from pkdb_models.models.lenvatinib.experiments.misc.pk_parameters import (
+    COLORS,
+    PKParametersExperiment,
+)
+from pkdb_models.models.lenvatinib.experiments.scans.scan_parameters import (
+    LenvatinibParameterScan,
+    ScanSpec,
+)
+
+#: the body weights of the scan and of the daily doses [kg], with the
+#: reference individual of the model (73 kg) and the limit of the dosing of
+#: REFLECT (60 kg)
+BODYWEIGHTS: tuple[float, ...] = (40.0, 50.0, 60.0, 73.0, 90.0, 105.0, 120.0)
+#: the body weight below which REFLECT doses 8 mg instead of 12 mg [kg]
+LIMIT = 60.0
+#: the single dose of the scan of the body weight [mg]
+SCAN_DOSE = float(LenvatinibParameterScan.dose_lvn)
+#: the daily doses of REFLECT [mg]
+DOSE_HIGH, DOSE_LOW = 12.0, 8.0
+#: the populations of Tamai2017 Figure 1: their label, color and marker
+TAMAI: dict[str, tuple[str, str]] = {
+    &#34;solid_tumor&#34;: (&#34;Tamai2017 solid tumours&#34;, &#34;tab:gray&#34;),
+    &#34;HCC&#34;: (&#34;Tamai2017 HCC&#34;, &#34;tab:orange&#34;),
+}
+
+#: the arms of `PKParametersExperiment` whose study reports the body weight
+#: of the group: the study and its groups (both sequences of the fasted
+#: cohort of Shao2024, pooled)
+BW_ARMS: dict[str, tuple[str, tuple[str, ...]]] = {
+    &#34;Kitano2022&#34;: (&#34;Kitano2022&#34;, (&#34;all&#34;,)),
+    &#34;Li2020a_CC&#34;: (&#34;Li2020a&#34;, (&#34;CC&#34;,)),
+    &#34;Li2020a_CT_TT&#34;: (&#34;Li2020a&#34;, (&#34;CT+TT&#34;,)),
+    &#34;Nakamichi2015_20&#34;: (&#34;Nakamichi2015&#34;, (&#34;LVN_20&#34;,)),
+    &#34;Nakamichi2015_24&#34;: (&#34;Nakamichi2015&#34;, (&#34;LVN_24&#34;,)),
+    &#34;Shao2024_fasted_REF&#34;: (&#34;Shao2024&#34;, (&#34;fasted_RT&#34;, &#34;fasted_TR&#34;)),
+    &#34;Shumaker2015_normal&#34;: (&#34;Shumaker2015&#34;, (&#34;normal&#34;,)),
+    &#34;Shumaker2015a_LVN5&#34;: (&#34;Shumaker2015a&#34;, (&#34;all&#34;,)),
+}
+
+BW_SCAN: ScanSpec = {
+    &#34;parameters&#34;: (&#34;BW&#34;,),
+    &#34;default&#34;: 73.0,
+    &#34;range&#34;: np.array(BODYWEIGHTS),
+    &#34;scale&#34;: &#34;linear&#34;,
+    &#34;units&#34;: &#34;kg&#34;,
+    &#34;label&#34;: &#34;body weight [kg]&#34;,
+    &#34;reference&#34;: &#34;73 kg&#34;,
+    &#34;colormap&#34;: &#34;YlGnBu&#34;,
+    &#34;ticks&#34;: {40.0: &#34;40&#34;, 73.0: &#34;73&#34;, 120.0: &#34;120&#34;},
+}
+
+
+class Fig3BodyWeight(ManuscriptFigure):
+    &#34;&#34;&#34;Figure 3: the exposure and the biomarkers over the body weight.&#34;&#34;&#34;
+
+    figure_id = &#34;Fig3&#34;
+    scan_map: ClassVar[dict[str, ScanSpec]] = {&#34;bw_scan&#34;: BW_SCAN}
+    #: the body weight, the scanned parameter, besides the variables
+    selections = (*ManuscriptFigure.selections, &#34;BW&#34;)
+
+    @staticmethod
+    def _dose(bodyweight: float) -&gt; float:
+        &#34;&#34;&#34;Get the daily dose of REFLECT of a body weight [mg].&#34;&#34;&#34;
+        return DOSE_HIGH if bodyweight &gt;= LIMIT else DOSE_LOW
+
+    def _daily(self, bodyweight: float) -&gt; str:
+        &#34;&#34;&#34;Get the key of the daily doses of REFLECT of a body weight.&#34;&#34;&#34;
+        return f&#34;daily_{bodyweight:g}kg_{self._dose(bodyweight):g}mg&#34;.replace(&#34;.&#34;, &#34;p&#34;)
+
+    @override
+    def own_simulations(self) -&gt; Mapping[str, Scan | Simulation]:
+        &#34;&#34;&#34;Get the daily doses of REFLECT over 85 days, 8 mg below 60 kg and 12 mg from it.&#34;&#34;&#34;
+        times = [24.0 * day for day in range(DAYS)]
+        grid = None if self.uncertainty is None else TIMES_UNCERTAINTY
+        simulations: dict[str, Simulation] = {}
+        severity = self.cirrhosis_map[&#34;Mild cirrhosis&#34;]
+        for bodyweight in BODYWEIGHTS:
+            amount = {&#34;PODOSE_lvn&#34;: Q(self._dose(bodyweight), &#34;mg&#34;)}
+            simulations[self._daily(bodyweight)] = Simulation(
+                time_unit=&#34;hr&#34;,
+                end=24.0 * DAYS,
+                preinit_changes={
+                    **self.default_changes(),
+                    &#34;BW&#34;: Q(bodyweight, &#34;kg&#34;),
+                    &#34;CP_severity&#34;: Q(severity, &#34;dimensionless&#34;),
+                    &#34;CA_severity&#34;: Q(CANCER_SEVERITY, &#34;dimensionless&#34;),
+                },
+                changes=[
+                    Change(times[:1], amount),
+                    self.add_doses(times[1:], amount),
+                ],
+                times=grid,
+            )
+        for bodyweight in BODYWEIGHTS:
+            for disease, dose in ((&#34;hcc&#34;, self._dose(bodyweight)), (&#34;dtc&#34;, 24.0)):
+                simulations[self._pd(disease, bodyweight)] = self.daily_simulation(
+                    dose,
+                    7 * PD_WEEKS,
+                    {
+                        **self.fitted_values(),
+                        **self.disease_changes(disease),
+                        &#34;BW&#34;: Q(bodyweight, &#34;kg&#34;),
+                    },
+                    drawn=False,
+                )
+        return simulations
+
+    @staticmethod
+    def _pd(disease: str, bodyweight: float) -&gt; str:
+        &#34;&#34;&#34;Get the key of the daily doses of the patients of a disease and a body weight.&#34;&#34;&#34;
+        return f&#34;pd_{disease}_{bodyweight:g}kg&#34;
+
+    def _points(self) -&gt; dict[str, list[PDPoint]]:
+        &#34;&#34;&#34;Get the daily doses of the patients over the body weight, by the disease.&#34;&#34;&#34;
+        colors = self.scan_colors(&#34;bw_scan&#34;, BODYWEIGHTS)
+        return {
+            disease: [
+                PDPoint(
+                    bw,
+                    &#34;black&#34; if np.isclose(bw, BW_SCAN[&#34;default&#34;]) else color,
+                    self._pd(disease, bw),
+                    {},
+                )
+                for bw, color in zip(BODYWEIGHTS, colors, strict=True)
+            ]
+            for disease in (&#34;dtc&#34;, &#34;hcc&#34;)
+        }
+
+    def _over_bodyweight(self, plot_sid: str, factor: float = 1.0) -&gt; list[float]:
+        &#34;&#34;&#34;Get the mean of the last day over the body weight, the dosing of REFLECT.&#34;&#34;&#34;
+        return [
+            factor * self.last_day_mean(self._daily(bw), plot_sid, DAYS)
+            for bw in BODYWEIGHTS
+        ]
+
+    def _steady_state(
+        self,
+        plot: ChartPlot,
+        plot_sid: str,
+        *,
+        color: str = &#34;black&#34;,
+        line: LineType = &#34;solid&#34;,
+        label: str | None = None,
+    ) -&gt; None:
+        &#34;&#34;&#34;Draw a variable on the last day over the body weight, the dosing of REFLECT.&#34;&#34;&#34;
+        # the AUC over the dosing interval [nM*hr] of the mean of a day
+        factor = (
+            float(self.Q_(24.0, f&#34;{self.units[plot_sid]}*hr&#34;).to(&#34;nM*hr&#34;).magnitude)
+            if plot_sid == &#34;Carm_lvn&#34;
+            else 1.0
+        )
+        values = self._over_bodyweight(plot_sid, factor)
+        plot.curve(
+            list(BODYWEIGHTS), values, color=color, width=2.0, line=line, label=label
+        )
+        colors = self.scan_colors(&#34;bw_scan&#34;, BODYWEIGHTS)
+        for bw, value, point in zip(BODYWEIGHTS, values, colors, strict=True):
+            self.prediction_point(plot, bw, value, color=point)
+
+    def _limit(self, plot: ChartPlot) -&gt; None:
+        &#34;&#34;&#34;Draw the body weight at which REFLECT changes the dose, labelled.&#34;&#34;&#34;
+        plot.rule(
+            LIMIT,
+            orientation=&#34;vertical&#34;,
+            color=&#34;grey&#34;,
+            line=&#34;dotted&#34;,
+            width=1.5,
+            label=f&#34;{LIMIT:g} kg: {DOSE_LOW:g} to {DOSE_HIGH:g} mg&#34;,
+        )
+
+    def _tamai(self, plot: ChartPlot) -&gt; None:
+        &#34;&#34;&#34;Draw the individual steady-state AUC of Tamai2017 over the body weight.
+
+        The points are the individual AUC of the population PK model of
+        Tamai2017 (Figure 1, 12 mg / CL/F), scaled to the dose of REFLECT of
+        their body weight (8 mg below 60 kg), the dose of the simulations.
+        &#34;&#34;&#34;
+        df = self.load_dataframe(&#34;Fig1&#34;, study=&#34;Tamai2017&#34;)
+        self.mark_validation(plot)
+        for group, (label, color) in TAMAI.items():
+            rows = df[df[&#34;group&#34;] == group]
+            bw = (
+                self.Q_(rows[&#34;x&#34;].to_numpy(dtype=float), rows[&#34;x_unit&#34;].iloc[0])
+                .to(&#34;kg&#34;)
+                .magnitude
+            )
+            dose = np.where(bw &gt;= LIMIT, DOSE_HIGH, DOSE_LOW)
+            auc = self.lvn_molar(rows[&#34;y&#34;], rows[&#34;y_unit&#34;].iloc[0], &#34;nM*hr&#34;)
+            plot.curve(
+                bw,
+                auc * dose / DOSE_HIGH,
+                line=&#34;none&#34;,
+                marker=&#34;square&#34;,
+                color=color,
+                opacity=0.7,
+                # one point per patient
+                label=self.with_n(label, len(rows)),
+            )
+
+    def _bodyweight(self, experiment: PKParametersExperiment, sid: str) -&gt; Value:
+        &#34;&#34;&#34;Get the body weight of an arm, the groups of its study pooled.&#34;&#34;&#34;
+        study, groups = BW_ARMS[sid]
+        values = [group_bodyweight(experiment, study, group) for group in groups]
+        if len(values) == 1:
+            return values[0]
+        # groups of equal size: the mean of the means, the spread of the
+        # mixture of the groups
+        mean = float(np.mean([v.value for v in values]))
+        half = [(v.high - v.low) / 2.0 for v in values]
+        sd = float(
+            np.sqrt(np.mean(np.square(half)) + np.var([v.value for v in values]))
+        )
+        return Value(mean, mean - sd, mean + sd)
+
+    def _reported(self, plot: ChartPlot, parameter: str, *, labels: bool) -&gt; None:
+        &#34;&#34;&#34;Draw the reported parameters of the arms over their body weight, labelled in the legend of the studies.&#34;&#34;&#34;
+        experiment = PKParametersExperiment(
+            sid=PKParametersExperiment.__name__,
+            data_path=self.data_path,
+            ureg=self.ureg,
+        )
+        values = reported_values(experiment)
+        counts: dict[str, list[float]] = {}
+        for sid in BW_ARMS:
+            if parameter in values[sid]:
+                counts.setdefault(ARMS_BY_SID[sid].study, []).append(
+                    values[sid][parameter].count
+                )
+        labelled: set[str] = set()
+        for sid in BW_ARMS:
+            arm = ARMS_BY_SID[sid]
+            if parameter not in values[sid]:
+                continue
+            self.reported_point(
+                plot,
+                self._bodyweight(experiment, sid),
+                values[sid][parameter].scaled(SCAN_DOSE / arm.dose),
+                color=COLORS[arm.study],
+                label=None
+                if not labels or arm.study in labelled
+                else self.with_n(arm.study, counts[arm.study]),
+            )
+            labelled.add(arm.study)
+
+    @override
+    def chart(self) -&gt; Chart:
+        chart = self.new_chart(2, 4)
+        scan = &#34;bw_scan&#34;
+
+        # B, C: Cmax and AUC over the body weight with the reported ones
+        for column, (parameter, pk_key) in enumerate(
+            ((&#34;cmax&#34;, &#34;cmax&#34;), (&#34;auc_inf&#34;, &#34;auc_inf_obs&#34;))
+        ):
+            # the legend of the studies of both, all of which B draws
+            plot = chart.plot(
+                0,
+                column,
+                title=f&#34;{self.pk_labels[pk_key]}, 24 mg&#34;,
+                x=self.scan_axis(scan),
+                y=self.parameter_axis(pk_key, high=1800.0 if column == 0 else None),
+                legend=True,
+                legend_loc=&#34;upper right&#34;,
+            )
+            self.scan_parameter(plot, scan, pk_key)
+            self._reported(plot, parameter, labels=column == 0)
+            self.letter(plot, &#34;AB&#34;[column])
+
+        # C: the last day of the dosing of REFLECT, the colorbar of the body
+        # weight above the curves
+        plot = chart.plot(
+            0,
+            2,
+            title=f&#34;REFLECT dosing, HCC, day {DAYS}&#34;,
+            x=self.time_axis(24, 4),
+            y=self.y_axis(&#34;Carm_lvn&#34;, high=700.0),
+            legend=False,
+        )
+        self.scan_colorbar(plot, scan)
+        for bw, color in zip(
+            BODYWEIGHTS, self.scan_colors(scan, BODYWEIGHTS), strict=True
+        ):
+            self.simulation_curve(
+                plot,
+                self._daily(bw),
+                &#34;Carm_lvn&#34;,
+                color=&#34;black&#34; if np.isclose(bw, BW_SCAN[&#34;default&#34;]) else color,
+                offset=24.0 * (DAYS - 1),
+                start=0.0,
+                end=24.0,
+                width=1.5,
+            )
+        self.letter(plot, &#34;C&#34;)
+
+        # D: the AUC at steady state over the body weight with Tamai2017
+        plot = chart.plot(
+            0,
+            3,
+            title=f&#34;AUC(0-24), day {DAYS}&#34;,
+            x=ChartAxis(label=&#34;body weight [kg]&#34;, min=35.0, max=125.0),
+            y=ChartAxis(label=&#34;AUC(0-24) [nM·h]&#34;, min=0.0),
+            legend=True,
+            legend_loc=&#34;upper right&#34;,
+        )
+        self._limit(plot)
+        self._tamai(plot)
+        self._steady_state(plot, &#34;Carm_lvn&#34;, label=&#34;model&#34;)
+        self.letter(plot, &#34;D&#34;)
+
+        # E-H: the biomarkers and the tumour of the patients
+        bodyweight = ChartAxis(label=&#34;body weight [kg]&#34;, min=35.0, max=125.0)
+        plots = self.pd_panels(
+            chart,
+            None,
+            [(1, 0), (1, 1), (1, 2), (1, 3)],
+            kinds=(&#34;biomarkers_hcc&#34;, &#34;tumour_hcc&#34;, &#34;tumour_dtc&#34;, &#34;maximal&#34;),
+            points=self._points(),
+            x=bodyweight,
+            doses={&#34;hcc&#34;: &#34;8 or 12 mg&#34;, &#34;dtc&#34;: &#34;24 mg&#34;},
+        )
+        for plot in (plots[0], plots[3]):
+            self._limit(plot)
+        return chart
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(Fig3BodyWeight, output_dir=Fig3BodyWeight.__name__)
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig3_bodyweight.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig3_bodyweight.py">fig3_bodyweight.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

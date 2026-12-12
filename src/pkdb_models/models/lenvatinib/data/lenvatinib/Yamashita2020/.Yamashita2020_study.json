@@ -1,0 +1,29 @@
+{
+  "study": "Yamashita2020",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "11c6859627783cdd1dc8de693cf1d6c5e9185e967f865db39bcec303880a8ee5",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Yamashita2020_Fig1B.tsv": "1fec5444a44f8b0ba861e0a383da20ce2bcd61f1523bee8b165184a9cdb4d980",
+    ".Yamashita2020_Fig2A.tsv": "f1f06184b2630d6d0d1706815e811dd730a328a60cb3b8e40eda0686a31931f8",
+    ".Yamashita2020_Fig2B.tsv": "59f8b6d2377b399cd29357e0840de510db8d133573e043867301528d2d249678",
+    ".Yamashita2020_Fig2C.tsv": "dac696b4fb825bfe9b10e3f808b96466f2a60106c58fc43ace9cbb1f04047ff2",
+    ".Yamashita2020_Fig2D.tsv": "bfd5e8940defd09931faa22f6d5f7876edc2ecd56cf45e359b0b3e94d0f538af",
+    ".Yamashita2020_Tab2.tsv": "d9c7b65d91d8ec551997ecb0cb00c5f08a89b24cd796f7cfa6ebbbd629025717",
+    ".Yamashita2020_TabGroups.tsv": "df7cf9a27d61420d72a751a9f6b819cba7e84ddde7db1ceff7d51ae785758117",
+    ".Yamashita2020_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Yamashita2020_TabInterventions.tsv": "fb5a83fda508e60355fba3c125ee824d04f9d5ec4b63044c054978332625bfb9",
+    ".Yamashita2020_TabText3.tsv": "401be06fbba578e5e6608fb68236338384ae903d4929b23bc05e448fe2209c2e",
+    ".Yamashita2020_TabText4.tsv": "4ea954fe9abc96fca527fe9e8343913d04967aaeeb48ed7158d49413610f04aa"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

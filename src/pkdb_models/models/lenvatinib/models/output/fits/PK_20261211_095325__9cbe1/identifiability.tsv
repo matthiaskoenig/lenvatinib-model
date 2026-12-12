@@ -1,0 +1,2 @@
+parameter	value	unit	lower_bound	upper_bound	ci_lower	ci_upper	identifiability	n_points	cost_min	converged
+lag_ref_lvn	17.1321737215898	min	1.0	60.0	15.773998537392039	17.94860560774746	identifiable	8	-1737.9783928995494	True

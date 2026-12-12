@@ -1,0 +1,310 @@
+fit	experiment	mapping	target	kind	measurement	unit	simulated	source	reported	low	high	reported_by	status	ratio
+PK	Backes2021	fm_LVN_8_D1_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_8_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_8_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PK	Backes2021	fm_LVN_12_D1_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_12_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_12_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PK	Backes2021	fm_LVN_16_D1_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_16_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_16_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	16.0	simulation	16.0			intervention LVN16	equivalent	1.0
+PK	Backes2021	fm_LVN_20_D1_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_20_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_20_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20	equivalent	1.0
+PK	Backes2021	fm_LVN_8_D15_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_8_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_8_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8M	equivalent	1.0
+PK	Backes2021	fm_LVN_12_D15_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_12_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_12_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12M	equivalent	1.0
+PK	Backes2021	fm_LVN_16_D15_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_16_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_16_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	16.0	simulation	16.0			intervention LVN16M	equivalent	1.0
+PK	Backes2021	fm_LVN_20_D15_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Backes2021	fm_LVN_20_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Backes2021	fm_LVN_20_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_plasma	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_plasma	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_plasma	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_m2_plasma	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_plasma	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_plasma	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_plasma	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_plasma	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_plasma	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_urine	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_urine	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_urine	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_m2_urine	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_urine	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_urine	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_urine	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_urine	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_urine	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_feces	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_feces	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_feces	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_m2_feces	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_feces	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_m2_feces	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_feces	BW	covariate	weight	kg	95.7	simulation	95.7	60.0	166.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_feces	HEIGHT	covariate	height	cm	179.8	simulation	179.8	168.0	210.0	group all	equivalent	1.0
+PK	Dubbelman2015	fm_lenvatinib_metabolites_feces	SOLDOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24_TRA	equivalent	1.0
+PK	Hong2015a	fm_LVN8_sched2_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Hong2015a	fm_LVN8_sched2_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Hong2015a	fm_LVN8_sched2_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PK	Hong2015a	fm_LVN10_melanoma_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Hong2015a	fm_LVN10_melanoma_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Hong2015a	fm_LVN10_melanoma_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Hong2015a	fm_LVN12_sched2_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Hong2015a	fm_LVN12_sched2_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Hong2015a	fm_LVN12_sched2_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PK	Hong2015a	fm_LVN8M_sched2_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Hong2015a	fm_LVN8M_sched2_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Hong2015a	fm_LVN8M_sched2_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8M	equivalent	1.0
+PK	Hong2015a	fm_LVN10M_melanoma_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Hong2015a	fm_LVN10M_melanoma_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Hong2015a	fm_LVN10M_melanoma_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10M	equivalent	1.0
+PK	Ikeda2016	fm_LVN12_CPA_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN12_CPA_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN12_CPA_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PK	Ikeda2016	fm_LVN8_CPB_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN8_CPB_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN8_CPB_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PK	Ikeda2016	fm_LVN12_TUMOR_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN12_TUMOR_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN12_TUMOR_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PK	Ikeda2016	fm_LVN25_TUMOR_single_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN25_TUMOR_single_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN25_TUMOR_single_lenvatinib	PODOSE_lvn	dose	dosing	mg	25.0	simulation	25.0			intervention LVN25	equivalent	1.0
+PK	Ikeda2016	fm_LVN12M_CPA_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN12M_CPA_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN12M_CPA_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12M	equivalent	1.0
+PK	Ikeda2016	fm_LVN8M_CPB_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN8M_CPB_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN8M_CPB_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8M	equivalent	1.0
+PK	Ikeda2016	fm_LVN12M_TUMOR_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN12M_TUMOR_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN12M_TUMOR_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12M	equivalent	1.0
+PK	Ikeda2016	fm_LVN25M_TUMOR_multi_lenvatinib	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Ikeda2016	fm_LVN25M_TUMOR_multi_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Ikeda2016	fm_LVN25M_TUMOR_multi_lenvatinib	PODOSE_lvn	dose	dosing	mg	25.0	simulation	25.0			intervention LVN25M	equivalent	1.0
+PK	Kitano2022	fm_LVN20_D1_lenvatinib	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PK	Kitano2022	fm_LVN20_D1_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kitano2022	fm_LVN20_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20	equivalent	1.0
+PK	Kitano2022	fm_LVN20M_D15_lenvatinib	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PK	Kitano2022	fm_LVN20M_D15_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Kitano2022	fm_LVN20M_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CC	BW	covariate	weight	kg	63.0	simulation	63.0			group CC	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CC	HEIGHT	covariate	height	cm	169.0	simulation	169.0			group CC	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CC	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CT_TT	BW	covariate	weight	kg	60.0	simulation	60.0			group CT+TT	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CT_TT	HEIGHT	covariate	height	cm	165.0	simulation	165.0			group CT+TT	equivalent	1.0
+PK	Li2020a	fm_lenvatinib_CT_TT	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_20_D1_lenvatinib	BW	covariate	weight	kg	48.0	simulation	48.0	44.0	48.0	group LVN_20	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_20_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Nakamichi2015	fm_LVN_20_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_24_D1_lenvatinib	BW	covariate	weight	kg	60.0	simulation	60.0	53.0	66.0	group LVN_24	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_24_D1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Nakamichi2015	fm_LVN_24_D1_lenvatinib	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_20_D15_lenvatinib	BW	covariate	weight	kg	48.0	simulation	48.0	44.0	48.0	group LVN_20	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_20_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Nakamichi2015	fm_LVN_20_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_24_D15_lenvatinib	BW	covariate	weight	kg	60.0	simulation	60.0	53.0	66.0	group LVN_24	equivalent	1.0
+PK	Nakamichi2015	fm_LVN_24_D15_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Nakamichi2015	fm_LVN_24_D15_lenvatinib	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_qt	BW	covariate	weight	kg	83.4	simulation	83.4	46.7	147.0	group qt	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_qt	HEIGHT	covariate	height	cm	170.3	simulation	170.3	148.0	186.0	group qt	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_qt	PODOSE_lvn	dose	dosing	mg	32.0	simulation	32.0			intervention LVN32	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_normal	BW	covariate	weight	kg	80.89	simulation	80.89	68.6	100.6	group normal	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_normal	HEIGHT	covariate	height	cm	168.53	simulation	168.53	156.7	182.1	group normal	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_normal	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_normal	BW	covariate	weight	kg	80.89	simulation	80.89	68.6	100.6	group normal	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_normal	HEIGHT	covariate	height	cm	168.53	simulation	168.53	156.7	182.1	group normal	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_normal	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_mild	BW	covariate	weight	kg	82.6	simulation	82.6	72.2	89.4	group mild	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_mild	HEIGHT	covariate	height	cm	168.88	simulation	168.88	159.4	173.4	group mild	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_mild	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_mild	BW	covariate	weight	kg	82.6	simulation	82.6	72.2	89.4	group mild	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_mild	HEIGHT	covariate	height	cm	168.88	simulation	168.88	159.4	173.4	group mild	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_mild	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_moderate	BW	covariate	weight	kg	80.0	simulation	80.0	65.0	98.3	group moderate	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_moderate	HEIGHT	covariate	height	cm	167.2	simulation	167.2	156.2	181.6	group moderate	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_moderate	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_moderate	BW	covariate	weight	kg	80.0	simulation	80.0	65.0	98.3	group moderate	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_moderate	HEIGHT	covariate	height	cm	167.2	simulation	167.2	156.2	181.6	group moderate	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_moderate	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_severe	BW	covariate	weight	kg	71.22	simulation	71.22	55.8	120.3	group severe	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_severe	HEIGHT	covariate	height	cm	157.08	simulation	157.08	146.0	174.0	group severe	equivalent	1.0
+PK	PMDA2015	fm_total_lenvatinib_severe	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_severe	BW	covariate	weight	kg	71.22	simulation	71.22	55.8	120.3	group severe	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_severe	HEIGHT	covariate	height	cm	157.08	simulation	157.08	146.0	174.0	group severe	equivalent	1.0
+PK	PMDA2015	fm_unbound_lenvatinib_severe	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shao2024	fm_lenvatinib_fasted_REF	BW	covariate	weight	kg	66.2	simulation					not_reported	
+PK	Shao2024	fm_lenvatinib_fasted_REF	HEIGHT	covariate	height	cm	171.0	simulation					not_reported	
+PK	Shao2024	fm_lenvatinib_fasted_REF	PODOSE_lvn	dose	dosing	mg	4.0	simulation	4.0			intervention REF	equivalent	1.0
+PK	Shao2024	fm_lenvatinib_fed_REF	BW	covariate	weight	kg	63.6	simulation					not_reported	
+PK	Shao2024	fm_lenvatinib_fed_REF	HEIGHT	covariate	height	cm	169.0	simulation					not_reported	
+PK	Shao2024	fm_lenvatinib_fed_REF	PODOSE_lvn	dose	dosing	mg	4.0	simulation	4.0			intervention REF	equivalent	1.0
+PK	Shumaker2014a	fm_lenvatinib_alone	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_alone	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_alone	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2014a	fm_free_lenvatinib_alone	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_alone	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_alone	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2014a	fm_lenvatinib_single	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_single	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_single	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2014a	fm_free_lenvatinib_single	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_single	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_single	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2014a	fm_lenvatinib_multi	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_multi	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_lenvatinib_multi	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2014a	fm_free_lenvatinib_multi	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_multi	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2014a	fm_free_lenvatinib_multi	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_normal	BW	covariate	weight	kg	83.4	simulation	83.4	69.0	105.0	group normal	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_normal	HEIGHT	covariate	height	cm	176.0	model	168.1	152.0	181.0	group normal	equivalent	1.0469958358120166
+PK	Shumaker2015	fm_lenvatinib_normal	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_normal	BW	covariate	weight	kg	83.4	simulation	83.4	69.0	105.0	group normal	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_normal	HEIGHT	covariate	height	cm	176.0	model	168.1	152.0	181.0	group normal	equivalent	1.0469958358120166
+PK	Shumaker2015	fm_free_lenvatinib_normal	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_mild	BW	covariate	weight	kg	84.6	simulation	84.6	65.0	101.0	group mild	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_mild	HEIGHT	covariate	height	cm	176.0	model	168.8	158.0	182.0	group mild	equivalent	1.0426540284360188
+PK	Shumaker2015	fm_lenvatinib_mild	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_mild	BW	covariate	weight	kg	84.6	simulation	84.6	65.0	101.0	group mild	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_mild	HEIGHT	covariate	height	cm	176.0	model	168.8	158.0	182.0	group mild	equivalent	1.0426540284360188
+PK	Shumaker2015	fm_free_lenvatinib_mild	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_moderate	BW	covariate	weight	kg	82.2	simulation	82.2	59.0	113.0	group moderate	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_moderate	HEIGHT	covariate	height	cm	176.0	model	174.8	163.0	188.0	group moderate	equivalent	1.0068649885583523
+PK	Shumaker2015	fm_lenvatinib_moderate	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_moderate	BW	covariate	weight	kg	82.2	simulation	82.2	59.0	113.0	group moderate	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_moderate	HEIGHT	covariate	height	cm	176.0	model	174.8	163.0	188.0	group moderate	equivalent	1.0068649885583523
+PK	Shumaker2015	fm_free_lenvatinib_moderate	PODOSE_lvn	dose	dosing	mg	10.0	simulation	10.0			intervention LVN10	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_severe	BW	covariate	weight	kg	88.1	simulation	88.1	67.0	105.0	group severe	equivalent	1.0
+PK	Shumaker2015	fm_lenvatinib_severe	HEIGHT	covariate	height	cm	176.0	model	170.6	152.0	183.0	group severe	equivalent	1.0316529894490036
+PK	Shumaker2015	fm_lenvatinib_severe	PODOSE_lvn	dose	dosing	mg	5.0	simulation	5.0			intervention LVN5	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_severe	BW	covariate	weight	kg	88.1	simulation	88.1	67.0	105.0	group severe	equivalent	1.0
+PK	Shumaker2015	fm_free_lenvatinib_severe	HEIGHT	covariate	height	cm	176.0	model	170.6	152.0	183.0	group severe	equivalent	1.0316529894490036
+PK	Shumaker2015	fm_free_lenvatinib_severe	PODOSE_lvn	dose	dosing	mg	5.0	simulation	5.0			intervention LVN5	equivalent	1.0
+PK	Shumaker2015a	fm_LVN5_lenvatinib	BW	covariate	weight	kg	78.5	simulation	78.5	58.0	93.0	group all	equivalent	1.0
+PK	Shumaker2015a	fm_LVN5_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2015a	fm_LVN5_lenvatinib	PODOSE_lvn	dose	dosing	mg	5.0	simulation	5.0			intervention LVN5	equivalent	1.0
+PK	Shumaker2015a	fm_KTZ400_LVN5_lenvatinib	BW	covariate	weight	kg	78.5	simulation	78.5	58.0	93.0	group all	equivalent	1.0
+PK	Shumaker2015a	fm_KTZ400_LVN5_lenvatinib	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PK	Shumaker2015a	fm_KTZ400_LVN5_lenvatinib	PODOSE_lvn	dose	dosing	mg	5.0	simulation	5.0			intervention LVN5	equivalent	1.0
+PK	Yamada2011	fm_single_LVN0_5_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN0_5_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN0_5_lenvatinib	PODOSE_lvn	dose	dosing	mg	0.5	simulation	0.5			intervention LVN0_5	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN0_5_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN0_5_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN0_5_lenvatinib	PODOSE_lvn	dose	dosing	mg	0.5	simulation	0.5			intervention LVN0_5M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN1_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN1_lenvatinib	PODOSE_lvn	dose	dosing	mg	1.0	simulation	1.0			intervention LVN1	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN1_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN1_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN1_lenvatinib	PODOSE_lvn	dose	dosing	mg	1.0	simulation	1.0			intervention LVN1M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN2_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN2_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN2_lenvatinib	PODOSE_lvn	dose	dosing	mg	2.0	simulation	2.0			intervention LVN2	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN2_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN2_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN2_lenvatinib	PODOSE_lvn	dose	dosing	mg	2.0	simulation	2.0			intervention LVN2M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN4_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN4_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN4_lenvatinib	PODOSE_lvn	dose	dosing	mg	4.0	simulation	4.0			intervention LVN4	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN4_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN4_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN4_lenvatinib	PODOSE_lvn	dose	dosing	mg	4.0	simulation	4.0			intervention LVN4M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN6_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN6_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN6_lenvatinib	PODOSE_lvn	dose	dosing	mg	6.0	simulation	6.0			intervention LVN6	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN6_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN6_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN6_lenvatinib	PODOSE_lvn	dose	dosing	mg	6.0	simulation	6.0			intervention LVN6M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN9_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN9_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN9_lenvatinib	PODOSE_lvn	dose	dosing	mg	9.0	simulation	9.0			intervention LVN9	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN9_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN9_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN9_lenvatinib	PODOSE_lvn	dose	dosing	mg	9.0	simulation	9.0			intervention LVN9M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN13_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN13_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN13_lenvatinib	PODOSE_lvn	dose	dosing	mg	13.0	simulation	13.0			intervention LVN13	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN13_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN13_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN13_lenvatinib	PODOSE_lvn	dose	dosing	mg	13.0	simulation	13.0			intervention LVN13M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN16_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN16_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN16_lenvatinib	PODOSE_lvn	dose	dosing	mg	16.0	simulation	16.0			intervention LVN16	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN16_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN16_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN16_lenvatinib	PODOSE_lvn	dose	dosing	mg	16.0	simulation	16.0			intervention LVN16M	equivalent	1.0
+PK	Yamada2011	fm_single_LVN20_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_single_LVN20_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_single_LVN20_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20	equivalent	1.0
+PK	Yamada2011	fm_multiple_LVN20_lenvatinib	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PK	Yamada2011	fm_multiple_LVN20_lenvatinib	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PK	Yamada2011	fm_multiple_LVN20_lenvatinib	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PD	Finn2021	fm_VEGF_LVN_serum_LVN8	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PD	Finn2021	fm_VEGF_LVN_serum_LVN8	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_VEGF_LVN_serum_LVN8	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PD	Finn2021	fm_VEGF_LVN_serum_LVN12	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PD	Finn2021	fm_VEGF_LVN_serum_LVN12	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_VEGF_LVN_serum_LVN12	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PD	Finn2021	fm_ANG2_LVN_serum_LVN8	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PD	Finn2021	fm_ANG2_LVN_serum_LVN8	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_ANG2_LVN_serum_LVN8	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PD	Finn2021	fm_ANG2_LVN_serum_LVN12	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PD	Finn2021	fm_ANG2_LVN_serum_LVN12	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_ANG2_LVN_serum_LVN12	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PD	Finn2021	fm_FGF19_LVN_serum_LVN8	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PD	Finn2021	fm_FGF19_LVN_serum_LVN8	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_FGF19_LVN_serum_LVN8	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PD	Finn2021	fm_FGF19_LVN_serum_LVN12	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PD	Finn2021	fm_FGF19_LVN_serum_LVN12	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_FGF19_LVN_serum_LVN12	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PD	Finn2021	fm_FGF23_LVN_serum_LVN8	BW	covariate	weight	kg	60.0	simulation					not_reported	
+PD	Finn2021	fm_FGF23_LVN_serum_LVN8	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_FGF23_LVN_serum_LVN8	PODOSE_lvn	dose	dosing	mg	8.0	simulation	8.0			intervention LVN8	equivalent	1.0
+PD	Finn2021	fm_FGF23_LVN_serum_LVN12	BW	covariate	weight	kg	75.0	simulation					not_reported	
+PD	Finn2021	fm_FGF23_LVN_serum_LVN12	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Finn2021	fm_FGF23_LVN_serum_LVN12	PODOSE_lvn	dose	dosing	mg	12.0	simulation	12.0			intervention LVN12	equivalent	1.0
+PD	Kitano2022	fm_pd_VEGF_serum	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PD	Kitano2022	fm_pd_VEGF_serum	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Kitano2022	fm_pd_VEGF_serum	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PD	Kitano2022	fm_pd_ANG2_serum	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PD	Kitano2022	fm_pd_ANG2_serum	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Kitano2022	fm_pd_ANG2_serum	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PD	Kitano2022	fm_pd_FGF19_serum	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PD	Kitano2022	fm_pd_FGF19_serum	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Kitano2022	fm_pd_FGF19_serum	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PD	Kitano2022	fm_pd_FGF23_serum	BW	covariate	weight	kg	62.5	simulation	62.5	42.4	70.5	group all	equivalent	1.0
+PD	Kitano2022	fm_pd_FGF23_serum	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Kitano2022	fm_pd_FGF23_serum	PODOSE_lvn	dose	dosing	mg	20.0	simulation	20.0			intervention LVN20M	equivalent	1.0
+PD	Nakamichi2015	fm_pd_VEGF_plasma	BW	covariate	weight	kg	56.0	simulation					not_reported	
+PD	Nakamichi2015	fm_pd_VEGF_plasma	HEIGHT	covariate	height	cm	163.0	model					not_reported	
+PD	Nakamichi2015	fm_pd_VEGF_plasma	PODOSE_lvn	dose	dosing	mg	22.666666666666668	simulation					not_reported	
+PD	Tahara2017	fm_VEGF_LEN24	BW	covariate	weight	kg	73.0	model					not_reported	
+PD	Tahara2017	fm_VEGF_LEN24	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Tahara2017	fm_VEGF_LEN24	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LEN24	equivalent	1.0
+PD	Tahara2017	fm_VEGF_PBO	BW	covariate	weight	kg	73.0	model					not_reported	
+PD	Tahara2017	fm_VEGF_PBO	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Tahara2017	fm_FGF23_LEN24	BW	covariate	weight	kg	73.0	model					not_reported	
+PD	Tahara2017	fm_FGF23_LEN24	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+PD	Tahara2017	fm_FGF23_LEN24	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LEN24	equivalent	1.0
+PD	Tahara2017	fm_FGF23_PBO	BW	covariate	weight	kg	73.0	model					not_reported	
+PD	Tahara2017	fm_FGF23_PBO	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+TUMOR	Robinson2016	fm_SLD_LEN24	BW	covariate	weight	kg	73.0	model					not_reported	
+TUMOR	Robinson2016	fm_SLD_LEN24	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+TUMOR	Robinson2016	fm_SLD_LEN24	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+TUMOR	Robinson2016	fm_Tg_LEN24	BW	covariate	weight	kg	73.0	model					not_reported	
+TUMOR	Robinson2016	fm_Tg_LEN24	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+TUMOR	Robinson2016	fm_Tg_LEN24	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LVN24	equivalent	1.0
+TUMOR	Tahara2017	fm_Tg_LEN24	BW	covariate	weight	kg	73.0	model					not_reported	
+TUMOR	Tahara2017	fm_Tg_LEN24	HEIGHT	covariate	height	cm	176.0	model					not_reported	
+TUMOR	Tahara2017	fm_Tg_LEN24	PODOSE_lvn	dose	dosing	mg	24.0	simulation	24.0			intervention LEN24	equivalent	1.0
+TUMOR	Tahara2017	fm_Tg_PBO	BW	covariate	weight	kg	73.0	model					not_reported	
+TUMOR	Tahara2017	fm_Tg_PBO	HEIGHT	covariate	height	cm	176.0	model					not_reported	

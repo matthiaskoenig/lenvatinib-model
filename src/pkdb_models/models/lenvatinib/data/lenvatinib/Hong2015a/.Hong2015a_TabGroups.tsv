@@ -1,0 +1,23 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Hong2015a	all	77	NA	age	77	NA	NA	61.3	61.0	12.85	NA	NA	28.0	85.0	NA	NA	NA	yr	NA
+Hong2015a	all	77	NA	disease	77	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	All patients had a solid tumor or lymphoma (Table 1, Patients). The tumor types of Table 1 sum to 51 because melanoma of the entire study population is printed 3; the Results give melanoma 29 (38%).
+Hong2015a	all	77	NA	ecog	2	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	all	77	NA	ecog	30	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	all	77	NA	ecog	45	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	all	77	NA	ethnicity	4	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	all	77	NA	ethnicity	9	NA	hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	all	77	NA	ethnicity	64	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Non-Hispanic white (Table 1).
+Hong2015a	all	77	NA	healthy	77	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	all	77	NA	sex	37	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	all	77	NA	sex	40	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	all	77	NA	species	77	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	melanoma	26	all	age	26	NA	NA	65.5	69.0	11.66	NA	NA	38.0	85.0	NA	NA	NA	yr	NA
+Hong2015a	melanoma	26	all	disease	26	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	melanoma	26	all	ecog	1	NA	NA	2.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	melanoma	26	all	ecog	17	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	melanoma	26	all	ecog	8	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	NA
+Hong2015a	melanoma	26	all	ethnicity	26	NA	non-hispanic	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	Non-Hispanic white (Table 1).
+Hong2015a	melanoma	26	all	sex	10	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	melanoma	26	all	sex	16	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	sched1	18	all	species	18	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Hong2015a	sched2	33	all	species	33	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

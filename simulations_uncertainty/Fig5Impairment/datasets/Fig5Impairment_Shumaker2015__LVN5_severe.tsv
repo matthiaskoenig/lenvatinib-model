@@ -1,0 +1,14 @@
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	0.0	hr		ng/ml	0.0			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	0.5	hr		ng/ml	9.640028413849107e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	1.0	hr		ng/ml	0.00011740369800106732			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	2.0	hr		ng/ml	0.000126559032248857			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	3.0	hr		ng/ml	0.00012871322854245444			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	4.0	hr		ng/ml	0.000126559032248857			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	8.0	hr		ng/ml	5.547055456013728e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	12.0	hr		ng/ml	4.039118050495432e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	16.0	hr		ng/ml	3.500568977096027e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	24.0	hr		ng/ml	2.9081649963566975e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	48.0	hr		ng/ml	1.0232432394588414e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	72.0	hr		ng/ml	4.308392587195123e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+Shumaker2015	severe		6	dimensionless	LVN5	concentration	sample mean		lenvatinib	plasma	LC MS/MS	LVN5_severe	96.0	hr		ng/ml	2.6927453669969075e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		

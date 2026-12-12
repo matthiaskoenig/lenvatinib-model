@@ -1,0 +1,15 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Shumaker2014a	all	15	NA	age	15	NA	NA	34.3	31.0	10.1	NA	NA	20.0	49.0	NA	NA	NA	yr	NA
+Shumaker2014a	all	15	NA	bmi	15	NA	NA	NA	24.24	NA	NA	NA	19.1	29.0	NA	NA	NA	kg/m^2	NA
+Shumaker2014a	all	15	NA	ethnicity	3	NA	african american	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	ethnicity	10	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	ethnicity	2	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	fasting	15	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	healthy	15	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	sex	4	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	sex	11	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	smoking	15	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	all	15	NA	species	15	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	alone	15	all	species	15	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	multi	15	all	species	15	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Shumaker2014a	single	15	all	species	15	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

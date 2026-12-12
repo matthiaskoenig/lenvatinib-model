@@ -1,0 +1,4 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Finn2021	LVN8	NA	NA	NA	NA	NA	oral	multiple dose	dosing	NR	lenvatinib	8.0	mg	lenvatinib 8 mg/day for patients with bodyweight <60 kg, in 28-day cycles until disease progression or unacceptable toxicity; the number of doses is not reported
+Finn2021	LVN12	NA	NA	NA	NA	NA	oral	multiple dose	dosing	NR	lenvatinib	12.0	mg	lenvatinib 12 mg/day for patients with bodyweight >=60 kg, in 28-day cycles until disease progression or unacceptable toxicity; the number of doses is not reported
+Finn2021	SOF400	NA	NA	NA	NA	NA	oral	multiple dose	dosing	NR	sorafenib	400.0	mg	sorafenib 400 mg twice daily in 28-day cycles until disease progression or unacceptable toxicity; the number of doses is not reported

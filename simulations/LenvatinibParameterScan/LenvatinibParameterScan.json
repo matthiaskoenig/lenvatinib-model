@@ -1,0 +1,1166 @@
+{
+  "experiment_id": "LenvatinibParameterScan",
+  "engine": "core",
+  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "data_path": [
+    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+  ],
+  "models": {
+    "model": {
+      "sid": null,
+      "name": null,
+      "language": "SBML",
+      "language_type": "SBML",
+      "source": {
+        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "content": null
+      },
+      "base_path": null,
+      "changes": {},
+      "selections": [
+        "Afeces_lvntot",
+        "Aurine_lvn",
+        "Aurine_lvntot",
+        "CP_severity",
+        "Carm_lvn",
+        "Carm_lvn_m2",
+        "Carm_lvntot",
+        "FED",
+        "LI__f_cyp3a4",
+        "PODOSE_lvn",
+        "f_renal_function",
+        "time"
+      ],
+      "parameters": {}
+    }
+  },
+  "tasks": {
+    "task_scan_po_dose_scan": {
+      "sid": "model__scan_po_dose_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_dose_scan",
+      "observables": []
+    },
+    "task_scan_po_food_scan": {
+      "sid": "model__scan_po_food_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_food_scan",
+      "observables": []
+    },
+    "task_scan_po_hepatic_scan": {
+      "sid": "model__scan_po_hepatic_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_hepatic_scan",
+      "observables": []
+    },
+    "task_scan_po_renal_scan": {
+      "sid": "model__scan_po_renal_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_renal_scan",
+      "observables": []
+    },
+    "task_scan_po_cyp3a4_scan": {
+      "sid": "model__scan_po_cyp3a4_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_cyp3a4_scan",
+      "observables": []
+    }
+  },
+  "observables": {},
+  "simulations": {
+    "scan_po_dose_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 504,
+        "preinit_changes": {},
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "values": {
+            "PODOSE_lvn": {
+              "value": [
+                2.0,
+                4.0,
+                8.0,
+                10.0,
+                12.0,
+                14.0,
+                18.0,
+                20.0,
+                24.0,
+                32.0
+              ],
+              "unit": "milligram"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    },
+    "scan_po_food_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 504,
+        "preinit_changes": {
+          "PODOSE_lvn": {
+            "value": 24,
+            "unit": "milligram"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "values": {
+            "FED": {
+              "value": [
+                0.0,
+                0.1,
+                0.2,
+                0.30000000000000004,
+                0.4,
+                0.5,
+                0.6000000000000001,
+                0.7000000000000001,
+                0.8,
+                0.9,
+                1.0
+              ],
+              "unit": "dimensionless"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    },
+    "scan_po_hepatic_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 504,
+        "preinit_changes": {
+          "PODOSE_lvn": {
+            "value": 24,
+            "unit": "milligram"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "values": {
+            "CP_severity": {
+              "value": [
+                0.0,
+                0.3333333333333333,
+                0.6666666666666666,
+                1.0,
+                1.3333333333333333,
+                1.6666666666666665,
+                2.0,
+                2.333333333333333,
+                2.6666666666666665,
+                3.0
+              ],
+              "unit": "dimensionless"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    },
+    "scan_po_renal_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 504,
+        "preinit_changes": {
+          "PODOSE_lvn": {
+            "value": 24,
+            "unit": "milligram"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "values": {
+            "f_renal_function": {
+              "value": [
+                0.1,
+                0.14,
+                0.1599999999999997,
+                0.27,
+                0.2799999999999994,
+                0.3999999999999992,
+                0.7,
+                0.8079999999999984,
+                1.0,
+                1.4,
+                2.0
+              ],
+              "unit": "dimensionless"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    },
+    "scan_po_cyp3a4_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 504,
+        "preinit_changes": {
+          "PODOSE_lvn": {
+            "value": 24,
+            "unit": "milligram"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "values": {
+            "LI__f_cyp3a4": {
+              "value": [
+                0.05,
+                0.1,
+                0.16681005372000587,
+                0.2782559402207124,
+                0.46415888336127786,
+                0.774263682681127,
+                1.0,
+                1.291549665014884,
+                2.1544346900318834,
+                2.5,
+                3.593813663804626,
+                5.994842503189409,
+                10.0
+              ],
+              "unit": "dimensionless"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    }
+  },
+  "data": {
+    "task_scan_po_dose_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__PODOSE_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__PODOSE_lvn",
+      "index": "PODOSE_lvn",
+      "selection": "PODOSE_lvn",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Carm_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Carm_lvn",
+      "index": "Carm_lvn",
+      "selection": "Carm_lvn",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Carm_lvn_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Carm_lvn_m2",
+      "index": "Carm_lvn_m2",
+      "selection": "Carm_lvn_m2",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Carm_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Carm_lvntot",
+      "index": "Carm_lvntot",
+      "selection": "Carm_lvntot",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Aurine_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Aurine_lvntot",
+      "index": "Aurine_lvntot",
+      "selection": "Aurine_lvntot",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Aurine_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Aurine_lvn",
+      "index": "Aurine_lvn",
+      "selection": "Aurine_lvn",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__Afeces_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__Afeces_lvntot",
+      "index": "Afeces_lvntot",
+      "selection": "Afeces_lvntot",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_dose_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_dose_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_dose_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__PODOSE_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__PODOSE_lvn",
+      "index": "PODOSE_lvn",
+      "selection": "PODOSE_lvn",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Carm_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Carm_lvn",
+      "index": "Carm_lvn",
+      "selection": "Carm_lvn",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Carm_lvn_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Carm_lvn_m2",
+      "index": "Carm_lvn_m2",
+      "selection": "Carm_lvn_m2",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Carm_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Carm_lvntot",
+      "index": "Carm_lvntot",
+      "selection": "Carm_lvntot",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Aurine_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Aurine_lvntot",
+      "index": "Aurine_lvntot",
+      "selection": "Aurine_lvntot",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Aurine_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Aurine_lvn",
+      "index": "Aurine_lvn",
+      "selection": "Aurine_lvn",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__Afeces_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__Afeces_lvntot",
+      "index": "Afeces_lvntot",
+      "selection": "Afeces_lvntot",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_food_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_food_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_food_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__PODOSE_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__PODOSE_lvn",
+      "index": "PODOSE_lvn",
+      "selection": "PODOSE_lvn",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_lvn",
+      "index": "Carm_lvn",
+      "selection": "Carm_lvn",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_lvn_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_lvn_m2",
+      "index": "Carm_lvn_m2",
+      "selection": "Carm_lvn_m2",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_lvntot",
+      "index": "Carm_lvntot",
+      "selection": "Carm_lvntot",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Aurine_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Aurine_lvntot",
+      "index": "Aurine_lvntot",
+      "selection": "Aurine_lvntot",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Aurine_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Aurine_lvn",
+      "index": "Aurine_lvn",
+      "selection": "Aurine_lvn",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Afeces_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Afeces_lvntot",
+      "index": "Afeces_lvntot",
+      "selection": "Afeces_lvntot",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__PODOSE_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__PODOSE_lvn",
+      "index": "PODOSE_lvn",
+      "selection": "PODOSE_lvn",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Carm_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Carm_lvn",
+      "index": "Carm_lvn",
+      "selection": "Carm_lvn",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Carm_lvn_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Carm_lvn_m2",
+      "index": "Carm_lvn_m2",
+      "selection": "Carm_lvn_m2",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Carm_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Carm_lvntot",
+      "index": "Carm_lvntot",
+      "selection": "Carm_lvntot",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Aurine_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Aurine_lvntot",
+      "index": "Aurine_lvntot",
+      "selection": "Aurine_lvntot",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Aurine_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Aurine_lvn",
+      "index": "Aurine_lvn",
+      "selection": "Aurine_lvn",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__Afeces_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__Afeces_lvntot",
+      "index": "Afeces_lvntot",
+      "selection": "Afeces_lvntot",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_renal_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_renal_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_renal_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__PODOSE_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__PODOSE_lvn",
+      "index": "PODOSE_lvn",
+      "selection": "PODOSE_lvn",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Carm_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Carm_lvn",
+      "index": "Carm_lvn",
+      "selection": "Carm_lvn",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Carm_lvn_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Carm_lvn_m2",
+      "index": "Carm_lvn_m2",
+      "selection": "Carm_lvn_m2",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Carm_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Carm_lvntot",
+      "index": "Carm_lvntot",
+      "selection": "Carm_lvntot",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Aurine_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Aurine_lvntot",
+      "index": "Aurine_lvntot",
+      "selection": "Aurine_lvntot",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Aurine_lvn": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Aurine_lvn",
+      "index": "Aurine_lvn",
+      "selection": "Aurine_lvn",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__Afeces_lvntot": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__Afeces_lvntot",
+      "index": "Afeces_lvntot",
+      "selection": "Afeces_lvntot",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_cyp3a4_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_cyp3a4_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_cyp3a4_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    }
+  },
+  "figures": {}
+}

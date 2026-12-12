@@ -1,0 +1,23 @@
+{
+  "study": "Shumaker2020",
+  "collected": "2026-10-07",
+  "dating": "git",
+  "dating_commit": "0be653dcf150ead03833c1db3346337895641917",
+  "updated": "2026-12-09",
+  "released": "2026-09-14",
+  "pkdb_id": "PKDB01235",
+  "source_digest": "31b6196f23ad841bda5aed2ea05404764c95bb04596ed59c521078a24998142e",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Shumaker2020_Tab2.tsv": "61ca1ec824ac76496408e611a18d2e0efccdb7b28661fc25fa109e7258c9d5db",
+    ".Shumaker2020_Tab4.tsv": "e797d200db87744dbcfda9c07355ab2baa0aa1d82ffa9bc9b41dcbb991ef18f1",
+    ".Shumaker2020_TabGroups.tsv": "949988faad954717ccca61c3b81c913acbe99712a0c9b789c90ff021792c18e1",
+    ".Shumaker2020_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Shumaker2020_TabInterventions.tsv": "2dfcfd7dbe863e0f41f196ca19455fb2249e2316916ded552c19fafa1bf51631"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

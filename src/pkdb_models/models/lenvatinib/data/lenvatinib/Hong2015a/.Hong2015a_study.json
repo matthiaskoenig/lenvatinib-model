@@ -1,0 +1,23 @@
+{
+  "study": "Hong2015a",
+  "collected": "2026-08-30",
+  "dating": "git",
+  "dating_commit": "77439f7998904946be3be00da9caeacda7015362",
+  "updated": "2026-12-09",
+  "released": "2026-09-14",
+  "pkdb_id": "PKDB01233",
+  "source_digest": "9a054d8654c07501316109e1721c33f138e68f25ceb496eefd294d7652dffa64",
+  "pkdb_data_commit": "8f30d64b3b4125a614d2b00c3db66fc4a3558b4d",
+  "pkdb_data_dirty": false,
+  "tables": {
+    ".Hong2015a_Fig2.tsv": "5ec010f345078a615bb8c5aa2e20ba2afc3fae05030c552f3db8ec141cf46fcc",
+    ".Hong2015a_Tab3.tsv": "c3d01a999e0eb022164cc94e5f8e0e84b954a23367929b3f84112d9e1d1f6566",
+    ".Hong2015a_TabGroups.tsv": "84c5030b6c89e3dda140498cce45ba4b857deef60048eca68d72b38d807865c1",
+    ".Hong2015a_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Hong2015a_TabInterventions.tsv": "334284eeadfc5412e0b824c6c8372d4859a27ba16b9851b291b0f3b968204f76"
+  },
+  "versions": {
+    "pkpdsim": "0.64.0",
+    "pkdb": "0.12.20"
+  }
+}

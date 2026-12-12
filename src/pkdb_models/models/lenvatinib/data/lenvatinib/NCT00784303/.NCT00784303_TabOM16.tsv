@@ -1,0 +1,3 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+NCT00784303	DTC	NA	58	LVN10BID,LVN24	overall survival	sample mean	NA	NA	NA	NA	overall_survival_LVN10BID_LVN24_DTC	NA	NA	NA	NA	27.7	NA	NA	NA	NA	NA	NA	NA	NA	month	from the start of treatment to death from any cause, Kaplan-Meier, ITT population, data cutoff 11 April 2011; 95% CI 27.7 to not estimable
+NCT00784303	MTC	NA	59	LVN24	overall survival	sample mean	NA	NA	NA	NA	overall_survival_LVN24_MTC	NA	NA	NA	NA	16.6	NA	NA	NA	NA	NA	NA	NA	NA	month	from the start of treatment to death from any cause, Kaplan-Meier, ITT population, data cutoff 11 April 2011; 95% CI 16.4 to not estimable

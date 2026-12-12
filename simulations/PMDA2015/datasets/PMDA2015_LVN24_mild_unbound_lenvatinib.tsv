@@ -1,0 +1,12 @@
+study	group	individual	count	count_unit	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	value_unit	mean	mean_sd	mean_se	mean_unit	median	median_unit	cv	min	max	gmean	gmean_unit	gsd	gsd_unit	gcv	comments
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	0.0	hr		ng/ml	0.0			mole/meter^3		ng/ml					ng/ml		dimensionless		pre-dose value, drawn as 0 in the figure
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	0.5	hr		ng/ml	9.272360961439348e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	1.0	hr		ng/ml	4.066907182682847e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	2.0	hr		ng/ml	3.984913086257789e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	3.0	hr		ng/ml	3.675678208311858e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	4.0	hr		ng/ml	2.9283605866091926e-05			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	8.0	hr		ng/ml	9.923628355901231e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	12.0	hr		ng/ml	5.531087475987444e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	16.0	hr		ng/ml	3.4156397882209624e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	24.0	hr		ng/ml	2.1149791500726234e-06			mole/meter^3		ng/ml					ng/ml		dimensionless		
+PMDA2015	mild		6	dimensionless	LVN24	concentration_unbound	sample mean		lenvatinib	plasma		LVN24_mild_unbound_lenvatinib	48.0	hr		ng/ml	6.50798856768027e-07			mole/meter^3		ng/ml					ng/ml		dimensionless		

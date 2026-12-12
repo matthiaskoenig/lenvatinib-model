@@ -1,0 +1,25 @@
+{
+  "study": "Ikeda2016",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": "2026-08-21",
+  "pkdb_id": "PKDB01229",
+  "source_digest": "839e0a89614b8591fa4706d8310c40c57ac4e9d6830e1a6bb802bc1944d55567",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Ikeda2016_Fig1.tsv": "b4fea547a971700322db2ff6e8efa80c709d64c42a7277ea34252ac988744177",
+    ".Ikeda2016_Tab3.tsv": "6017e1951582f9a0123f8c978706ca235ce6d2093875c4751531badaf73c8ce1",
+    ".Ikeda2016_TabGroups.tsv": "d69a30b25a7c9107c5aa14107e934b638667d3f95899e085e9fb450fc9b5d60d",
+    ".Ikeda2016_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Ikeda2016_TabInterventions.tsv": "015ec8b63ab797ba6fc3ba11e351f67281644de288751b7af1676f7b7249d389",
+    ".Ikeda2016_TabText1.tsv": "8542f610747b45e6604f5ac80e0fc0122f2671934f8d7fa014774aa6c3bdb8ff",
+    ".Ikeda2016_TabText2.tsv": "16fd1e1d98f69d18a7cf470fac3363b097bfea1ff1f988b3c1ac28822257d30b"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

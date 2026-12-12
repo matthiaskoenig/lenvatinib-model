@@ -1,0 +1,311 @@
+{
+  "opid": "PD_20261211_095751__da632",
+  "parameter_set": {
+    "sid": "PD_20261211_095751__da632_0",
+    "values": {
+      "PD__Emax_VEGF": 0.7422540186443939,
+      "PD__Emax_ANG2": 0.8129545197348692,
+      "PD__Emax_FGF19": 5.1914875761681,
+      "PD__Emax_FGF23": 5.420547690884097,
+      "PD__kout_FGF19": 2.8490796719481546e-05,
+      "PD__kout_FGF23": 3.5349719894518485e-05,
+      "sigma_s__PD__VEGF_ratio": 0.0010000013351340721,
+      "sigma_s__PD__ANG2_ratio": 0.0010000016148723058,
+      "sigma_s__PD__FGF19_ratio": 0.0010000021758575287,
+      "sigma_s__PD__FGF23_ratio": 0.0010000020949133027
+    },
+    "units": {
+      "PD__Emax_VEGF": "dimensionless",
+      "PD__Emax_ANG2": "dimensionless",
+      "PD__Emax_FGF19": "dimensionless",
+      "PD__Emax_FGF23": "dimensionless",
+      "PD__kout_FGF19": "1/min",
+      "PD__kout_FGF23": "1/min",
+      "sigma_s__PD__VEGF_ratio": "dimensionless",
+      "sigma_s__PD__ANG2_ratio": "dimensionless",
+      "sigma_s__PD__FGF19_ratio": "dimensionless",
+      "sigma_s__PD__FGF23_ratio": "dimensionless"
+    },
+    "cost": 6.025706308910912,
+    "provenance": "optimization 'PD_20261211_095751__da632', run '0'"
+  },
+  "parameters": [
+    {
+      "pid": "PD__Emax_VEGF",
+      "start_value": 0.9,
+      "lower_bound": 0.01,
+      "upper_bound": 0.99,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_ANG2",
+      "start_value": 0.6,
+      "lower_bound": 0.01,
+      "upper_bound": 0.99,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_FGF19",
+      "start_value": 4.0,
+      "lower_bound": 0.01,
+      "upper_bound": 50.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__Emax_FGF23",
+      "start_value": 4.0,
+      "lower_bound": 0.01,
+      "upper_bound": 50.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__kout_FGF19",
+      "start_value": 2.310490601866484e-05,
+      "lower_bound": 2.3104906018664845e-06,
+      "upper_bound": 0.0004813522087221842,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "PD__kout_FGF23",
+      "start_value": 2.8881132523331054e-05,
+      "lower_bound": 2.3104906018664845e-06,
+      "upper_bound": 0.0004813522087221842,
+      "unit": "1/min",
+      "target": null,
+      "scale": null,
+      "prior": null,
+      "description": null
+    },
+    {
+      "pid": "sigma_s__PD__VEGF_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__VEGF_ratio'",
+      "group": "PD__VEGF_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__ANG2_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__ANG2_ratio'",
+      "group": "PD__ANG2_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__FGF19_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__FGF19_ratio'",
+      "group": "PD__FGF19_ratio",
+      "role": "s"
+    },
+    {
+      "pid": "sigma_s__PD__FGF23_ratio",
+      "start_value": 0.1,
+      "lower_bound": 0.001,
+      "upper_bound": 10.0,
+      "unit": "dimensionless",
+      "target": null,
+      "scale": "LOG10",
+      "prior": null,
+      "description": "estimated noise (s) of the group 'PD__FGF23_ratio'",
+      "group": "PD__FGF23_ratio",
+      "role": "s"
+    }
+  ],
+  "settings": {
+    "alpha": 0.95,
+    "degrees_of_freedom": 1,
+    "initial_step": 0.1,
+    "min_step": 0.01,
+    "max_step": 1.0,
+    "step_factor": 2.0,
+    "max_cost_fraction": 0.2,
+    "max_points": 4,
+    "flatness": 0.05,
+    "reoptimize": false,
+    "optimizer_kwargs": {},
+    "timeout": null
+  },
+  "fit_settings": {
+    "residual": "NORMALIZED",
+    "parameter_scale": "LOG10",
+    "loss_function": "LINEAR",
+    "weighting_curves": [
+      "MAPPING",
+      "POINTS"
+    ],
+    "weighting_points": "ERROR_WEIGHTING",
+    "relative_tolerance": 1e-06,
+    "absolute_tolerance": {
+      "amount": 1e-13,
+      "concentration": 1e-13,
+      "other": 1e-06,
+      "ids": {
+        "PD__ANG2_ratio": 1e-08,
+        "PD__FGF19_ratio": 1e-08,
+        "PD__FGF23_ratio": 1e-08,
+        "PD__VEGF_ratio": 1e-08
+      },
+      "relative": null,
+      "scales": {}
+    },
+    "initial_time_step": 0.0,
+    "data_at_change": "before",
+    "objective": "likelihood",
+    "count_weighting": "row",
+    "error_model": {
+      "kind": "log",
+      "bounds": {},
+      "start": {},
+      "on_nonpositive": "exclude"
+    }
+  },
+  "cost": 6.025706308910458,
+  "profiles": {
+    "PD__Emax_VEGF": {
+      "pid": "PD__Emax_VEGF",
+      "values": [
+        0.16360822959634858,
+        0.23877672887238072,
+        0.3484807970336161,
+        0.5085875264087815,
+        0.7422540186443939,
+        0.99
+      ],
+      "costs": [
+        7.207188383131552,
+        6.955120293629989,
+        6.628170146684397,
+        6.257710024278822,
+        6.025706308910458,
+        6.382583791218394
+      ],
+      "paths": [
+        [
+          0.16360822959634858,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ],
+        [
+          0.23877672887238072,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ],
+        [
+          0.3484807970336161,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ],
+        [
+          0.5085875264087815,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ],
+        [
+          0.7422540186443939,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ],
+        [
+          0.99,
+          0.8129545197348692,
+          5.1914875761681,
+          5.420547690884097,
+          2.8490796719481546e-05,
+          3.5349719894518485e-05,
+          0.0010000013351340721,
+          0.0010000016148723058,
+          0.0010000021758575287,
+          0.0010000020949133027
+        ]
+      ],
+      "converged": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "index_optimum": 4,
+      "ci_lower": null,
+      "ci_upper": null,
+      "identifiability": "non_identifiable"
+    }
+  },
+  "duration": 9.705698490142822,
+  "incomplete": {},
+  "profiles_of": "engine"
+}

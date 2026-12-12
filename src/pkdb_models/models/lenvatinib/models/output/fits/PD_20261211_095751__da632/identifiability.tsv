@@ -1,0 +1,2 @@
+parameter	value	unit	lower_bound	upper_bound	ci_lower	ci_upper	identifiability	n_points	cost_min	converged
+PD__Emax_VEGF	0.7422540186443939	dimensionless	0.01	0.99			non_identifiable	6	6.025706308910458	True

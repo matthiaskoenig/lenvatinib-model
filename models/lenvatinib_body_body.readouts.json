@@ -1,0 +1,2288 @@
+{
+ "contract": "figurereadouts/1",
+ "model": "lenvatinib_body",
+ "keys": {
+  "lu": {
+   "label": "lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_lvn]",
+     "label": "lenvatinib, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_lvn]",
+     "label": "lenvatinib, lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_lvn",
+     "label": "lenvatinib, lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:lvn": {
+   "label": "lenvatinib, lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_lvn]",
+     "label": "lenvatinib, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_lvn]",
+     "label": "lenvatinib, lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_lvn",
+     "label": "lenvatinib, lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he": {
+   "label": "heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_lvn]",
+     "label": "lenvatinib, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_lvn]",
+     "label": "lenvatinib, heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_lvn",
+     "label": "lenvatinib, heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:lvn": {
+   "label": "lenvatinib, heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_lvn]",
+     "label": "lenvatinib, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_lvn]",
+     "label": "lenvatinib, heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_lvn",
+     "label": "lenvatinib, heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "heart",
+   "readouts": []
+  },
+  "br": {
+   "label": "brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_lvn]",
+     "label": "lenvatinib, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_lvn]",
+     "label": "lenvatinib, brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_lvn",
+     "label": "lenvatinib, brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:lvn": {
+   "label": "lenvatinib, brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_lvn]",
+     "label": "lenvatinib, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_lvn]",
+     "label": "lenvatinib, brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_lvn",
+     "label": "lenvatinib, brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "brain",
+   "readouts": []
+  },
+  "li": {
+   "label": "liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_lvn]",
+     "label": "lenvatinib, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cti_lvn]",
+     "label": "lenvatinib, liver tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ti_lvn",
+     "label": "lenvatinib, liver tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_lvn_mx",
+     "label": "other metabolites of lenvatinib, liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_lvn_mx",
+     "label": "other metabolites of lenvatinib, liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:lvn": {
+   "label": "lenvatinib, liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_lvn]",
+     "label": "lenvatinib, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cti_lvn]",
+     "label": "lenvatinib, liver tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ti_lvn",
+     "label": "lenvatinib, liver tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_lvn_mx]",
+     "label": "other metabolites of lenvatinib, liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_lvn_mx",
+     "label": "other metabolites of lenvatinib, liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_lvn_mx",
+     "label": "other metabolites of lenvatinib, liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/txt:MET: LVN2M2: lvn -> lvn_m2 by CYP3A4 (first order)": {
+   "label": "LVN2M2, liver",
+   "readouts": [
+    {
+     "id": "LI__LVN2M2",
+     "label": "LVN2M2, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:MET: LVN2MX: lvn -> lvn_mx (first order)": {
+   "label": "LVN2MX, liver",
+   "readouts": [
+    {
+     "id": "LI__LVN2MX",
+     "label": "LVN2MX, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:MET: LVN2M3: lvn -> lvn_mx by CYP3A4 (first order)": {
+   "label": "LVN2M3, liver",
+   "readouts": [
+    {
+     "id": "LI__LVN2M3",
+     "label": "LVN2M3, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M2EXBI: lvn_m2 cell -> bile (first order)": {
+   "label": "M2EXBI, liver",
+   "readouts": [
+    {
+     "id": "LI__M2EXBI",
+     "label": "M2EXBI, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: MXEXBI: lvn_mx cell -> bile (first order)": {
+   "label": "MXEXBI, liver",
+   "readouts": [
+    {
+     "id": "LI__MXEXBI",
+     "label": "MXEXBI, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "ki": {
+   "label": "kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_lvn]",
+     "label": "lenvatinib, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_lvn]",
+     "label": "lenvatinib, kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_lvn",
+     "label": "lenvatinib, kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:lvn": {
+   "label": "lenvatinib, kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_lvn]",
+     "label": "lenvatinib, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_lvn]",
+     "label": "lenvatinib, kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_lvn",
+     "label": "lenvatinib, kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/txt:URI: filtered into the urine: lvn (reabsorbed), lvn_m2 (reabsorbed), lvn_mx (reabsorbed)": {
+   "label": "kidney",
+   "readouts": []
+  },
+  "st": {
+   "label": "stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_lvn]",
+     "label": "lenvatinib, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_lvn]",
+     "label": "lenvatinib, stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_lvn",
+     "label": "lenvatinib, stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:lvn": {
+   "label": "lenvatinib, stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_lvn]",
+     "label": "lenvatinib, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_lvn]",
+     "label": "lenvatinib, stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_lvn",
+     "label": "lenvatinib, stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si": {
+   "label": "small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_lvn]",
+     "label": "lenvatinib, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_lvn]",
+     "label": "lenvatinib, small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_lvn",
+     "label": "lenvatinib, small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:lvn": {
+   "label": "lenvatinib, small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_lvn]",
+     "label": "lenvatinib, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cti_lvn]",
+     "label": "lenvatinib, small intestine tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GU__Cu_ti_lvn",
+     "label": "lenvatinib, small intestine tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "la": {
+   "label": "large intestine",
+   "readouts": []
+  },
+  "la/sub:lvn": {
+   "label": "lenvatinib, large intestine",
+   "readouts": []
+  },
+  "la/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), large intestine",
+   "readouts": []
+  },
+  "la/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, large intestine",
+   "readouts": []
+  },
+  "sp": {
+   "label": "spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_lvn]",
+     "label": "lenvatinib, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_lvn]",
+     "label": "lenvatinib, spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_lvn",
+     "label": "lenvatinib, spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:lvn": {
+   "label": "lenvatinib, spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_lvn]",
+     "label": "lenvatinib, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_lvn]",
+     "label": "lenvatinib, spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_lvn",
+     "label": "lenvatinib, spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa": {
+   "label": "pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_lvn]",
+     "label": "lenvatinib, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_lvn]",
+     "label": "lenvatinib, pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_lvn",
+     "label": "lenvatinib, pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:lvn": {
+   "label": "lenvatinib, pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_lvn]",
+     "label": "lenvatinib, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_lvn]",
+     "label": "lenvatinib, pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_lvn",
+     "label": "lenvatinib, pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu": {
+   "label": "muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_lvn]",
+     "label": "lenvatinib, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_lvn]",
+     "label": "lenvatinib, muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_lvn",
+     "label": "lenvatinib, muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:lvn": {
+   "label": "lenvatinib, muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_lvn]",
+     "label": "lenvatinib, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_lvn]",
+     "label": "lenvatinib, muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_lvn",
+     "label": "lenvatinib, muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "muscle",
+   "readouts": []
+  },
+  "sk": {
+   "label": "skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_lvn]",
+     "label": "lenvatinib, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_lvn]",
+     "label": "lenvatinib, skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_lvn",
+     "label": "lenvatinib, skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:lvn": {
+   "label": "lenvatinib, skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_lvn]",
+     "label": "lenvatinib, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_lvn]",
+     "label": "lenvatinib, skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_lvn",
+     "label": "lenvatinib, skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "skin",
+   "readouts": []
+  },
+  "ad": {
+   "label": "adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_lvn]",
+     "label": "lenvatinib, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_lvn]",
+     "label": "lenvatinib, adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_lvn",
+     "label": "lenvatinib, adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:lvn": {
+   "label": "lenvatinib, adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_lvn]",
+     "label": "lenvatinib, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_lvn]",
+     "label": "lenvatinib, adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_lvn",
+     "label": "lenvatinib, adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "adipose tissue",
+   "readouts": []
+  },
+  "bo": {
+   "label": "bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_lvn]",
+     "label": "lenvatinib, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_lvn]",
+     "label": "lenvatinib, bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_lvn",
+     "label": "lenvatinib, bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:lvn": {
+   "label": "lenvatinib, bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_lvn]",
+     "label": "lenvatinib, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_lvn]",
+     "label": "lenvatinib, bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_lvn",
+     "label": "lenvatinib, bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "bone",
+   "readouts": []
+  },
+  "go": {
+   "label": "gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_lvn]",
+     "label": "lenvatinib, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_lvn]",
+     "label": "lenvatinib, gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_lvn",
+     "label": "lenvatinib, gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:lvn": {
+   "label": "lenvatinib, gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_lvn]",
+     "label": "lenvatinib, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_lvn]",
+     "label": "lenvatinib, gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_lvn",
+     "label": "lenvatinib, gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_lvn_m2]",
+     "label": "M2 (O-desmethyl lenvatinib), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_lvn_mx]",
+     "label": "other metabolites of lenvatinib, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/txt:SLW: slow pool of lvn: tissue <-> pool": {
+   "label": "gonads",
+   "readouts": []
+  },
+  "blood": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn",
+     "label": "lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn",
+     "label": "lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn",
+     "label": "lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_mx",
+     "label": "other metabolites of lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_mx",
+     "label": "other metabolites of lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_mx",
+     "label": "other metabolites of lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:lvn": {
+   "label": "lenvatinib, blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn",
+     "label": "lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn",
+     "label": "lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn",
+     "label": "lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn_mx",
+     "label": "other metabolites of lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_mx",
+     "label": "other metabolites of lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_mx",
+     "label": "other metabolites of lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/txt:OBS: arm vein: the observer Carm of every substance": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn",
+     "label": "lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn",
+     "label": "lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn",
+     "label": "lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_mx",
+     "label": "other metabolites of lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_mx",
+     "label": "other metabolites of lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_mx",
+     "label": "other metabolites of lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sample": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_lvn",
+     "label": "lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn",
+     "label": "lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn",
+     "label": "lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_lvn_mx",
+     "label": "other metabolites of lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_mx",
+     "label": "other metabolites of lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_mx",
+     "label": "other metabolites of lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:lvn": {
+   "label": "lenvatinib",
+   "readouts": [
+    {
+     "id": "Carm_lvn",
+     "label": "lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn",
+     "label": "lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn",
+     "label": "lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib)",
+   "readouts": [
+    {
+     "id": "Carm_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib",
+   "readouts": [
+    {
+     "id": "Carm_lvn_mx",
+     "label": "other metabolites of lenvatinib, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_lvn_mx",
+     "label": "other metabolites of lenvatinib, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_lvn_mx",
+     "label": "other metabolites of lenvatinib, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lumen": {
+   "label": "intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_lvn",
+     "label": "lenvatinib, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn",
+     "label": "lenvatinib, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn",
+     "label": "lenvatinib, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn",
+     "label": "lenvatinib, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn",
+     "label": "lenvatinib, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn",
+     "label": "lenvatinib, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn",
+     "label": "lenvatinib, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn",
+     "label": "lenvatinib, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn",
+     "label": "lenvatinib, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn",
+     "label": "lenvatinib, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn",
+     "label": "lenvatinib, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn",
+     "label": "lenvatinib, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_lvn_mx",
+     "label": "other metabolites of lenvatinib, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn_mx",
+     "label": "other metabolites of lenvatinib, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn_mx",
+     "label": "other metabolites of lenvatinib, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn_mx",
+     "label": "other metabolites of lenvatinib, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn_mx",
+     "label": "other metabolites of lenvatinib, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn_mx",
+     "label": "other metabolites of lenvatinib, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn_mx",
+     "label": "other metabolites of lenvatinib, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn_mx",
+     "label": "other metabolites of lenvatinib, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn_mx",
+     "label": "other metabolites of lenvatinib, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn_mx",
+     "label": "other metabolites of lenvatinib, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn_mx",
+     "label": "other metabolites of lenvatinib, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn_mx",
+     "label": "other metabolites of lenvatinib, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:lvn": {
+   "label": "lenvatinib, intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_lvn",
+     "label": "lenvatinib, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn",
+     "label": "lenvatinib, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn",
+     "label": "lenvatinib, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn",
+     "label": "lenvatinib, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn",
+     "label": "lenvatinib, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn",
+     "label": "lenvatinib, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn",
+     "label": "lenvatinib, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn",
+     "label": "lenvatinib, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn",
+     "label": "lenvatinib, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn",
+     "label": "lenvatinib, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn",
+     "label": "lenvatinib, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn",
+     "label": "lenvatinib, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_lvn_mx",
+     "label": "other metabolites of lenvatinib, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_lvn_mx",
+     "label": "other metabolites of lenvatinib, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_lvn_mx",
+     "label": "other metabolites of lenvatinib, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_lvn_mx",
+     "label": "other metabolites of lenvatinib, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_lvn_mx",
+     "label": "other metabolites of lenvatinib, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_lvn_mx",
+     "label": "other metabolites of lenvatinib, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_lvn_mx",
+     "label": "other metabolites of lenvatinib, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_lvn_mx",
+     "label": "other metabolites of lenvatinib, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_lvn_mx",
+     "label": "other metabolites of lenvatinib, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_lvn_mx",
+     "label": "other metabolites of lenvatinib, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_lvn_mx",
+     "label": "other metabolites of lenvatinib, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_lvn_mx",
+     "label": "other metabolites of lenvatinib, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/txt:ORL: tablet lvn (Weibull dissolution)": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:ORL: solution lvn": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:ABS: into the intestinal wall: lvn (fraction absorbed)": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:BIL: bile into du: lvn_m2, lvn_mx": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:FEC: from the last segment: lvn, lvn_m2, lvn_mx": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "urine": {
+   "label": "urine",
+   "readouts": [
+    {
+     "id": "Aurine_lvn",
+     "label": "lenvatinib, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn",
+     "label": "lenvatinib, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Aurine_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Aurine_lvn_mx",
+     "label": "other metabolites of lenvatinib, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn_mx",
+     "label": "other metabolites of lenvatinib, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:lvn": {
+   "label": "lenvatinib, urine",
+   "readouts": [
+    {
+     "id": "Aurine_lvn",
+     "label": "lenvatinib, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn",
+     "label": "lenvatinib, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), urine",
+   "readouts": [
+    {
+     "id": "Aurine_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, urine",
+   "readouts": [
+    {
+     "id": "Aurine_lvn_mx",
+     "label": "other metabolites of lenvatinib, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_lvn_mx",
+     "label": "other metabolites of lenvatinib, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "feces": {
+   "label": "feces",
+   "readouts": [
+    {
+     "id": "Afeces_lvn",
+     "label": "lenvatinib, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_lvn_mx",
+     "label": "other metabolites of lenvatinib, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:lvn": {
+   "label": "lenvatinib, feces",
+   "readouts": [
+    {
+     "id": "Afeces_lvn",
+     "label": "lenvatinib, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:lvn_m2": {
+   "label": "M2 (O-desmethyl lenvatinib), feces",
+   "readouts": [
+    {
+     "id": "Afeces_lvn_m2",
+     "label": "M2 (O-desmethyl lenvatinib), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:lvn_mx": {
+   "label": "other metabolites of lenvatinib, feces",
+   "readouts": [
+    {
+     "id": "Afeces_lvn_mx",
+     "label": "other metabolites of lenvatinib, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "iv/txt:IV: lvn into the venous blood": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:oral": {
+   "label": "oral dose",
+   "readouts": []
+  },
+  "bladder": {
+   "label": "bladder",
+   "readouts": []
+  },
+  "gallbladder": {
+   "label": "gallbladder",
+   "readouts": []
+  },
+  "uterus": {
+   "label": "uterus",
+   "readouts": []
+  }
+ }
+}

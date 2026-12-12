@@ -1,0 +1,3 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Shao2024	REF	0.0	NA	hr	NA	NA	oral	single dose	dosing	capsule	lenvatinib	4.0	mg	NA
+Shao2024	TEST	0.0	NA	hr	NA	NA	oral	single dose	dosing	capsule	lenvatinib	4.0	mg	NA

@@ -1,0 +1,277 @@
+--------------------------------------------------------------------------------
+OptimizationProblem: PD_20261211_095751__da632
+--------------------------------------------------------------------------------
+Experiments
+	*** FitMappingCollection ***
+experiment: Backes2021
+mappings: ['fm_LVN_8_D1_lenvatinib', 'fm_LVN_12_D1_lenvatinib', 'fm_LVN_16_D1_lenvatinib', 'fm_LVN_20_D1_lenvatinib', 'fm_LVN_8_D15_lenvatinib', 'fm_LVN_12_D15_lenvatinib', 'fm_LVN_16_D15_lenvatinib', 'fm_LVN_20_D15_lenvatinib']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Dubbelman2015
+mappings: ['fm_lenvatinib_plasma', 'fm_m2_plasma', 'fm_lenvatinib_metabolites_plasma', 'fm_lenvatinib_urine', 'fm_m2_urine', 'fm_lenvatinib_metabolites_urine', 'fm_lenvatinib_feces', 'fm_m2_feces', 'fm_lenvatinib_metabolites_feces']
+weights: [None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Finn2021
+mappings: ['fm_VEGF_LVN_serum_LVN8', 'fm_VEGF_LVN_serum_LVN12', 'fm_ANG2_LVN_serum_LVN8', 'fm_ANG2_LVN_serum_LVN12', 'fm_FGF19_LVN_serum_LVN8', 'fm_FGF19_LVN_serum_LVN12', 'fm_FGF23_LVN_serum_LVN8', 'fm_FGF23_LVN_serum_LVN12']
+weights: [0.30824372759856633, 0.6917562724014337, 0.30824372759856633, 0.6917562724014337, 0.30824372759856633, 0.6917562724014337, 0.30824372759856633, 0.6917562724014337]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Hong2015a
+mappings: ['fm_LVN8_sched2_single_lenvatinib', 'fm_LVN10_melanoma_single_lenvatinib', 'fm_LVN12_sched2_single_lenvatinib', 'fm_LVN8M_sched2_multi_lenvatinib', 'fm_LVN10M_melanoma_multi_lenvatinib']
+weights: [None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Ikeda2016
+mappings: ['fm_LVN12_CPA_single_lenvatinib', 'fm_LVN8_CPB_single_lenvatinib', 'fm_LVN12_TUMOR_single_lenvatinib', 'fm_LVN25_TUMOR_single_lenvatinib', 'fm_LVN12M_CPA_multi_lenvatinib', 'fm_LVN8M_CPB_multi_lenvatinib', 'fm_LVN12M_TUMOR_multi_lenvatinib', 'fm_LVN25M_TUMOR_multi_lenvatinib']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kitano2022
+mappings: ['fm_pd_VEGF_serum', 'fm_pd_ANG2_serum', 'fm_pd_FGF19_serum', 'fm_pd_FGF23_serum']
+weights: [6.0, 6.0, 6.0, 6.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kitano2022
+mappings: ['fm_LVN20_D1_lenvatinib', 'fm_LVN20M_D15_lenvatinib']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Li2020a
+mappings: ['fm_lenvatinib_CC', 'fm_lenvatinib_CT_TT']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Nakamichi2015
+mappings: ['fm_pd_VEGF_plasma']
+weights: [9.0]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Nakamichi2015
+mappings: ['fm_LVN_20_D1_lenvatinib', 'fm_LVN_24_D1_lenvatinib', 'fm_LVN_20_D15_lenvatinib', 'fm_LVN_24_D15_lenvatinib']
+weights: [None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: PMDA2015
+mappings: ['fm_total_lenvatinib_normal', 'fm_unbound_lenvatinib_normal', 'fm_total_lenvatinib_mild', 'fm_unbound_lenvatinib_mild', 'fm_total_lenvatinib_moderate', 'fm_unbound_lenvatinib_moderate', 'fm_total_lenvatinib_severe', 'fm_unbound_lenvatinib_severe', 'fm_total_lenvatinib_qt']
+weights: [None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shao2024
+mappings: ['fm_lenvatinib_fasted_TEST', 'fm_lenvatinib_fasted_REF', 'fm_lenvatinib_fed_TEST', 'fm_lenvatinib_fed_REF']
+weights: [None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2014a
+mappings: ['fm_lenvatinib_alone', 'fm_free_lenvatinib_alone', 'fm_lenvatinib_single', 'fm_free_lenvatinib_single', 'fm_lenvatinib_multi', 'fm_free_lenvatinib_multi']
+weights: [None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015
+mappings: ['fm_lenvatinib_normal', 'fm_free_lenvatinib_normal', 'fm_lenvatinib_mild', 'fm_free_lenvatinib_mild', 'fm_lenvatinib_moderate', 'fm_free_lenvatinib_moderate', 'fm_lenvatinib_severe', 'fm_free_lenvatinib_severe']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015a
+mappings: ['fm_LVN5_lenvatinib', 'fm_KTZ400_LVN5_lenvatinib']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Robinson2016
+mappings: ['fm_SLD_LEN24', 'fm_Tg_LEN24']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Tahara2017
+mappings: ['fm_VEGF_LEN24', 'fm_VEGF_PBO', 'fm_FGF23_LEN24', 'fm_FGF23_PBO']
+weights: [261, 131, 261, 131]
+use_mapping_weights: True
+kind: validation
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Tahara2017
+mappings: ['fm_Tg_LEN24', 'fm_Tg_PBO']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Yamada2011
+mappings: ['fm_single_LVN0_5_lenvatinib', 'fm_multiple_LVN0_5_lenvatinib', 'fm_single_LVN1_lenvatinib', 'fm_multiple_LVN1_lenvatinib', 'fm_single_LVN2_lenvatinib', 'fm_multiple_LVN2_lenvatinib', 'fm_single_LVN4_lenvatinib', 'fm_multiple_LVN4_lenvatinib', 'fm_single_LVN6_lenvatinib', 'fm_multiple_LVN6_lenvatinib', 'fm_single_LVN9_lenvatinib', 'fm_multiple_LVN9_lenvatinib', 'fm_single_LVN13_lenvatinib', 'fm_multiple_LVN13_lenvatinib', 'fm_single_LVN16_lenvatinib', 'fm_multiple_LVN16_lenvatinib', 'fm_single_LVN20_lenvatinib', 'fm_multiple_LVN20_lenvatinib']
+weights: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+Parameters
+	FitParameter<PD__Emax_VEGF = 0.9 [0.01 - 0.99]>
+	FitParameter<PD__Emax_ANG2 = 0.6 [0.01 - 0.99]>
+	FitParameter<PD__Emax_FGF19 = 4.0 [0.01 - 50.0]>
+	FitParameter<PD__Emax_FGF23 = 4.0 [0.01 - 50.0]>
+	FitParameter<PD__kout_FGF19 = 2.310490601866484e-05 [2.3104906018664845e-06 - 0.0004813522087221842]>
+	FitParameter<PD__kout_FGF23 = 2.8881132523331054e-05 [2.3104906018664845e-06 - 0.0004813522087221842]>
+	NoiseFitParameter<sigma_s__PD__VEGF_ratio = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__PD__ANG2_ratio = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__PD__FGF19_ratio = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__PD__FGF23_ratio = 0.1 [0.001 - 10.0]>
+FitSettings:
+	residual: NORMALIZED
+	parameter_scale: LOG10
+	loss_function: LINEAR
+	weighting_curves: ['MAPPING', 'POINTS']
+	weighting_points: ERROR_WEIGHTING
+	relative_tolerance: 1e-06
+	absolute_tolerance: {'amount': 1e-13, 'concentration': 1e-13, 'other': 1e-06, 'ids': {'PD__ANG2_ratio': 1e-08, 'PD__FGF19_ratio': 1e-08, 'PD__FGF23_ratio': 1e-08, 'PD__VEGF_ratio': 1e-08}, 'relative': None, 'scales': {}}
+	initial_time_step: 0.0
+	data_at_change: before
+	objective: likelihood
+	count_weighting: row
+	error_model: {'kind': 'log', 'bounds': {}, 'start': {}, 'on_nonpositive': 'exclude'}
+Engine: core
+Mappings: 17 (8 training, 9 validation)
+Data
+	experiment_keys: ['Finn2021', 'Finn2021', 'Finn2021', 'Finn2021', 'Finn2021', 'Finn2021', 'Finn2021', 'Finn2021', 'Kitano2022', 'Kitano2022', 'Kitano2022', 'Kitano2022', 'Nakamichi2015', 'Tahara2017', 'Tahara2017', 'Tahara2017', 'Tahara2017']
+	mapping_keys: ['fm_VEGF_LVN_serum_LVN8', 'fm_VEGF_LVN_serum_LVN12', 'fm_ANG2_LVN_serum_LVN8', 'fm_ANG2_LVN_serum_LVN12', 'fm_FGF19_LVN_serum_LVN8', 'fm_FGF19_LVN_serum_LVN12', 'fm_FGF23_LVN_serum_LVN8', 'fm_FGF23_LVN_serum_LVN12', 'fm_pd_VEGF_serum', 'fm_pd_ANG2_serum', 'fm_pd_FGF19_serum', 'fm_pd_FGF23_serum', 'fm_pd_VEGF_plasma', 'fm_VEGF_LEN24', 'fm_VEGF_PBO', 'fm_FGF23_LEN24', 'fm_FGF23_PBO']
+	xid_observable: ['time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time', 'time']
+	yid_observable: ['PD__VEGF_ratio', 'PD__VEGF_ratio', 'PD__ANG2_ratio', 'PD__ANG2_ratio', 'PD__FGF19_ratio', 'PD__FGF19_ratio', 'PD__FGF23_ratio', 'PD__FGF23_ratio', 'PD__VEGF', 'PD__ANG2', 'PD__FGF19', 'PD__FGF23', 'PD__VEGF', 'PD__VEGF_ratio', 'PD__VEGF_ratio', 'PD__FGF23_ratio', 'PD__FGF23_ratio']
+	x_references: [array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([ 20160.,  40320.,  80640., 120960.]), array([    0., 30240.]), array([    0., 30240.]), array([    0., 30240.]), array([    0., 30240.]), array([    0., 20160.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.])]
+	y_references: [array([1.578, 1.406, 1.397, 1.342]), array([1.578, 1.406, 1.397, 1.342]), array([0.706, 0.695, 0.656, 0.646]), array([0.706, 0.695, 0.656, 0.646]), array([1.145, 1.256, 1.408, 1.318]), array([1.145, 1.256, 1.408, 1.318]), array([1.158, 1.205, 1.241, 1.306]), array([1.158, 1.205, 1.241, 1.306]), array([271.9, 386.9]), array([3005., 1555.]), array([196.2, 300.9]), array([41.87, 61.12]), array([25.4, 89.8]), array([1.    , 1.5778, 1.4651, 1.4989, 1.5194, 1.523 , 1.576 , 1.4155,
+       1.4307, 1.4572]), array([1.    , 0.9797, 1.0516, 1.1012, 1.0425, 1.0853, 1.0702, 1.0586,
+       1.0079, 1.0586]), array([1.    , 1.3537, 1.3625, 1.7859, 1.5911, 1.4618, 1.4896, 1.5255,
+       1.6325, 1.4676]), array([1.    , 1.025 , 1.029 , 1.1274, 1.038 , 1.0755, 1.0475, 1.0701,
+       1.0794, 1.0569])]
+	y_errors: [array([0.9199407 , 0.67531505, 0.89992587, 0.82802076]), array([0.9199407 , 0.67531505, 0.89992587, 0.82802076]), array([0.15492958, 0.18532246, 0.16679021, 0.16456635]), array([0.15492958, 0.18532246, 0.16679021, 0.16456635]), array([0.81097109, 0.96515938, 1.2120089 , 1.13787991]), array([0.81097109, 0.96515938, 1.2120089 , 1.13787991]), array([0.41067457, 0.46553002, 0.53521127, 0.49592291]), array([0.41067457, 0.46553002, 0.53521127, 0.49592291]), array([178.79911045, 186.50852483]), array([1557.44996294,  887.32394366]), array([284.72942921, 248.5544848 ]), array([ 4.55151964, 22.18680504]), None, None, None, None, None]
+	y_errors_type: ['SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', 'SD', None, None, None, None, None]
+	y_errors_log: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+	weights: [array([0.13218477, 0.16044018, 0.11962554, 0.12489514]), array([0.29664722, 0.36005762, 0.26846198, 0.28028794]), array([0.35115966, 0.28899545, 0.30308715, 0.30250026]), array([0.78806761, 0.64855955, 0.68018396, 0.67886686]), array([0.10880137, 0.10028243, 0.08952227, 0.08925925]), array([0.24417052, 0.22505244, 0.20090464, 0.20031436]), array([0.21729263, 0.19946817, 0.17868199, 0.20293795]), array([0.48764509, 0.44764369, 0.40099564, 0.45543051]), array([4.56210323, 6.22330803]), array([5.78830795, 5.25738095]), array([2.06722572, 3.63179928]), array([27.59737622,  8.26437153]), array([9., 9.]), array([52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2]), array([26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2]), array([52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2]), array([26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2])]
+	weights_points: [array([1.71532796, 2.08199122, 1.55235008, 1.62073232]), array([1.71532796, 2.08199122, 1.55235008, 1.62073232]), array([4.55690909, 3.75022   , 3.93308444, 3.92546847]), array([4.55690909, 3.75022   , 3.93308444, 3.92546847]), array([1.41188757, 1.30133948, 1.16170765, 1.15829446]), array([1.41188757, 1.30133948, 1.16170765, 1.15829446]), array([2.8197509 , 2.58844745, 2.31871053, 2.63347384]), array([2.8197509 , 2.58844745, 2.31871053, 2.63347384]), array([1.52070108, 2.07443601]), array([1.92943598, 1.75246032]), array([0.68907524, 1.21059976]), array([9.19912541, 2.75479051]), array([2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.])]
+	weights_curves: [0.07706093189964158, 0.17293906810035842, 0.07706093189964158, 0.17293906810035842, 0.07706093189964158, 0.17293906810035842, 0.07706093189964158, 0.17293906810035842, 3.0, 3.0, 3.0, 3.0, 4.5, 26.1, 13.1, 26.1, 13.1]
+	weights_counts: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+--------------------------------------------------------------------------------
+Parameter sets: ['PD_20261211_095751__da632_0']
+--------------------------------------------------------------------------------
+     parameter          unit  PD_20261211_095751__da632_0
+ PD__Emax_VEGF dimensionless                     0.742254
+ PD__Emax_ANG2 dimensionless                     0.812955
+PD__Emax_FGF19 dimensionless                     5.191488
+PD__Emax_FGF23 dimensionless                     5.420548
+PD__kout_FGF19         1/min                     0.000028
+PD__kout_FGF23         1/min                     0.000035
+
+Noise parameters:
+               parameter          unit  PD_20261211_095751__da632_0
+ sigma_s__PD__VEGF_ratio dimensionless                        0.001
+ sigma_s__PD__ANG2_ratio dimensionless                        0.001
+sigma_s__PD__FGF19_ratio dimensionless                        0.001
+sigma_s__PD__FGF23_ratio dimensionless                        0.001
+
+PD_20261211_095751__da632_0: cost = 6.02571
+	>>> PD_20261211_095751__da632_0: !Optimal parameter 'PD__Emax_ANG2' within 5% of upper bound! <<<
+	>>> PD_20261211_095751__da632_0: !Optimal parameter 'sigma_s__PD__VEGF_ratio' within 5% of lower bound! <<<
+	>>> PD_20261211_095751__da632_0: !Optimal parameter 'sigma_s__PD__ANG2_ratio' within 5% of lower bound! <<<
+	>>> PD_20261211_095751__da632_0: !Optimal parameter 'sigma_s__PD__FGF19_ratio' within 5% of lower bound! <<<
+	>>> PD_20261211_095751__da632_0: !Optimal parameter 'sigma_s__PD__FGF23_ratio' within 5% of lower bound! <<<
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Metrics: PD_20261211_095751__da632_0
+--------------------------------------------------------------------------------
+              parameter_set       kind  n  k     cost         MSE      RMSE    NRMSE    RMSE_w       R2  within_2fold         AIC         BIC     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+PD_20261211_095751__da632_0   training 32 10 0.298891    0.003999  0.063240 0.051664  0.136677 0.953975         100.0 -156.692257 -142.034897 1.039181 1.000143            100.0           100.0       100.0       100.0
+PD_20261211_095751__da632_0 validation 50 10      NaN 1091.185253 33.033093 0.138348 70.626187 0.995084         100.0  369.750989  388.871219 1.076787 0.977718             98.0            98.0       100.0       100.0
+
+   experiment                  mapping       kind  n          MSE       RMSE    NRMSE     RMSE_w        R2  within_2fold     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+     Finn2021   fm_VEGF_LVN_serum_LVN8   training  4     0.010937   0.104581 0.073095   0.132046 -0.397234         100.0 1.051211 0.963124            100.0           100.0       100.0       100.0
+     Finn2021  fm_VEGF_LVN_serum_LVN12   training  4     0.009694   0.098459 0.068816   0.124628 -0.238440         100.0 1.067856 1.031316            100.0           100.0       100.0       100.0
+     Finn2021   fm_ANG2_LVN_serum_LVN8   training  4     0.001595   0.039939 0.059104   0.234751 -1.491682         100.0 1.046495 1.046495            100.0           100.0       100.0       100.0
+     Finn2021  fm_ANG2_LVN_serum_LVN12   training  4     0.001072   0.032747 0.048460   0.208545 -0.675084         100.0 1.038154 0.969855            100.0           100.0       100.0       100.0
+     Finn2021  fm_FGF19_LVN_serum_LVN8   training  4     0.003423   0.058503 0.045643   0.059131  0.626117         100.0 1.028815 0.972259            100.0           100.0       100.0       100.0
+     Finn2021 fm_FGF19_LVN_serum_LVN12   training  4     0.002729   0.052240 0.040757   0.054459  0.701882         100.0 1.035581 1.024419            100.0           100.0       100.0       100.0
+     Finn2021  fm_FGF23_LVN_serum_LVN8   training  4     0.001292   0.035943 0.029281   0.080419  0.557612         100.0 1.024577 0.976013            100.0           100.0       100.0       100.0
+     Finn2021 fm_FGF23_LVN_serum_LVN12   training  4     0.001252   0.035387 0.028829   0.070347  0.571186         100.0 1.021558 1.021558            100.0           100.0       100.0       100.0
+   Kitano2022         fm_pd_VEGF_serum validation  2  1385.622762  37.223954 0.113005   0.199583  0.580908         100.0 1.065862 1.065862            100.0           100.0       100.0       100.0
+   Kitano2022         fm_pd_ANG2_serum validation  2 24104.143362 155.255091 0.068094   0.174970  0.954142         100.0 1.068269 1.068269            100.0           100.0       100.0       100.0
+   Kitano2022        fm_pd_FGF19_serum validation  2   765.471567  27.667157 0.111314   0.111312  0.720684         100.0 1.072134 0.932720            100.0           100.0       100.0       100.0
+   Kitano2022        fm_pd_FGF23_serum validation  2    24.259686   4.925412 0.095648   0.221997  0.738131         100.0 1.062367 0.941294            100.0           100.0       100.0       100.0
+Nakamichi2015        fm_pd_VEGF_plasma validation  2   999.876650  31.620826 0.548973   0.548973  0.035650         100.0 1.411365 0.708534             50.0            50.0         NaN         NaN
+   Tahara2017            fm_VEGF_LEN24 validation 10     0.028542   0.168944 0.116806 108.175558 -0.146468         100.0 1.101851 1.101851            100.0           100.0         NaN         NaN
+   Tahara2017              fm_VEGF_PBO validation 10     0.003426   0.058529 0.055979  56.416956 -1.537604         100.0 1.049203 0.957022            100.0           100.0         NaN         NaN
+   Tahara2017           fm_FGF23_LEN24 validation 10     0.015335   0.123833 0.084411  79.002961  0.607101         100.0 1.052388 0.957108            100.0           100.0         NaN         NaN
+   Tahara2017             fm_FGF23_PBO validation 10     0.004155   0.064462 0.061108  61.756884 -2.633834         100.0 1.054343 0.948458            100.0           100.0         NaN         NaN
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Optimization results: PD_20261211_095751__da632
+--------------------------------------------------------------------------------
+   run  success   duration      cost  PD__Emax_VEGF  PD__Emax_ANG2  PD__Emax_FGF19  PD__Emax_FGF23  PD__kout_FGF19  PD__kout_FGF23  sigma_s__PD__VEGF_ratio  sigma_s__PD__ANG2_ratio  sigma_s__PD__FGF19_ratio  sigma_s__PD__FGF23_ratio                message                                                  x                                                 x0
+0    0     True  11.022518  6.025706       0.742254       0.812955        5.191488        5.420548        0.000028        0.000035                    0.001                    0.001                     0.001                     0.001  RelativeCostTolerance  [0.742254, 0.812955, 5.191488, 5.420548, 0.000...  [0.640456, 0.697557, 4.326534, 4.511688, 0.000...
+--------------------------------------------------------------------------------
+Optimal parameters:
+	>>> !Optimal parameter 'PD__Emax_ANG2' within 5% of upper bound! <<<
+	>>> !Optimal parameter 'sigma_s__PD__VEGF_ratio' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__PD__ANG2_ratio' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__PD__FGF19_ratio' within 5% of lower bound! <<<
+	>>> !Optimal parameter 'sigma_s__PD__FGF23_ratio' within 5% of lower bound! <<<
+	'PD__Emax_VEGF': Q(0.7422540186443939, 'dimensionless'),  # [0.01 - 0.99]
+	'PD__Emax_ANG2': Q(0.8129545197348692, 'dimensionless'),  # [0.01 - 0.99]
+	'PD__Emax_FGF19': Q(5.1914875761681, 'dimensionless'),  # [0.01 - 50.0]
+	'PD__Emax_FGF23': Q(5.420547690884097, 'dimensionless'),  # [0.01 - 50.0]
+	'PD__kout_FGF19': Q(2.8490796719481546e-05, '1/min'),  # [2.3104906018664845e-06 - 0.0004813522087221842]
+	'PD__kout_FGF23': Q(3.5349719894518485e-05, '1/min'),  # [2.3104906018664845e-06 - 0.0004813522087221842]
+	'sigma_s__PD__VEGF_ratio': Q(0.0010000013351340721, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__PD__ANG2_ratio': Q(0.0010000016148723058, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__PD__FGF19_ratio': Q(0.0010000021758575287, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__PD__FGF23_ratio': Q(0.0010000020949133027, 'dimensionless'),  # [0.001 - 10.0]
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Identifiability 'PD_20261211_095751__da632'
+--------------------------------------------------------------------------------
+parameter set: PD_20261211_095751__da632_0
+cost: 6.02571
+cost_min: 6.02571
+alpha: 0.95
+degrees of freedom: 1
+threshold: 7.94644
+reoptimize: False
+duration: 9.7 s
+
+    parameter    value          unit  lower_bound  upper_bound  ci_lower  ci_upper  identifiability  n_points  cost_min  converged
+PD__Emax_VEGF 0.742254 dimensionless         0.01         0.99       NaN       NaN non_identifiable         6  6.025706       True
+--------------------------------------------------------------------------------

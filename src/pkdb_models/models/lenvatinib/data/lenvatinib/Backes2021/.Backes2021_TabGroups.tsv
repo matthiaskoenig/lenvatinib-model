@@ -1,0 +1,15 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Backes2021	all	26	NA	age	26	NA	NA	NA	63.0	NA	NA	NA	45.0	74.0	NA	NA	NA	yr	NA
+Backes2021	all	26	NA	disease	26	NA	cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	disease	7	NA	endometrial cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	disease	19	NA	ovarian cancer	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	ethnicity	2	NA	black	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	ethnicity	23	NA	caucasian	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	ethnicity	1	NA	NR	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	healthy	26	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	sex	26	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	all	26	NA	species	26	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	DL1	4	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	DL2	3	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	DL3	13	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Backes2021	DL4	6	all	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

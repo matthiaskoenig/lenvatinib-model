@@ -1,0 +1,26 @@
+{
+  "study": "Tahara2017",
+  "collected": "2026-12-12",
+  "dating": "collection",
+  "dating_commit": null,
+  "updated": "2026-12-12",
+  "released": null,
+  "pkdb_id": null,
+  "source_digest": "c8f0f9826d1bd520a4f6175fcc5373921ee89867418519efc73a02c0874a6064",
+  "pkdb_data_commit": null,
+  "pkdb_data_dirty": null,
+  "tables": {
+    ".Tahara2017_Fig1.tsv": "889185ff8106e8c900351d8a05da802e8db97c39dfba5d223e926d22bf327fa8",
+    ".Tahara2017_Fig3A.tsv": "03711bc8f05aa299579f1773af990662704deddfb83a4e54b91b01e24d108995",
+    ".Tahara2017_Fig3B.tsv": "4922fd7068923c4d8f1661aa225ca371bbf2c46f3bc91198e1c05dd544141126",
+    ".Tahara2017_Fig3C.tsv": "92e87ffb26118457e814b89b98fb8a868d4097c092723176f5b69dfe67de146f",
+    ".Tahara2017_Fig3D.tsv": "dc6ea3ccf0c42364e20fe1c135b32d649cda2f30761d210ac904a2942c719a13",
+    ".Tahara2017_TabGroups.tsv": "465ec173b0536c36b57b825a79b5f2c9b6445031a9ef26b8df45e0e3db8166a0",
+    ".Tahara2017_TabIndividuals.tsv": "e62f45cd320da48382e541161effbfca7ebd3ef14feaa26a70b3d46f7c938360",
+    ".Tahara2017_TabInterventions.tsv": "1e02de89aac9add911c4b0412a86b49f54647d8e10a50d9c0cef0b7eed67e5ef"
+  },
+  "versions": {
+    "pkpdsim": "0.65.0",
+    "pkdb": "0.12.23"
+  }
+}

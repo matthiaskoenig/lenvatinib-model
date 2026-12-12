@@ -1,0 +1,244 @@
+--------------------------------------------------------------------------------
+OptimizationProblem: TUMOR_20261211_095440__b71f6
+--------------------------------------------------------------------------------
+Experiments
+	*** FitMappingCollection ***
+experiment: Backes2021
+mappings: ['fm_LVN_8_D1_lenvatinib', 'fm_LVN_12_D1_lenvatinib', 'fm_LVN_16_D1_lenvatinib', 'fm_LVN_20_D1_lenvatinib', 'fm_LVN_8_D15_lenvatinib', 'fm_LVN_12_D15_lenvatinib', 'fm_LVN_16_D15_lenvatinib', 'fm_LVN_20_D15_lenvatinib']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Dubbelman2015
+mappings: ['fm_lenvatinib_plasma', 'fm_m2_plasma', 'fm_lenvatinib_metabolites_plasma', 'fm_lenvatinib_urine', 'fm_m2_urine', 'fm_lenvatinib_metabolites_urine', 'fm_lenvatinib_feces', 'fm_m2_feces', 'fm_lenvatinib_metabolites_feces']
+weights: [None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Finn2021
+mappings: ['fm_VEGF_LVN_serum_LVN8', 'fm_VEGF_LVN_serum_LVN12', 'fm_ANG2_LVN_serum_LVN8', 'fm_ANG2_LVN_serum_LVN12', 'fm_FGF19_LVN_serum_LVN8', 'fm_FGF19_LVN_serum_LVN12', 'fm_FGF23_LVN_serum_LVN8', 'fm_FGF23_LVN_serum_LVN12']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Hong2015a
+mappings: ['fm_LVN8_sched2_single_lenvatinib', 'fm_LVN10_melanoma_single_lenvatinib', 'fm_LVN12_sched2_single_lenvatinib', 'fm_LVN8M_sched2_multi_lenvatinib', 'fm_LVN10M_melanoma_multi_lenvatinib']
+weights: [None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Ikeda2016
+mappings: ['fm_LVN12_CPA_single_lenvatinib', 'fm_LVN8_CPB_single_lenvatinib', 'fm_LVN12_TUMOR_single_lenvatinib', 'fm_LVN25_TUMOR_single_lenvatinib', 'fm_LVN12M_CPA_multi_lenvatinib', 'fm_LVN8M_CPB_multi_lenvatinib', 'fm_LVN12M_TUMOR_multi_lenvatinib', 'fm_LVN25M_TUMOR_multi_lenvatinib']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Kitano2022
+mappings: ['fm_LVN20_D1_lenvatinib', 'fm_LVN20M_D15_lenvatinib', 'fm_pd_VEGF_serum', 'fm_pd_ANG2_serum', 'fm_pd_FGF19_serum', 'fm_pd_FGF23_serum']
+weights: [None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Li2020a
+mappings: ['fm_lenvatinib_CC', 'fm_lenvatinib_CT_TT']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Nakamichi2015
+mappings: ['fm_LVN_20_D1_lenvatinib', 'fm_LVN_24_D1_lenvatinib', 'fm_LVN_20_D15_lenvatinib', 'fm_LVN_24_D15_lenvatinib', 'fm_pd_VEGF_plasma']
+weights: [None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: PMDA2015
+mappings: ['fm_total_lenvatinib_normal', 'fm_unbound_lenvatinib_normal', 'fm_total_lenvatinib_mild', 'fm_unbound_lenvatinib_mild', 'fm_total_lenvatinib_moderate', 'fm_unbound_lenvatinib_moderate', 'fm_total_lenvatinib_severe', 'fm_unbound_lenvatinib_severe', 'fm_total_lenvatinib_qt']
+weights: [None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shao2024
+mappings: ['fm_lenvatinib_fasted_TEST', 'fm_lenvatinib_fasted_REF', 'fm_lenvatinib_fed_TEST', 'fm_lenvatinib_fed_REF']
+weights: [None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2014a
+mappings: ['fm_lenvatinib_alone', 'fm_free_lenvatinib_alone', 'fm_lenvatinib_single', 'fm_free_lenvatinib_single', 'fm_lenvatinib_multi', 'fm_free_lenvatinib_multi']
+weights: [None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015
+mappings: ['fm_lenvatinib_normal', 'fm_free_lenvatinib_normal', 'fm_lenvatinib_mild', 'fm_free_lenvatinib_mild', 'fm_lenvatinib_moderate', 'fm_free_lenvatinib_moderate', 'fm_lenvatinib_severe', 'fm_free_lenvatinib_severe']
+weights: [None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Shumaker2015a
+mappings: ['fm_LVN5_lenvatinib', 'fm_KTZ400_LVN5_lenvatinib']
+weights: [None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Robinson2016
+mappings: ['fm_SLD_LEN24', 'fm_Tg_LEN24']
+weights: [261, 261]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Tahara2017
+mappings: ['fm_Tg_LEN24', 'fm_Tg_PBO']
+weights: [261, 131]
+use_mapping_weights: True
+kind: training
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Tahara2017
+mappings: ['fm_VEGF_LEN24', 'fm_VEGF_PBO', 'fm_FGF23_LEN24', 'fm_FGF23_PBO']
+weights: [None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+	*** FitMappingCollection ***
+experiment: Yamada2011
+mappings: ['fm_single_LVN0_5_lenvatinib', 'fm_multiple_LVN0_5_lenvatinib', 'fm_single_LVN1_lenvatinib', 'fm_multiple_LVN1_lenvatinib', 'fm_single_LVN2_lenvatinib', 'fm_multiple_LVN2_lenvatinib', 'fm_single_LVN4_lenvatinib', 'fm_multiple_LVN4_lenvatinib', 'fm_single_LVN6_lenvatinib', 'fm_multiple_LVN6_lenvatinib', 'fm_single_LVN9_lenvatinib', 'fm_multiple_LVN9_lenvatinib', 'fm_single_LVN13_lenvatinib', 'fm_multiple_LVN13_lenvatinib', 'fm_single_LVN16_lenvatinib', 'fm_multiple_LVN16_lenvatinib', 'fm_single_LVN20_lenvatinib', 'fm_multiple_LVN20_lenvatinib']
+weights: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+use_mapping_weights: True
+kind: excluded
+fit_parameters: {}
+Parameters
+	FitParameter<PD__kg_tumor = 2.0833333333333334e-06 [6.944444444444445e-08 - 3.472222222222222e-05]>
+	FitParameter<PD__kd_tumor = 0.00011111111111111112 [3.4722222222222224e-06 - 0.003472222222222222]>
+	FitParameter<PD__f_res_tumor = 0.12 [0.01 - 0.9]>
+	FitParameter<PD__Emax_growth_tumor = 1.0 [0.1 - 10.0]>
+	FitParameter<PD__k_clear_tumor = 1.3752920249205263e-05 [1.3187731745813266e-06 - 0.0002406761043610921]>
+	NoiseFitParameter<sigma_s__PD__SLD_ratio = 0.1 [0.001 - 10.0]>
+	NoiseFitParameter<sigma_s__PD__Tg_ratio = 0.1 [0.001 - 10.0]>
+FitSettings:
+	residual: NORMALIZED
+	parameter_scale: LOG10
+	loss_function: LINEAR
+	weighting_curves: ['MAPPING', 'POINTS']
+	weighting_points: ERROR_WEIGHTING
+	relative_tolerance: 1e-06
+	absolute_tolerance: {'amount': 1e-13, 'concentration': 1e-13, 'other': 1e-06, 'ids': {'PD__ANG2_ratio': 1e-08, 'PD__FGF19_ratio': 1e-08, 'PD__FGF23_ratio': 1e-08, 'PD__VEGF_ratio': 1e-08}, 'relative': None, 'scales': {}}
+	initial_time_step: 0.0
+	data_at_change: before
+	objective: likelihood
+	count_weighting: row
+	error_model: {'kind': 'log', 'bounds': {}, 'start': {}, 'on_nonpositive': 'exclude'}
+Engine: core
+Mappings: 4 (4 training)
+Data
+	experiment_keys: ['Robinson2016', 'Robinson2016', 'Tahara2017', 'Tahara2017']
+	mapping_keys: ['fm_SLD_LEN24', 'fm_Tg_LEN24', 'fm_Tg_LEN24', 'fm_Tg_PBO']
+	xid_observable: ['time', 'time', 'time', 'time']
+	yid_observable: ['PD__SLD_ratio', 'PD__Tg_ratio', 'PD__Tg_ratio', 'PD__Tg_ratio']
+	x_references: [array([     0.,  80640., 161280., 241920., 322560., 403200., 483840.,
+       564480., 645120., 725760., 806400., 887040.]), array([     0.,  20160.,  80640., 161280., 241920., 322560., 403200.,
+       483840., 564480., 645120., 725760., 806400., 887040., 967680.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.]), array([     0.,  20160.,  40320.,  80640., 120960., 161280., 201600.,
+       241920., 282240., 322560.])]
+	y_references: [array([1.    , 0.7486, 0.6699, 0.6243, 0.5836, 0.5535, 0.5534, 0.5128,
+       0.4781, 0.4646, 0.4498, 0.4135]), array([1.    , 0.3897, 0.257 , 0.1285, 0.1201, 0.1299, 0.1397, 0.1564,
+       0.1103, 0.1341, 0.1606, 0.176 , 0.0768, 0.088 ]), array([1.    , 0.546 , 0.3452, 0.2839, 0.2364, 0.2859, 0.2619, 0.2338,
+       0.2245, 0.2573]), array([1.    , 1.1007, 1.1866, 1.3399, 1.3893, 1.5137, 1.4319, 1.6527,
+       1.5706, 1.7946])]
+	y_errors: [None, None, None, None]
+	y_errors_type: [None, None, None, None]
+	y_errors_log: [None, None, None, None]
+	weights: [array([43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5,
+       43.5]), array([37.28571429, 37.28571429, 37.28571429, 37.28571429, 37.28571429,
+       37.28571429, 37.28571429, 37.28571429, 37.28571429, 37.28571429,
+       37.28571429, 37.28571429, 37.28571429, 37.28571429]), array([52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2, 52.2]), array([26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2, 26.2])]
+	weights_points: [array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.]), array([2., 2., 2., 2., 2., 2., 2., 2., 2., 2.])]
+	weights_curves: [21.75, 18.642857142857142, 26.1, 13.1]
+	weights_counts: [None, None, None, None]
+--------------------------------------------------------------------------------
+Parameter sets: ['TUMOR_20261211_095440__b71f6_0']
+--------------------------------------------------------------------------------
+            parameter          unit  TUMOR_20261211_095440__b71f6_0
+         PD__kg_tumor         1/min                        0.000002
+         PD__kd_tumor         1/min                        0.000290
+      PD__f_res_tumor dimensionless                        0.352908
+PD__Emax_growth_tumor dimensionless                        3.374197
+    PD__k_clear_tumor         1/min                        0.000023
+
+Noise parameters:
+             parameter          unit  TUMOR_20261211_095440__b71f6_0
+sigma_s__PD__SLD_ratio dimensionless                        0.015698
+ sigma_s__PD__Tg_ratio dimensionless                        0.263372
+
+TUMOR_20261211_095440__b71f6_0: cost = -69.9223
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Metrics: TUMOR_20261211_095440__b71f6_0
+--------------------------------------------------------------------------------
+                 parameter_set     kind  n  k      cost      MSE     RMSE    NRMSE   RMSE_w       R2  within_2fold         AIC         BIC     GMFE     AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+TUMOR_20261211_095440__b71f6_0 training 46  7 22.936936 0.004472 0.066872 0.175107 0.998628 0.981391     97.826087 -234.857414 -222.056925 1.137954 1.00836        82.608696       89.130435         NaN         NaN
+
+  experiment      mapping     kind  n      MSE     RMSE    NRMSE   RMSE_w       R2  within_2fold     GMFE      AFE  within_1.25fold  within_1.5fold  within_1sd  within_2sd
+Robinson2016 fm_SLD_LEN24 training 12 0.000069 0.008312 0.014145 0.997237 0.997126    100.000000 1.012578 0.999496            100.0      100.000000         NaN         NaN
+Robinson2016  fm_Tg_LEN24 training 14 0.004163 0.064524 0.294526 1.481981 0.921054     92.857143 1.349266 1.077130             50.0       64.285714         NaN         NaN
+  Tahara2017  fm_Tg_LEN24 training 10 0.001721 0.041486 0.112889 0.467108 0.967210    100.000000 1.091535 0.971686             90.0      100.000000         NaN         NaN
+  Tahara2017    fm_Tg_PBO training 10 0.012938 0.113745 0.081363 0.317877 0.769550    100.000000 1.075190 0.964258            100.0      100.000000         NaN         NaN
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Optimization results: TUMOR_20261211_095440__b71f6
+--------------------------------------------------------------------------------
+    run  success     duration        cost  PD__kg_tumor  PD__kd_tumor  PD__f_res_tumor  PD__Emax_growth_tumor  PD__k_clear_tumor  sigma_s__PD__SLD_ratio  sigma_s__PD__Tg_ratio                        message                                                  x                                                 x0
+0    10     True   496.198079  -69.922273  1.995550e-06      0.000290         0.352908               3.374197           0.000023                0.015698               0.263372          RelativeCostTolerance  [0.000002, 0.00029, 0.352908, 3.374197, 0.0000...  [0.000001, 0.000025, 0.824439, 1.618264, 0.000...
+1     2     True   511.793111  -69.922054  1.995381e-06      0.000291         0.352917               3.374325           0.000023                0.015739               0.263298          RelativeCostTolerance  [0.000002, 0.000291, 0.352917, 3.374325, 0.000...  [0.000001, 0.000007, 0.080352, 5.56524, 0.0000...
+2     4     True  1003.631958  -69.920635  1.995469e-06      0.000291         0.353196               3.375488           0.000023                0.015718               0.265031          RelativeCostTolerance  [0.000002, 0.000291, 0.353196, 3.375488, 0.000...  [0.000002, 0.00094, 0.018177, 0.18833, 0.00012...
+3     5     True   680.878751  -69.916584  1.999491e-06      0.000290         0.354012               3.376153           0.000023                0.015398               0.261580  RelativeCostAndParamTolerance  [0.000002, 0.00029, 0.354012, 3.376153, 0.0000...  [0.000009, 0.000037, 0.181782, 0.447123, 0.000...
+4     9     True   773.515078  -69.874334  1.995518e-06      0.000290         0.352903               3.373819           0.000023                0.016674               0.265432          RelativeCostTolerance  [0.000002, 0.00029, 0.352903, 3.373819, 0.0000...  [0.000025, 0.000017, 0.013859, 1.398398, 0.000...
+5     1     True   573.334703  -69.851232  1.996133e-06      0.000290         0.352097               3.370215           0.000022                0.016950               0.266223  RelativeCostAndParamTolerance  [0.000002, 0.00029, 0.352097, 3.370215, 0.0000...  [0.000003, 0.000116, 0.099768, 0.142363, 0.000...
+6     6     True   990.566873  -69.349125  1.938150e-06      0.000221         0.353840               3.424814           0.000022                0.013736               0.269961         RelativeParamTolerance  [0.000002, 0.000221, 0.35384, 3.424814, 0.0000...  [0.0, 0.003108, 0.526445, 2.70735, 0.000003, 0...
+7     7     True   725.028166  -67.552532  1.058345e-06      0.000188         0.355386               4.782785           0.000023                0.015760               0.290007         RelativeParamTolerance  [0.000001, 0.000188, 0.355386, 4.782785, 0.000...  [0.0, 0.000005, 0.026204, 7.677341, 0.000029, ...
+8     8     True   763.217140  -64.116941  1.526269e-06      0.000191         0.294842               3.442394           0.000017                0.022403               0.236558         RelativeParamTolerance  [0.000002, 0.000191, 0.294842, 3.442394, 0.000...  [0.0, 0.000403, 0.051971, 0.479105, 0.000046, ...
+9     3     True   486.151121  -64.028624  2.016906e-06      0.000133         0.268233               2.937364           0.000015                0.042511               0.214357          RelativeCostTolerance  [0.000002, 0.000133, 0.268233, 2.937364, 0.000...  [0.000007, 0.000068, 0.234511, 0.746361, 0.000...
+10    0     True   422.629125  -50.811840  4.621639e-07      0.000176         0.260469               6.142207           0.000049                0.087285               0.242306         RelativeParamTolerance  [0.0, 0.000176, 0.260469, 6.142207, 0.000049, ...  [0.0, 0.0003, 0.303383, 4.210847, 0.000071, 0....
+11   11     True   205.656430  148.573476  3.690660e-06      0.000096         0.069399               0.586819           0.000009                0.187539               0.221707         RelativeParamTolerance  [0.000004, 0.000096, 0.069399, 0.586819, 0.000...  [0.000013, 0.001923, 0.032428, 0.242017, 0.000...
+--------------------------------------------------------------------------------
+Optimal parameters:
+	'PD__kg_tumor': Q(1.995549778937641e-06, '1/min'),  # [6.944444444444445e-08 - 3.472222222222222e-05]
+	'PD__kd_tumor': Q(0.00029017542535273637, '1/min'),  # [3.4722222222222224e-06 - 0.003472222222222222]
+	'PD__f_res_tumor': Q(0.35290815426558386, 'dimensionless'),  # [0.01 - 0.9]
+	'PD__Emax_growth_tumor': Q(3.3741968753960654, 'dimensionless'),  # [0.1 - 10.0]
+	'PD__k_clear_tumor': Q(2.2609686406858168e-05, '1/min'),  # [1.3187731745813266e-06 - 0.0002406761043610921]
+	'sigma_s__PD__SLD_ratio': Q(0.015697820410007553, 'dimensionless'),  # [0.001 - 10.0]
+	'sigma_s__PD__Tg_ratio': Q(0.2633721708272411, 'dimensionless'),  # [0.001 - 10.0]
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Identifiability 'TUMOR_20261211_095440__b71f6'
+--------------------------------------------------------------------------------
+parameter set: TUMOR_20261211_095440__b71f6_0
+cost: -69.9223
+cost_min: -69.9223
+alpha: 0.95
+degrees of freedom: 1
+threshold: -68.0015
+reoptimize: False
+duration: 40.4 s
+
+   parameter   value  unit  lower_bound  upper_bound  ci_lower  ci_upper  identifiability  n_points   cost_min  converged
+PD__kd_tumor 0.00029 1/min     0.000003     0.003472       NaN       NaN non_identifiable         9 -69.922273       True
+--------------------------------------------------------------------------------

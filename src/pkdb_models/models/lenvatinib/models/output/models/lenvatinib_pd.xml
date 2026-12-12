@@ -1,0 +1,1178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" xmlns:distrib="http://www.sbml.org/sbml/level3/version1/distrib/version1" level="3" version="2" comp:required="true" distrib:required="true">
+  <notes>
+    <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>Created with <a href="https://github.com/matthiaskoenig/sbmlutils">https://github.com/matthiaskoenig/sbmlutils</a>.
+<a href="https://doi.org/10.5281/zenodo.5525390">
+        <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.5525390.svg" alt="DOI"/></a></p>
+      </body>
+    </notes>
+  <model metaid="meta_PD" id="PD" name="Model for the serum biomarkers of lenvatinib." substanceUnits="mmole" timeUnits="min" volumeUnits="litre" areaUnits="m2" lengthUnits="metre" extentUnits="mmole">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>Model for the effects on serum biomarkers of lenvatinib</h1>
+        <p>Lenvatinib is a multikinase inhibitor targeting VEGFR1-3, FGFR1-4, PDGFR-alpha,
+RET, and KIT. The serum biomarkers VEGF, ANG2, FGF19, and FGF23 are
+considered in this model to characterize the pharmacodynamic response
+to lenvatinib, as changes in their circulating concentrations have been
+reported during treatment (Finn2021).
+The unbound lenvatinib concentration in venous plasma (Cve_free_lvn)
+is used to describe the inhibition of the receptor kinases, with one
+potency for all receptors (the IC50 of VEGFR2, the main target):</p>
+        <p>I_lvn = Cve_free_lvn / (Cve_free_lvn + IC50_lvn)</p>
+        <p>The IC50 of FGFR1 and FGFR4 in the kinase assays are above the unbound
+lenvatinib of the patients, where the data determine only the ratio of
+the maximal effect to the IC50, so all biomarkers share the one potency
+and differ in the direction, the size and the rate of their response.</p>
+        <p>VEGF is represented by an indirect-response model. Lenvatinib is assumed to
+reduce VEGF elimination through VEGFR2-related processes, resulting in
+increased circulating VEGF. This represents a modeling hypothesis.
+The VEGF concentration relative to baseline (VEGF_ratio) follows:</p>
+        <p>dVEGF_ratio/dt = kout_VEGF * (1 - (1 - Emax_VEGF * I_lvn) * VEGF_ratio)</p>
+        <p>The serum VEGF concentration is calculated as:</p>
+        <p>VEGF = VEGF_ref * VEGF_ratio</p>
+        <p>ANG2 is an endothelial-derived ligand of TIE2 (Fiedler2004).
+VEGF has been shown to increase ANG2 expression in endothelial cells
+(Oh1999). Therefore, the model assumes that inhibition of VEGF signalling
+by lenvatinib indirectly reduces ANG2 production.</p>
+        <p>ANG2 is represented by an indirect-response model with inhibited
+production. The ANG2 concentration relative to baseline (ANG2_ratio)
+follows:</p>
+        <p>dANG2_ratio/dt = kout_ANG2 * (1 - Emax_ANG2 * I_lvn - ANG2_ratio)</p>
+        <p>The serum ANG2 concentration is calculated as:</p>
+        <p>ANG2 = ANG2_ref * ANG2_ratio</p>
+        <p>This is a simplified modelling assumption. The specific contribution
+of VEGFR2 inhibition to circulating ANG2 changes has not been established.
+Tumour response and hypoxia, which also change ANG2, are not modelled.</p>
+        <p>FGF19 and FGF23 are hormones that regulate their own physiological
+pathways through FGF receptors. They are not direct targets of lenvatinib;
+instead, lenvatinib inhibits their receptors (Finn2021).</p>
+        <p>FGF19 regulates liver bile acid synthesis through FGFR4, while FGF23
+regulates renal phosphate reabsorption through FGFR1. The model assumes
+that receptor inhibition interrupts their feedback regulation and
+increases hormone production:</p>
+        <p>dFGF19_ratio/dt = kout_FGF19 * (1 + Emax_FGF19 * I_lvn - FGF19_ratio)</p>
+        <p>FGF19 = FGF19_ref * FGF19_ratio</p>
+        <p>dFGF23_ratio/dt = kout_FGF23 * (1 + Emax_FGF23 * I_lvn - FGF23_ratio)</p>
+        <p>FGF23 = FGF23_ref * FGF23_ratio</p>
+        <p>These are simplified modelling assumptions. Tumour-derived FGF19,
+bile acid concentrations and the phosphate regulation are not modelled.</p>
+        <h2>Thyroid tumour and thyroglobulin</h2>
+        <p>The tumour of differentiated thyroid cancer (SELECT, Robinson2016,
+Tahara2017) is described by its volume relative to the baseline, in three
+pools: the viable tumour which is sensitive to lenvatinib (Vs), the viable
+tumour which is resistant to it (Vr, the fraction f_res_tumor of the
+baseline) and the dead tumour tissue (D) which the kill forms and which is
+cleared slowly. The antiangiogenic effect, the inhibition of VEGFR2
+(I_lvn),
+kills the sensitive tumour and slows the growth of the resistant one:</p>
+        <p>dVs/dt = kg_tumor * Vs - kd_tumor * I_lvn * Vs</p>
+        <p>dVr/dt = kg_tumor * (1 - Emax_growth_tumor * I_lvn) * Vr</p>
+        <p>dD/dt = kd_tumor * I_lvn * Vs - k_clear_tumor * D</p>
+        <p>The sum of the target lesion diameters (SLD, RECIST 1.1) reads the whole
+tumour tissue, viable and dead, of lesions which shrink alike in every
+direction, so its ratio to the baseline is the cube root of the volume
+ratio:</p>
+        <p>SLD_ratio = (Vs + Vr + D)^(1/3)
+SLDv_ratio = (Vs + Vr)^(1/3)    (the viable lesion of mRECIST)</p>
+        <p>Thyroglobulin (Tg) is made by the viable thyroid tumour cells, so its
+production follows the viable volume, and it is cleared from the serum
+with its half-life:</p>
+        <p>dTg_ratio/dt = kout_Tg * (Vs + Vr - Tg_ratio)</p>
+        <p>The serum Tg thus falls fast and stays at the resistant rest, while the
+SLD falls slowly as the dead tissue clears. Without lenvatinib the tumour
+grows and Tg rises (placebo). The pools are dimensionless (1 at the
+baseline); the model gives no absolute volume or Tg concentration.</p>
+        <p>The content of this model has been carefully created in a manual research effort.</p>
+        <h2>Terms of use</h2>
+        <p>Copyright © 2026 <a href="https://livermetabolism.com" title="Matthias König" target="_blank">Matthias König</a>.</p>
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+          <img alt="Creative Commons License" style="border-width:0" src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png"/>
+        </a>
+        <br/>This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+<p>Redistribution and use of any part of this model, with or without modification, are permitted provided
+that the following conditions are met:</p>
+        <ul>
+          <li>Redistributions of this SBML file must retain the above copyright notice, this list of conditions and the following disclaimer.</li>
+          <li>Redistributions in a different form must reproduce the above copyright notice, this list of conditions
+and the following disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+        </ul>
+        <p>This model is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p></body>
+      </notes>
+    <annotation>
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+        <rdf:Description rdf:about="#meta_PD">
+          <dcterms:creator>
+            <rdf:Bag>
+              <rdf:li rdf:parseType="Resource">
+                <vCard4:hasName rdf:parseType="Resource">
+                  <vCard4:family-name>Bedón</vCard4:family-name>
+                  <vCard4:given-name>Shelee</vCard4:given-name>
+                </vCard4:hasName>
+                <vCard4:hasEmail>sheleepab97@zedat.fu-berlin.de</vCard4:hasEmail>
+                <vCard4:organization-name>Freie Universität Berlin</vCard4:organization-name>
+              </rdf:li>
+              <rdf:li rdf:parseType="Resource">
+                <vCard4:hasName rdf:parseType="Resource">
+                  <vCard4:family-name>Myshkina</vCard4:family-name>
+                  <vCard4:given-name>Mariia</vCard4:given-name>
+                </vCard4:hasName>
+                <vCard4:hasEmail>mariia.myshkina@hu-berlin.de</vCard4:hasEmail>
+                <vCard4:organization-name>Humboldt-Universität zu Berlin, Institute for Theoretical Biology</vCard4:organization-name>
+              </rdf:li>
+              <rdf:li rdf:parseType="Resource">
+                <vCard4:hasName rdf:parseType="Resource">
+                  <vCard4:family-name>König</vCard4:family-name>
+                  <vCard4:given-name>Matthias</vCard4:given-name>
+                </vCard4:hasName>
+                <vCard4:hasEmail>matthias.koenig@uni-luebeck.de</vCard4:hasEmail>
+                <vCard4:organization-name>University of Lübeck, Lübeck, Germany; University Hospital Schleswig-Holstein, Campus Lübeck, First Department of Medicine, Lübeck, Germany; Humboldt-Universität zu Berlin, Faculty of Life Sciences, Department of Biology, Institute of Theoretical Biology, Berlin, Germany</vCard4:organization-name>
+              </rdf:li>
+            </rdf:Bag>
+          </dcterms:creator>
+          <dcterms:created rdf:parseType="Resource">
+            <dcterms:W3CDTF>2026-12-12T21:26:37Z</dcterms:W3CDTF>
+          </dcterms:created>
+          <dcterms:modified rdf:parseType="Resource">
+            <dcterms:W3CDTF>2026-12-12T21:26:37Z</dcterms:W3CDTF>
+          </dcterms:modified>
+          <bqbiol:hasTaxon>
+            <rdf:Bag>
+              <rdf:li rdf:resource="https://identifiers.org/taxonomy:9606"/>
+              <rdf:li rdf:resource="https://identifiers.org/snomedct:337915000"/>
+            </rdf:Bag>
+          </bqbiol:hasTaxon>
+          <bqbiol:hasProperty>
+            <rdf:Bag>
+              <rdf:li rdf:resource="https://identifiers.org/mamo:MAMO_0000046"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C95124"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C15299"/>
+              <rdf:li rdf:resource="https://identifiers.org/ncit:C15720"/>
+            </rdf:Bag>
+          </bqbiol:hasProperty>
+        </rdf:Description>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="g_per_mole" name="g/mole">
+        <listOfUnits>
+          <unit kind="gram" exponent="1" scale="0" multiplier="1"/>
+          <unit kind="mole" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="l_per_min" name="l/min">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="m2" name="meter^2">
+        <listOfUnits>
+          <unit kind="metre" exponent="2" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mM" name="mmole/liter">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="0" multiplier="0.001"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mg" name="mg">
+        <listOfUnits>
+          <unit kind="gram" exponent="1" scale="0" multiplier="0.001"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mg_per_s_l" name="mg/s/l">
+        <listOfUnits>
+          <unit kind="gram" exponent="1" scale="0" multiplier="0.001"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="min" name="min">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="0" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="min_per_hr" name="min/hour">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="0" multiplier="60"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="3600"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmole" name="mmole">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="0" multiplier="0.001"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmole_per_min" name="mmole/min">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="0" multiplier="0.001"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmole_per_min_l" name="mmole/min/l">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="0" multiplier="0.001"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="60"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="ng_per_l" name="ng/l">
+        <listOfUnits>
+          <unit kind="gram" exponent="1" scale="0" multiplier="1e-09"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_min" name="1/min">
+        <listOfUnits>
+          <unit kind="second" exponent="-1" scale="0" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_mmole" name="1/mmole">
+        <listOfUnits>
+          <unit kind="mole" exponent="-1" scale="0" multiplier="0.001"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter sboTerm="SBO:0000002" id="Cve_free_lvn" name="lenvatinib free concentration (venous blood)" value="0" units="mM" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The unbound lenvatinib of the venous plasma (<code>Cve_free_lvn</code> of the
+body), read through the port; it drives the inhibition of the
+receptors. It stays at 0 in the model on its own.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="IC50_lvn" name="IC50 lenvatinib" value="4e-06" units="mM" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>One potency for all receptors, the IC50 of VEGFR2 in the kinase
+assay (4 nM, Matsui2008).</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="I_lvn" name="inhibition of the receptor kinases" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="VEGF_ref" name="VEGF reference" value="270" units="ng_per_l" constant="true"/>
+      <parameter sboTerm="SBO:0000002" id="Emax_VEGF" name="relative maximal effect VEGF (magnitude)" value="0.732302434726923" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__Emax_VEGF</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 0.732302 dimensionless |
+| bounds | [0.01, 0.99] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | non_identifiable |
+| 95 % confidence interval | [0.01, 0.99] (open sides at the bounds) |
+| Fisher confidence interval | [0.314743, 1.70383] |
+| distribution of the draws | <code>uniform(0.01, 0.99)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="0.01" distrib:valueUpper="0.99"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.315507869476662" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/uniform"> uniform </csymbol>
+                  <cn> 0.01 </cn>
+                  <cn> 0.99 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kout_VEGF" name="elimination rate constant VEGF" value="0.000481352208722184" units="per_min" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Effective biomarker elimination rate constant calculated from the assumed response half-life.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="VEGF" name="VEGF" value="270" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="VEGF_ratio" name="VEGF ratio" value="1" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The VEGF relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="VEGF_change" name="VEGF change" value="NaN" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="VEGF_relchange" name="VEGF relative change" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Change of the VEGF relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="ANG2_ref" name="ANG2 reference" value="4800" units="ng_per_l" constant="true"/>
+      <parameter sboTerm="SBO:0000002" id="Emax_ANG2" name="relative maximal effect ANG2 (magnitude)" value="0.802811451396302" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__Emax_ANG2</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 0.802811 dimensionless |
+| bounds | [0.01, 0.99] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | non_identifiable_upper |
+| 95 % confidence interval | [0.4925, 0.99] (open sides at the bounds) |
+| Fisher confidence interval | [0.562478, 1.14583] |
+| distribution of the draws | <code>lognormal(-0.2196353978414316, 0.2493028426068401, 0.01, 0.99)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="0.4925004076797" distrib:valueUpper="0.99"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.145724444857006" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 0.219635397841432 </cn>
+                  </apply>
+                  <cn> 0.24930284260684 </cn>
+                  <cn> 0.01 </cn>
+                  <cn> 0.99 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kout_ANG2" name="elimination rate constant ANG2" value="0.000481352208722184" units="per_min" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Effective biomarker elimination rate constant calculated from the assumed response half-life.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="ANG2" name="ANG2" value="4800" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="ANG2_ratio" name="ANG2 ratio" value="1" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The ANG2 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="ANG2_change" name="ANG2 change" value="NaN" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="ANG2_relchange" name="ANG2 relative change" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Change of the ANG2 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF19_ref" name="FGF19 reference" value="250" units="ng_per_l" constant="true"/>
+      <parameter sboTerm="SBO:0000002" id="Emax_FGF19" name="relative maximal effect FGF19 (magnitude)" value="0.893546270673896" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__Emax_FGF19</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 0.893546 dimensionless |
+| bounds | [0.01, 50] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | non_identifiable_lower |
+| 95 % confidence interval | [0.01, 18.9229] (open sides at the bounds) |
+| Fisher confidence interval | [0.015024, 53.1432] |
+| distribution of the draws | <code>lognormal(-0.1125571598545586, 1.557645310488459, 0.01, 50.0)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="0.01" distrib:valueUpper="18.9228757892418"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="1.86259830254984" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 0.112557159854559 </cn>
+                  </apply>
+                  <cn> 1.55764531048846 </cn>
+                  <cn> 0.01 </cn>
+                  <cn> 50 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kout_FGF19" name="elimination rate constant FGF19" value="2.82273647842106e-05" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__kout_FGF19</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 2.82274e-05 1/min |
+| bounds | [2.31049e-06, 0.000481352] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | structural |
+| 95 % confidence interval | [2.31049e-06, 0.000481352] (open sides at the bounds) |
+| Fisher confidence interval | [1.06278e-09, 0.749715] |
+| distribution of the draws | <code>uniform(2.3104906018664845e-06, 0.0004813522087221842)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="2.31049060186648e-06" distrib:valueUpper="0.000481352208722184"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.000146715238345785" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/uniform"> uniform </csymbol>
+                  <cn type="e-notation"> 2.31049060186648 <sep/> -6 </cn>
+                  <cn> 0.000481352208722184 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF19" name="FGF19" value="250" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="FGF19_ratio" name="FGF19 ratio" value="1" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The FGF19 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF19_change" name="FGF19 change" value="NaN" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="FGF19_relchange" name="FGF19 relative change" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Change of the FGF19 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF23_ref" name="FGF23 reference" value="60" units="ng_per_l" constant="true"/>
+      <parameter sboTerm="SBO:0000002" id="Emax_FGF23" name="relative maximal effect FGF23 (magnitude)" value="0.679076409666116" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__Emax_FGF23</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 0.679076 dimensionless |
+| bounds | [0.01, 50] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | non_identifiable_lower |
+| 95 % confidence interval | [0.01, 9.47259] (open sides at the bounds) |
+| Fisher confidence interval | [0.0774138, 5.95688] |
+| distribution of the draws | <code>lognormal(-0.38702162510952753, 1.3446288812439953, 0.01, 50.0)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="0.01" distrib:valueUpper="9.47259179645751"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.752391772573627" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 0.387021625109528 </cn>
+                  </apply>
+                  <cn> 1.344628881244 </cn>
+                  <cn> 0.01 </cn>
+                  <cn> 50 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kout_FGF23" name="elimination rate constant FGF23" value="3.48883125404018e-05" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit PD_20261212_160353__c7ab1">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__kout_FGF23</code> is the result of the fit <code>PD_20261212_160353__c7ab1</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>PD_20261212_160353__c7ab1</code> |
+| record | <code>PD_20261212_160353__c7ab1/</code> |
+| cost | 6.00966 |
+| data points | 32 |
+| value | 3.48883e-05 1/min |
+| bounds | [2.31049e-06, 0.000481352] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | structural |
+| 95 % confidence interval | [2.31049e-06, 0.000481352] (open sides at the bounds) |
+| Fisher confidence interval | [6.82146e-08, 0.0178436] |
+| distribution of the draws | <code>uniform(2.3104906018664845e-06, 0.0004813522087221842)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="2.31049060186648e-06" distrib:valueUpper="0.000481352208722184"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.000111026067232839" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/uniform"> uniform </csymbol>
+                  <cn type="e-notation"> 2.31049060186648 <sep/> -6 </cn>
+                  <cn> 0.000481352208722184 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF23" name="FGF23" value="60" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="FGF23_ratio" name="FGF23 ratio" value="1" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The FGF23 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="FGF23_change" name="FGF23 change" value="NaN" units="ng_per_l" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="FGF23_relchange" name="FGF23 relative change" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Change of the FGF23 relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kg_tumor" name="growth rate constant thyroid tumour" value="1.9958180572443e-06" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit TUMOR_20261212_054625__c7ce7">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__kg_tumor</code> is the result of the fit <code>TUMOR_20261212_054625__c7ce7</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>TUMOR_20261212_054625__c7ce7</code> |
+| record | <code>TUMOR_20261212_054625__c7ce7/</code> |
+| cost | -69.923 |
+| data points | 46 |
+| value | 1.99582e-06 1/min |
+| bounds | [6.94444e-08, 3.47222e-05] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | identifiable |
+| 95 % confidence interval | [1.04803e-06, 2.94178e-06] |
+| Fisher confidence interval | [1.25874e-06, 3.1645e-06] |
+| distribution of the draws | <code>lognormal(-13.12445653791497, 0.26329657939711243, 6.944444444444445e-08, 3.472222222222222e-05)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="1.04802877543944e-06" distrib:valueUpper="2.94177949525783e-06"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="4.69371662761992e-07" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 13.124456537915 </cn>
+                  </apply>
+                  <cn> 0.263296579397112 </cn>
+                  <cn type="e-notation"> 6.94444444444444 <sep/> -8 </cn>
+                  <cn type="e-notation"> 3.47222222222222 <sep/> -5 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kd_tumor" name="maximal kill rate constant sensitive thyroid tumour" value="0.000286510906473574" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit TUMOR_20261212_054625__c7ce7">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__kd_tumor</code> is the result of the fit <code>TUMOR_20261212_054625__c7ce7</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>TUMOR_20261212_054625__c7ce7</code> |
+| record | <code>TUMOR_20261212_054625__c7ce7/</code> |
+| cost | -69.923 |
+| data points | 46 |
+| value | 0.000286511 1/min |
+| bounds | [3.47222e-06, 0.00347222] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | non_identifiable_upper |
+| 95 % confidence interval | [0.000121178, 0.00347222] (open sides at the bounds) |
+| Fisher confidence interval | [9.01514e-05, 0.000910562] |
+| distribution of the draws | <code>lognormal(-8.157733954563454, 0.4390486469570301, 3.4722222222222224e-06, 0.003472222222222222)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="0.000121177579379412" distrib:valueUpper="0.00347222222222222"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.000169027839607267" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 8.15773395456345 </cn>
+                  </apply>
+                  <cn> 0.43904864695703 </cn>
+                  <cn type="e-notation"> 3.47222222222222 <sep/> -6 </cn>
+                  <cn> 0.00347222222222222 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="f_res_tumor" name="resistant fraction of the thyroid tumour at baseline" value="0.353233244593858" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit TUMOR_20261212_054625__c7ce7">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__f_res_tumor</code> is the result of the fit <code>TUMOR_20261212_054625__c7ce7</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>TUMOR_20261212_054625__c7ce7</code> |
+| record | <code>TUMOR_20261212_054625__c7ce7/</code> |
+| cost | -69.923 |
+| data points | 46 |
+| value | 0.353233 dimensionless |
+| bounds | [0.01, 0.9] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | identifiable |
+| 95 % confidence interval | [0.305528, 0.384566] |
+| Fisher confidence interval | [0.323842, 0.385293] |
+| distribution of the draws | <code>lognormal(-1.0406266906900459, 0.05869328466579215, 0.01, 0.9)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="0.305528336121811" distrib:valueUpper="0.384566211519481"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.0156568778054829" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 1.04062669069005 </cn>
+                  </apply>
+                  <cn> 0.0586932846657921 </cn>
+                  <cn> 0.01 </cn>
+                  <cn> 0.9 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="Emax_growth_tumor" name="maximal inhibition of the growth of the resistant thyroid tumour" value="3.34019542124883" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit TUMOR_20261212_054625__c7ce7">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__Emax_growth_tumor</code> is the result of the fit <code>TUMOR_20261212_054625__c7ce7</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>TUMOR_20261212_054625__c7ce7</code> |
+| record | <code>TUMOR_20261212_054625__c7ce7/</code> |
+| cost | -69.923 |
+| data points | 46 |
+| value | 3.3402 dimensionless |
+| bounds | [0.1, 10] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | identifiable |
+| 95 % confidence interval | [2.8333, 4.77701] |
+| Fisher confidence interval | [2.68269, 4.15885] |
+| distribution of the draws | <code>lognormal(1.2060293146329417, 0.13326054835622175, 0.1, 10.0)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="dimensionless" distrib:type="confidenceInterval" distrib:valueLower="2.83330300229552" distrib:valueUpper="4.77701044237755"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="0.37357996904" distrib:units="dimensionless" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <cn> 1.20602931463294 </cn>
+                  <cn> 0.133260548356222 </cn>
+                  <cn> 0.1 </cn>
+                  <cn> 10 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="k_clear_tumor" name="clearance rate constant dead thyroid tumour tissue" value="2.26434506495311e-05" units="per_min" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty name="fit TUMOR_20261212_054625__c7ce7">
+            <notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The value of <code>PD__k_clear_tumor</code> is the result of the fit <code>TUMOR_20261212_054625__c7ce7</code>, its uncertainty is the profile likelihood of the fit.</p>
+                <p>| | |
+|---|---|
+| fit | <code>TUMOR_20261212_054625__c7ce7</code> |
+| record | <code>TUMOR_20261212_054625__c7ce7/</code> |
+| cost | -69.923 |
+| data points | 46 |
+| value | 2.26435e-05 1/min |
+| bounds | [1.31877e-06, 0.000240676] |
+| scale | LOG10 |
+| method | profile likelihood |
+| identifiability | identifiable |
+| 95 % confidence interval | [1.7001e-05, 3.06286e-05] |
+| Fisher confidence interval | [1.78674e-05, 2.86961e-05] |
+| distribution of the draws | <code>lognormal(-10.695639902394555, 0.15017242787044574, 1.3187731745813266e-06, 0.0002406761043610921)</code> |</p>
+              </body>
+            </notes>
+            <distrib:uncertSpan name="95 % confidence interval (profile likelihood)" distrib:units="per_min" distrib:type="confidenceInterval" distrib:valueLower="1.70009696393063e-05" distrib:valueUpper="3.06286388142158e-05"/>
+            <distrib:uncertParameter name="standard error (Fisher information)" distrib:value="2.73679883049148e-06" distrib:units="per_min" distrib:type="standardError"/>
+            <distrib:uncertParameter name="distribution of the draws" distrib:type="distribution">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <apply>
+                  <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/distrib/lognormal"> lognormal </csymbol>
+                  <apply>
+                    <minus/>
+                    <cn> 10.6956399023946 </cn>
+                  </apply>
+                  <cn> 0.150172427870446 </cn>
+                  <cn type="e-notation"> 1.31877317458133 <sep/> -6 </cn>
+                  <cn> 0.000240676104361092 </cn>
+                </apply>
+              </math>
+            </distrib:uncertParameter>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000009" id="kout_Tg" name="elimination rate constant thyroglobulin" value="0.000177730046297422" units="per_min" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fixed: the serum half-life of thyroglobulin of about 65 hr after thyroidectomy (Hocevar1997).</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="Vs_tumor" name="viable sensitive thyroid tumour (relative volume)" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="Vr_tumor" name="viable resistant thyroid tumour (relative volume)" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="D_tumor" name="dead thyroid tumour tissue (relative volume)" value="0" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="V_viable_tumor" name="viable thyroid tumour (relative volume)" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="V_tumor" name="thyroid tumour (relative volume)" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The viable and the dead tumour tissue relative to the volume of the tumour at baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="SLD_ratio" name="sum of target lesion diameters ratio" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The sum of the target lesion diameters (RECIST 1.1) relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="SLD_relchange" name="sum of target lesion diameters relative change" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="SLDv_ratio" name="sum of viable target lesion diameters ratio" value="NaN" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The sum of the diameters of the viable (arterially enhancing) target lesions (mRECIST) relative to its baseline: the viable tumour without the dead tissue, which RECIST 1.1 measures with the whole lesion (<code>SLD_ratio</code>).</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="SLDv_relchange" name="sum of viable target lesion diameters relative change" value="NaN" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000002" id="Tg_ratio" name="thyroglobulin ratio" value="1" units="dimensionless" constant="false">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The serum thyroglobulin relative to its baseline.</p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter sboTerm="SBO:0000002" id="Tg_relchange" name="thyroglobulin relative change" value="NaN" units="dimensionless" constant="false"/>
+    </listOfParameters>
+    <listOfInitialAssignments>
+      <initialAssignment symbol="Vs_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+            <ci> f_res_tumor </ci>
+          </apply>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="Vr_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> f_res_tumor </ci>
+        </math>
+      </initialAssignment>
+    </listOfInitialAssignments>
+    <listOfRules>
+      <assignmentRule variable="I_lvn">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> Cve_free_lvn </ci>
+            <apply>
+              <plus/>
+              <ci> Cve_free_lvn </ci>
+              <ci> IC50_lvn </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="VEGF">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> VEGF_ref </ci>
+            <ci> VEGF_ratio </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="VEGF_change">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> VEGF </ci>
+            <ci> VEGF_ref </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="VEGF_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> VEGF_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="ANG2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> ANG2_ref </ci>
+            <ci> ANG2_ratio </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="ANG2_change">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> ANG2 </ci>
+            <ci> ANG2_ref </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="ANG2_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> ANG2_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF19">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> FGF19_ref </ci>
+            <ci> FGF19_ratio </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF19_change">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> FGF19 </ci>
+            <ci> FGF19_ref </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF19_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> FGF19_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF23">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> FGF23_ref </ci>
+            <ci> FGF23_ratio </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF23_change">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> FGF23 </ci>
+            <ci> FGF23_ref </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="FGF23_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> FGF23_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="V_viable_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> Vs_tumor </ci>
+            <ci> Vr_tumor </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="V_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> V_viable_tumor </ci>
+            <ci> D_tumor </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="SLD_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <power/>
+            <ci> V_tumor </ci>
+            <cn type="rational"> 1 <sep/> 3 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="SLD_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> SLD_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="SLDv_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <power/>
+            <ci> V_viable_tumor </ci>
+            <cn type="rational"> 1 <sep/> 3 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="SLDv_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> SLDv_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Tg_relchange">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <minus/>
+            <ci> Tg_ratio </ci>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="VEGF_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <ci> kout_VEGF </ci>
+            <apply>
+              <minus/>
+              <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                  <apply>
+                    <times/>
+                    <ci> Emax_VEGF </ci>
+                    <ci> I_lvn </ci>
+                  </apply>
+                </apply>
+                <ci> VEGF_ratio </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ANG2_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <ci> kout_ANG2 </ci>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> Emax_ANG2 </ci>
+                  <ci> I_lvn </ci>
+                </apply>
+              </apply>
+              <ci> ANG2_ratio </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="FGF19_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <ci> kout_FGF19 </ci>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> Emax_FGF19 </ci>
+                  <ci> I_lvn </ci>
+                </apply>
+              </apply>
+              <ci> FGF19_ratio </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="FGF23_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <ci> kout_FGF23 </ci>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> Emax_FGF23 </ci>
+                  <ci> I_lvn </ci>
+                </apply>
+              </apply>
+              <ci> FGF23_ratio </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Vs_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kg_tumor </ci>
+              <ci> Vs_tumor </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kd_tumor </ci>
+              <ci> I_lvn </ci>
+              <ci> Vs_tumor </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Vr_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <ci> kg_tumor </ci>
+            <apply>
+              <minus/>
+              <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <ci> Emax_growth_tumor </ci>
+                <ci> I_lvn </ci>
+              </apply>
+            </apply>
+            <ci> Vr_tumor </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D_tumor">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kd_tumor </ci>
+              <ci> I_lvn </ci>
+              <ci> Vs_tumor </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> k_clear_tumor </ci>
+              <ci> D_tumor </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Tg_ratio">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kout_Tg </ci>
+            <apply>
+              <minus/>
+              <ci> V_viable_tumor </ci>
+              <ci> Tg_ratio </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port metaid="Cve_free_lvn_port" sboTerm="SBO:0000599" id="Cve_free_lvn_port" name="Port of Cve_free_lvn" comp:idRef="Cve_free_lvn"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

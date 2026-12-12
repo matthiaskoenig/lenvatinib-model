@@ -1,0 +1,14 @@
+study	name	time	time_end	time_unit	interval	doses	route	application	measurement_type	form	substance	value	unit	comments
+Backes2021	LVN	0.0	NA	day	NA	NA	oral	single dose	qualitative dosing	capsule	lenvatinib	NA	NA	NA
+Backes2021	LVN8	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	8.0	mg	NA
+Backes2021	LVN8M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	8.0	mg	NA
+Backes2021	LVN12	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	12.0	mg	NA
+Backes2021	LVN12M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	12.0	mg	NA
+Backes2021	LVN16	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	16.0	mg	NA
+Backes2021	LVN16M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	16.0	mg	NA
+Backes2021	LVN20	0.0	NA	day	NA	NA	oral	single dose	dosing	capsule	lenvatinib	20.0	mg	NA
+Backes2021	LVN20M	0.0	NA	day	1.0	28	oral	multiple dose	dosing	capsule	lenvatinib	20.0	mg	NA
+Backes2021	LVNM	0.0	NA	day	1.0	28	oral	multiple dose	qualitative dosing	capsule	lenvatinib	NA	NA	NA
+Backes2021	PTX80_D1	-1.0	0.0	hr	NA	NA	iv	constant infusion	dosing	solution	paclitaxel	80.0	mg/m^2	NA
+Backes2021	PTX80_D8	167.0	168.0	hr	NA	NA	iv	constant infusion	dosing	solution	paclitaxel	80.0	mg/m^2	NA
+Backes2021	PTX80_D15	335.0	336.0	hr	NA	NA	iv	constant infusion	dosing	solution	paclitaxel	80.0	mg/m^2	NA

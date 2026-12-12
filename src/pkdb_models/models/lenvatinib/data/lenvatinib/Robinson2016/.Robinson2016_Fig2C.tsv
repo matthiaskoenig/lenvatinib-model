@@ -1,0 +1,15 @@
+study	group	individual	count	intervention	measurement_type	calculation_type	choice	substance	tissue	method	label	time	time_unit	value	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	0.0	week	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	percent	baseline, 0 by definition; drawn on the categorical tick Baseline, one category before week 2
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	2.0	week	NA	NA	-61.03	117.33735598265369	7.263	NA	NA	NA	NA	NA	NA	percent	week 2 = cycle 1 day 15 (14 d); drawn on the categorical tick 2, one category before week 8
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	8.0	week	NA	NA	-74.3	74.46067378824878	4.609	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	16.0	week	NA	NA	-87.15	74.46067378824878	4.609	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	24.0	week	NA	NA	-87.99	87.99897811338492	5.447	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	32.0	week	NA	NA	-87.01	76.72244300724526	4.749	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	40.0	week	NA	NA	-86.03	110.56820382008563	6.844	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	48.0	week	NA	NA	-84.36	142.1521954139295	8.799	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	56.0	week	NA	NA	-88.97	167.0478123173123	10.34	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	64.0	week	NA	NA	-86.59	507.6056347204983	31.42	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	72.0	week	NA	NA	-83.94	230.21579550500002	14.25	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	80.0	week	NA	NA	-82.4	309.05460828144913	19.13	NA	NA	NA	NA	NA	NA	percent	NA
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	88.0	week	NA	NA	-92.32	487.4112666937439	30.17	NA	NA	NA	NA	NA	NA	percent	the text gives a median decrease of 92.3 percent at 88 weeks
+Robinson2016	LVN	NA	261	LVN24	concentration change	sample mean	NA	thyroglobulin	serum	ECLIA	LVN_Tg_change	96.0	week	NA	NA	-91.2	NA	NA	NA	NA	NA	NA	NA	NA	percent	no SE bar drawn

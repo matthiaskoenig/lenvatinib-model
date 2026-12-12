@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKParametersExperiment | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>PKParametersExperiment</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>2</b></span>
+<span class="badge">datasets <b>0</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      <tr><td class="mono">model_female</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml">lenvatinib_body_female_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <p class="empty">The experiment has no datasets.</p>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">pk_parameters</span>
+      <span class="exp">
+<a href="PKParametersExperiment_pk_parameters.svg">svg</a><a href="PKParametersExperiment_pk_parameters.json">spec</a>      </span>
+    </header>
+    <figure data-figure="pk_parameters" data-figure-spec-src="PKParametersExperiment_pk_parameters.spec.js">
+  <img loading="lazy" src="PKParametersExperiment_pk_parameters.svg" alt="pk_parameters" width="1080" height="1800">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/misc/pk_parameters.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/misc/pk_parameters.py">pk_parameters.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;The reported pharmacokinetic parameters of the studies against the model.
+
+Every study of the model reports the pharmacokinetic parameters of its arms in
+a table (`Tab*` of `data/`), which the experiments of the studies do not use:
+they compare the concentration profiles. This experiment simulates the single
+oral dose of every reported arm and compares the parameters of the
+non-compartmental analysis of the simulation (`lenvatinib_pk.nca_single_dose`)
+with the reported ones, one panel per parameter, observed against predicted
+with the line of identity and the band of a factor of two.
+
+The arms are the single doses of the tables, with the dose and the body weight
+of the experiment of their study, so the protocols stay in one place.
+
+Three studies report the parameters of the unbound lenvatinib next to the ones
+of the total (Shumaker2014a, Shumaker2015 and PMDA2015). The curation marks
+them: the measurement types `clearance_unbound` and `vd_unbound`, and for the
+parameters without an unbound type a comment which starts with &#34;unbound&#34;
+(`is_unbound`). The unbound parameters are compared with the unbound
+concentration of the model (`Carm_free_lvn`, or `Carm_free_uc_lvn` for the
+centrifugal filtration of Shumaker2015 and PMDA2015,
+`CENTRIFUGAL_FILTRATION`).
+
+The excretion of unchanged lenvatinib into the urine is compared as the
+fraction of the dose (`recovery`, in the window of the table, else over the
+whole simulated excretion) and the renal clearance (`clearance_renal`, the
+amount in the urine over the area of the plasma concentration, both to the
+end of the simulation): Dubbelman2015, Hong2015a, Shumaker2015 and PMDA2015,
+the hepatic and the renal impairment included (`URINE_PARAMETERS`).
+
+The accumulation indices of Kitano2022 and Nakamichi2015 (the ratio of the
+exposure of the day 15 to the one of the day 1 of daily doses) are the
+reported parameters of a multiple dose which one profile gives, and are
+compared with the ratios of a simulation of the 15 doses (`ACCUMULATIONS`).
+
+What the analysis of a single profile cannot give is left out and stays open
+(TODO.md): the other parameters of the steady state (`cmin`, `cthrough`,
+`multiple_dosing_cmax`), the absorption lag of the analyses of
+the publications, the parameters in whole blood of Dubbelman2015 (the model
+has the plasma) and the subgroups which the model does not distinguish (the
+transporter genotypes of Li2020a).
+&#34;&#34;&#34;
+
+import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import ClassVar, override
+
+import numpy as np
+from pkpdsim.pbpk import Sex
+from sbmlsim import Q
+from sbmlsim.data import Data
+from sbmlsim.experiment.sids import to_sid
+from sbmlsim.plot.chart import Chart, ChartAxis
+from sbmlsim.result import ScanResult
+from sbmlsim.simulation import Change, Simulation
+from sbmlsim.units import Quantity
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments.base_experiment import (
+    IQR_PER_SD,
+    LenvatinibSimulationExperiment,
+    sd_from_range,
+    sd_from_se,
+)
+from pkdb_models.models.lenvatinib.experiments.studies import (
+    PMDA2015,
+    Backes2021,
+    Dubbelman2015,
+    Hong2015a,
+    Ikeda2016,
+    Kitano2022,
+    Li2020a,
+    Nakamichi2015,
+    Shao2024,
+    Shumaker2014a,
+    Shumaker2015,
+    Shumaker2015a,
+    Yamada2011,
+)
+from pkdb_models.models.lenvatinib.lenvatinib_pk import nca_single_dose
+
+#: the analysed profiles: the total and the unbound lenvatinib in plasma
+CONCENTRATIONS: Mapping[bool, str] = {False: &#34;Carm_lvn&#34;, True: &#34;Carm_free_lvn&#34;}
+#: the studies whose unbound lenvatinib is the centrifugal filtration, which
+#: measures about three times the unbound lenvatinib of the equilibrium
+#: dialysis (`Carm_free_uc_lvn`, `f_fu_uc_lvn` of `models/definition.py`)
+CENTRIFUGAL_FILTRATION: frozenset[str] = frozenset({&#34;Shumaker2015&#34;, &#34;PMDA2015&#34;})
+
+
+def observable(study: str, free: bool) -&gt; str:
+    &#34;&#34;&#34;Get the observable of the total or the unbound lenvatinib of a study.&#34;&#34;&#34;
+    if free and study in CENTRIFUGAL_FILTRATION:
+        return &#34;Carm_free_uc_lvn&#34;
+    return CONCENTRATIONS[free]
+
+
+#: the measurement types of the unbound parameters -&gt; the parameter whose
+#: unbound value they are
+UNBOUND_TYPES: Mapping[str, str] = {
+    &#34;clearance_unbound&#34;: &#34;oral clearance&#34;,
+    &#34;vd_unbound&#34;: &#34;vd&#34;,
+}
+
+#: the parameters of the excretion of unchanged lenvatinib into the urine,
+#: which the amount in the urine of the simulation gives, not the analysis of
+#: the plasma profile
+URINE_PARAMETERS: frozenset[str] = frozenset({&#34;recovery&#34;, &#34;clearance_renal&#34;})
+
+
+#: the interquartile range of a median in the comment of a row
+#: (&#34;interquartile range 484.7-635.8&#34;)
+QUARTILES = re.compile(r&#34;interquartile range (-?[\d.]+)\s*-\s*(-?[\d.]+)&#34;)
+
+
+def is_unbound(row: Mapping[str, object]) -&gt; bool:
+    &#34;&#34;&#34;Whether a row of a table is a parameter of the unbound lenvatinib.
+
+    The unbound measurement types (`UNBOUND_TYPES`), else a comment which
+    starts with &#34;unbound&#34; (`cmax`, `auc_end` and the others have no unbound
+    type in the vocabulary of PK-DB).
+    &#34;&#34;&#34;
+    if str(row.get(&#34;measurement_type&#34;)) in UNBOUND_TYPES:
+        return True
+    comment = row.get(&#34;comments&#34;)
+    return isinstance(comment, str) and comment.lower().startswith(&#34;unbound&#34;)
+
+
+#: the end of the simulated profile [hr]: long against the terminal half-life
+#: of 22 to 35 hr, so that the extrapolated part of `auc_inf` stays small
+END = 336.0
+
+#: the reported parameters of the tables -&gt; the parameter of the analysis
+#: (`pkpdutils.NCAResult`, the title of a parameter of `URINE_PARAMETERS`)
+#: and the unit the comparison uses
+PARAMETERS: Mapping[str, tuple[str, str]] = {
+    &#34;cmax&#34;: (&#34;cmax&#34;, &#34;ng/ml&#34;),
+    &#34;tmax&#34;: (&#34;tmax&#34;, &#34;hr&#34;),
+    &#34;auc_end&#34;: (&#34;auc_last&#34;, &#34;ng*hr/ml&#34;),
+    &#34;auc_inf&#34;: (&#34;auc_inf_obs&#34;, &#34;ng*hr/ml&#34;),
+    &#34;thalf&#34;: (&#34;thalf&#34;, &#34;hr&#34;),
+    &#34;oral clearance&#34;: (&#34;cl_f&#34;, &#34;l/hr&#34;),
+    &#34;clearance&#34;: (&#34;cl_f&#34;, &#34;l/hr&#34;),
+    &#34;vd&#34;: (&#34;vz_f&#34;, &#34;l&#34;),
+    &#34;recovery&#34;: (&#34;unchanged in urine&#34;, &#34;percent&#34;),
+    &#34;clearance_renal&#34;: (&#34;renal clearance&#34;, &#34;l/hr&#34;),
+}
+
+#: the colors of the studies, none purple, pink or navy: the colors of the
+#: scan of the dose
+COLORS: Mapping[str, str] = {
+    &#34;Backes2021&#34;: &#34;tab:blue&#34;,
+    &#34;Dubbelman2015&#34;: &#34;tab:orange&#34;,
+    &#34;Hong2015a&#34;: &#34;tab:green&#34;,
+    &#34;Ikeda2016&#34;: &#34;tab:red&#34;,
+    &#34;Kitano2022&#34;: &#34;#e6ab02&#34;,
+    &#34;Li2020a&#34;: &#34;tab:brown&#34;,
+    &#34;Nakamichi2015&#34;: &#34;#1b9e77&#34;,
+    &#34;PMDA2015&#34;: &#34;#8c6d31&#34;,
+    &#34;Shao2024&#34;: &#34;tab:olive&#34;,
+    &#34;Shumaker2014a&#34;: &#34;tab:cyan&#34;,
+    &#34;Shumaker2015&#34;: &#34;tab:gray&#34;,
+    &#34;Shumaker2015a&#34;: &#34;#a6761d&#34;,
+    &#34;Yamada2011&#34;: &#34;black&#34;,
+}
+
+
+@dataclass(frozen=True)
+class Arm:
+    &#34;&#34;&#34;A reported arm of a study: its protocol and the rows of its parameters.
+
+    Attributes:
+        sid: the key of the simulation of the arm.
+        study: the study of the arm, the folder of its data.
+        sources: the tables of the reported parameters, e.g. `(&#34;Tab3&#34;,)`.
+        dose: the single oral dose [mg].
+        bodyweight: the body weight of the subjects [kg].
+        rows: the values which select the rows of the arm in the table, by
+            column (`group`, `individual`, `intervention`).
+        sex: the build the arm runs on, the sex of the majority of its
+            subjects.
+        fed: the fed state of the library.
+        cyp3a4: the activity of hepatic CYP3A4 with a perpetrator
+            (`cyp3a4_interaction` of the base experiment).
+        cirrhosis: the severity of the cirrhosis (`cirrhosis_map`).
+        solution: the oral solution instead of the capsule.
+        renal: the renal function (`f_renal_function`), 1 for normal.
+        height: the height of the subjects [cm], `None` for the one of the
+            build.
+    &#34;&#34;&#34;
+
+    sid: str
+    study: str
+    sources: tuple[str, ...]
+    dose: float
+    bodyweight: float
+    rows: Mapping[str, str] = field(default_factory=dict)
+    sex: Sex = Sex.MALE
+    fed: bool = False
+    cyp3a4: float = 1.0
+    cirrhosis: float = 0.0
+    solution: bool = False
+    renal: float = 1.0
+    height: float | None = None
+
+
+_INTERACTION = LenvatinibSimulationExperiment.cyp3a4_interaction
+
+#: the build of the genotypes of Li2020a: its CT+TT group is mostly women
+#: (`simulation_sexes` of the experiment of the study)
+_LI_SEX: Mapping[str, Sex] = {&#34;CC&#34;: Sex.MALE, &#34;CT+TT&#34;: Sex.FEMALE}
+
+ARMS: Sequence[Arm] = (
+    # Backes2021: lenvatinib with paclitaxel 80 mg/m2 on day 1, the women of
+    # the female build; paclitaxel does not change the exposure of lenvatinib
+    *(
+        Arm(
+            sid=to_sid(f&#34;Backes2021_{dose:g}&#34;),
+            study=&#34;Backes2021&#34;,
+            sources=(&#34;TabS1&#34;,),
+            dose=dose,
+            bodyweight=Backes2021.bodyweight,
+            rows={&#34;intervention&#34;: f&#34;LVN{dose:g},PTX80_D1&#34;},
+            sex=Sex.FEMALE,
+        )
+        for dose in (Backes2021.doses[group] for group in (&#34;LVN_8_D1&#34;, &#34;LVN_12_D1&#34;))
+    ),
+    *(
+        Arm(
+            sid=to_sid(f&#34;Backes2021_{dose:g}&#34;),
+            study=&#34;Backes2021&#34;,
+            sources=(&#34;TabS1&#34;,),
+            dose=dose,
+            bodyweight=Backes2021.bodyweight,
+            rows={&#34;intervention&#34;: f&#34;LVN{dose:g},PTX80_D1&#34;},
+            sex=Sex.FEMALE,
+        )
+        for dose in (Backes2021.doses[group] for group in (&#34;LVN_16_D1&#34;, &#34;LVN_20_D1&#34;))
+    ),
+    # Dubbelman2015: the oral solution of 24 mg [14C]-lenvatinib
+    Arm(
+        sid=to_sid(&#34;Dubbelman2015&#34;),
+        study=&#34;Dubbelman2015&#34;,
+        sources=(&#34;Tab1&#34;, &#34;Tab2&#34;),
+        dose=Dubbelman2015.dose,
+        bodyweight=Dubbelman2015.bodyweight,
+        height=Dubbelman2015.bodyheight,
+        rows={&#34;intervention&#34;: &#34;LVN24_TRA&#34;},
+        solution=True,
+    ),
+    # Hong2015a: the first dose of the schedules of the phase I study; the
+    # doses 3.2 and 5 mg are reported in Tab3 alone, the experiment of the
+    # study draws the profiles of 8, 10 and 12 mg
+    *(
+        Arm(
+            sid=to_sid(f&#34;Hong2015a_{label}&#34;),
+            study=&#34;Hong2015a&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=dose,
+            bodyweight=Hong2015a.bodyweight,
+            rows={&#34;intervention&#34;: f&#34;LVN{label}&#34;},
+        )
+        for label, dose in ((&#34;3.2&#34;, 3.2), (&#34;5&#34;, 5.0), (&#34;8&#34;, 8.0), (&#34;12&#34;, 12.0))
+    ),
+    Arm(
+        sid=to_sid(&#34;Hong2015a_10&#34;),
+        study=&#34;Hong2015a&#34;,
+        sources=(&#34;Tab3&#34;,),
+        dose=Hong2015a.doses[&#34;LVN10_melanoma_single&#34;],
+        bodyweight=Hong2015a.bodyweight,
+        rows={&#34;intervention&#34;: &#34;LVN10&#34;},
+    ),
+    # Ikeda2016: the first dose of the HCC patients of Child-Pugh class A and B
+    # and of the patients with solid tumors
+    *(
+        Arm(
+            sid=to_sid(f&#34;Ikeda2016_{population}_{dose:g}&#34;),
+            study=&#34;Ikeda2016&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=dose,
+            bodyweight=Ikeda2016.bodyweight,
+            rows={&#34;group&#34;: population, &#34;intervention&#34;: f&#34;LVN{dose:g}&#34;},
+            cirrhosis=Ikeda2016.hepatic_impairment[population],
+        )
+        for population, dose in (
+            (&#34;CPA&#34;, 12.0),
+            (&#34;CPA&#34;, 16.0),
+            (&#34;CPB&#34;, 8.0),
+            (&#34;CPB&#34;, 12.0),
+            (&#34;TUMOR&#34;, 12.0),
+            (&#34;TUMOR&#34;, 25.0),
+        )
+    ),
+    # Kitano2022: the first dose of 20 mg with pembrolizumab 200 mg
+    Arm(
+        sid=to_sid(&#34;Kitano2022&#34;),
+        study=&#34;Kitano2022&#34;,
+        sources=(&#34;TabS5&#34;,),
+        dose=Kitano2022.doses[&#34;LVN20_D1&#34;],
+        bodyweight=Kitano2022.bodyweight,
+        rows={&#34;intervention&#34;: &#34;LVN20,PZB200&#34;},
+    ),
+    # Li2020a: the ABCB1 1236 C/T genotypes, whose CT+TT group is mostly women
+    # (the model has no transporter genotype: the groups differ by the build
+    # and the body weight alone)
+    *(
+        Arm(
+            sid=to_sid(f&#34;Li2020a_{genotype}&#34;),
+            study=&#34;Li2020a&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=Li2020a.dose[genotype],
+            bodyweight=Li2020a.bodyweight[genotype],
+            height=Li2020a.bodyheight[genotype],
+            rows={&#34;group&#34;: genotype},
+            sex=_LI_SEX[genotype],
+        )
+        for genotype in (&#34;CC&#34;, &#34;CT+TT&#34;)
+    ),
+    # Li2020a: the fasted and the fed arms of the genotypes (Tab4)
+    *(
+        Arm(
+            sid=to_sid(f&#34;Li2020a_{state}_{genotype}&#34;),
+            study=&#34;Li2020a&#34;,
+            sources=(&#34;Tab4&#34;,),
+            dose=Li2020a.dose[genotype],
+            bodyweight=Li2020a.bodyweight[genotype],
+            height=Li2020a.bodyheight[genotype],
+            rows={&#34;group&#34;: f&#34;{state}_{genotype}&#34;},
+            sex=_LI_SEX[genotype],
+            fed=state == &#34;fed&#34;,
+        )
+        for state in (&#34;fasted&#34;, &#34;fed&#34;)
+        for genotype in (&#34;CC&#34;, &#34;CT+TT&#34;)
+    ),
+    # Nakamichi2015: the first dose of the Japanese patients, mostly women
+    *(
+        Arm(
+            sid=to_sid(f&#34;Nakamichi2015_{dose:g}&#34;),
+            study=&#34;Nakamichi2015&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=dose,
+            bodyweight=Nakamichi2015.bodyweights[f&#34;LVN_{dose:g}_D1&#34;],
+            rows={&#34;group&#34;: f&#34;LVN_{dose:g}_D1&#34;},
+            sex=Sex.FEMALE,
+        )
+        for dose in (20.0, 24.0)
+    ),
+    # PMDA2015: the thorough QT study, 32 mg in healthy adults
+    Arm(
+        sid=to_sid(&#34;PMDA2015_qt&#34;),
+        study=&#34;PMDA2015&#34;,
+        sources=(&#34;Tab14-3&#34;,),
+        dose=float(PMDA2015.qt_dose),
+        bodyweight=PMDA2015.qt_bodyweight,
+        height=PMDA2015.qt_height,
+        rows={&#34;group&#34;: PMDA2015.qt},
+    ),
+    # PMDA2015: the renal impairment study, 24 mg in every group; its severe
+    # group is mostly women
+    *(
+        Arm(
+            sid=to_sid(f&#34;PMDA2015_{group}&#34;),
+            study=&#34;PMDA2015&#34;,
+            sources=(&#34;Tab13-3&#34;, &#34;Tab13-5&#34;, &#34;Tab13-8&#34;),
+            dose=float(PMDA2015.dose),
+            bodyweight=PMDA2015.bodyweights[group],
+            height=PMDA2015.heights[group],
+            rows={&#34;group&#34;: group},
+            sex=PMDA2015.sex_of(group),
+            renal=float(
+                PMDA2015.renal_function(
+                    PMDA2015.creatinine_clearances[group],
+                    bw=PMDA2015.bodyweights[group],
+                    height=PMDA2015.heights[group],
+                    simulation=group,
+                ).magnitude
+            ),
+        )
+        for group in PMDA2015.groups
+    ),
+    # Shao2024: the bioequivalence study of 4 mg fasted and fed; the model has
+    # one formulation, so the reference and the test formulation of a state are
+    # compared with the same simulation
+    *(
+        Arm(
+            sid=to_sid(f&#34;Shao2024_{state}_{formulation}&#34;),
+            study=&#34;Shao2024&#34;,
+            sources=(&#34;Tab1&#34;,),
+            dose=4.0,
+            bodyweight=Shao2024.bodyweight[state],
+            rows={&#34;group&#34;: state, &#34;intervention&#34;: formulation},
+            fed=state == &#34;fed&#34;,
+        )
+        for state in (&#34;fasted&#34;, &#34;fed&#34;)
+        for formulation in (&#34;REF&#34;, &#34;TEST&#34;)
+    ),
+    # Shumaker2014a: 24 mg alone, with a single dose of rifampicin (no
+    # induction of CYP3A4) and after 14 days of rifampicin (induction)
+    *(
+        Arm(
+            sid=to_sid(f&#34;Shumaker2014a_{group}&#34;),
+            study=&#34;Shumaker2014a&#34;,
+            sources=(&#34;Tab2&#34;,),
+            dose=Shumaker2014a.dose[group],
+            bodyweight=Shumaker2014a.bodyweight,
+            rows={&#34;group&#34;: group},
+            cyp3a4=activity,
+        )
+        for group, activity in (
+            (&#34;alone&#34;, _INTERACTION[&#34;none&#34;]),
+            (&#34;single&#34;, _INTERACTION[&#34;rifampicin single&#34;]),
+            (&#34;multi&#34;, _INTERACTION[&#34;rifampicin multiple&#34;]),
+        )
+    ),
+    # Shumaker2015: the hepatic impairment study, 10 mg and 5 mg in the severe
+    # group
+    *(
+        Arm(
+            sid=to_sid(f&#34;Shumaker2015_{group}&#34;),
+            study=&#34;Shumaker2015&#34;,
+            sources=(&#34;Tab2&#34;, &#34;Tab3&#34;),
+            dose=Shumaker2015.dose[group],
+            bodyweight=Shumaker2015.bodyweights[group],
+            rows={&#34;group&#34;: group},
+            cirrhosis=Shumaker2015.hepatic_impairment[group],
+        )
+        for group in (&#34;normal&#34;, &#34;mild&#34;, &#34;moderate&#34;, &#34;severe&#34;)
+    ),
+    # Shumaker2015a: 5 mg with placebo and with ketoconazole 400 mg
+    *(
+        Arm(
+            sid=to_sid(f&#34;Shumaker2015a_{group}&#34;),
+            study=&#34;Shumaker2015a&#34;,
+            sources=(&#34;Tab1&#34;,),
+            dose=Shumaker2015a.dose[group],
+            bodyweight=Shumaker2015a.bodyweight,
+            rows={&#34;intervention&#34;: intervention},
+            cyp3a4=Shumaker2015a.cyp3a4_activities[group],
+        )
+        for group, intervention in (
+            (&#34;LVN5&#34;, &#34;LVN5&#34;),
+            (&#34;KTZ400_LVN5&#34;, &#34;KTZ400,LVN5&#34;),
+        )
+    ),
+    # Yamada2011: the first dose of the dose escalation, mostly women
+    *(
+        Arm(
+            sid=to_sid(f&#34;Yamada2011_{group}&#34;),
+            study=&#34;Yamada2011&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=Yamada2011.doses[group],
+            bodyweight=Yamada2011.bodyweight,
+            rows={&#34;intervention&#34;: group},
+            sex=Sex.FEMALE,
+        )
+        for group in Yamada2011.groups
+    ),
+)
+&#34;&#34;&#34;The reported arms of the studies, a single oral dose each.&#34;&#34;&#34;
+
+#: the arms of the accumulation indices, whose tables report the ratio of the
+#: day 15 to the day 1 of daily doses: Kitano2022, 20 mg with pembrolizumab
+#: 200 mg, and Nakamichi2015, 20 and 24 mg (women)
+ACCUMULATIONS: Sequence[Arm] = (
+    Arm(
+        sid=to_sid(&#34;Kitano2022_D15&#34;),
+        study=&#34;Kitano2022&#34;,
+        sources=(&#34;TabS5&#34;,),
+        dose=Kitano2022.doses[&#34;LVN20M_D15&#34;],
+        bodyweight=Kitano2022.bodyweight,
+        rows={&#34;intervention&#34;: &#34;LVN20M,PZB200&#34;},
+    ),
+    *(
+        Arm(
+            sid=to_sid(f&#34;Nakamichi2015_{dose:g}_D15&#34;),
+            study=&#34;Nakamichi2015&#34;,
+            sources=(&#34;Tab3&#34;,),
+            dose=dose,
+            bodyweight=Nakamichi2015.bodyweights[f&#34;LVN_{dose:g}_D15&#34;],
+            rows={&#34;group&#34;: f&#34;LVN_{dose:g}_D15&#34;},
+            sex=Sex.FEMALE,
+        )
+        for dose in (20.0, 24.0)
+    ),
+)
+
+#: the days of the treatment of `ACCUMULATIONS` and the interval of its doses
+ACCUMULATION_DAYS = 15
+INTERVAL = 24.0
+
+#: the reported accumulation indices -&gt; the parameter of the interval whose
+#: ratio they are
+INDICES: Mapping[str, str] = {
+    &#34;auc_end (ratio)&#34;: &#34;auc&#34;,
+    &#34;cmax (ratio)&#34;: &#34;cmax&#34;,
+}
+
+#: the title and the unit of the panel of every reported parameter; the
+#: indices are a ratio and have no unit
+TITLES: Mapping[str, tuple[str, str]] = {
+    **PARAMETERS,
+    &#34;auc_end (ratio)&#34;: (&#34;accumulation index of the area (day 15 / day 1)&#34;, &#34;&#34;),
+    &#34;cmax (ratio)&#34;: (&#34;accumulation index of cmax (day 15 / day 1)&#34;, &#34;&#34;),
+}
+
+#: the fonts of the charts, the defaults of matplotlib
+FONTS: Mapping[str, float | str] = {
+    &#34;plot_title&#34;: 12,
+    &#34;title_weight&#34;: &#34;normal&#34;,
+    &#34;label&#34;: 10,
+    &#34;tick&#34;: 10,
+    &#34;legend&#34;: 9,
+}
+
+
+@dataclass(frozen=True)
+class Reported:
+    &#34;&#34;&#34;A reported parameter of an arm.
+
+    Attributes:
+        parameter: the reported parameter, a key of `PARAMETERS`.
+        until: the window of an area, e.g. `24 hr`, `None` for the parameters
+            of the whole profile.
+        value: the reported value.
+        unit: the unit of the value.
+        free: the parameter of the unbound lenvatinib.
+        low: the lower end of the error bar of the value in its unit, `NaN`
+            for none (see `spread`).
+        high: the upper end of the error bar, likewise.
+        count: the number of subjects of the value, `NaN` where the table
+            has none.
+    &#34;&#34;&#34;
+
+    parameter: str
+    until: str | None
+    value: float
+    unit: str
+    free: bool
+    low: float = np.nan
+    high: float = np.nan
+    count: float = np.nan
+
+
+def spread(row: Mapping[str, object]) -&gt; tuple[float, float]:
+    &#34;&#34;&#34;Get the error bar of the central value of a row of a table: its SD.
+
+    Every error bar is the SD of the subjects: of the arithmetic mean the
+    reported SD, else the standard error times the root of the number of
+    subjects (`sd_from_se`); of the geometric mean the geometric SD (a
+    factor, or the coefficient of variation `gcv` it is computed from); of
+    the median the SD estimated from its range (`sd_from_range`), else from
+    its interquartile range from the comment of the row (`QUARTILES`, the
+    interquartile range of a normal distribution is 1.349 SDs).
+
+    Args:
+        row: a row of a table of the reported parameters.
+
+    Returns:
+        The lower and the upper end of the error bar, `NaN` for a statistic
+        without its spread.
+    &#34;&#34;&#34;
+
+    def number(column: str) -&gt; float:
+        value = row.get(column, np.nan)
+        try:
+            return float(value)  # ty: ignore[invalid-argument-type]
+        except TypeError, ValueError:
+            return np.nan
+
+    mean, gmean, median = number(&#34;mean&#34;), number(&#34;gmean&#34;), number(&#34;median&#34;)
+    count = number(&#34;count&#34;)
+    if np.isfinite(mean):
+        sd = number(&#34;sd&#34;)
+        if not np.isfinite(sd):
+            sd = float(sd_from_se(number(&#34;se&#34;), count))
+        if not np.isfinite(sd):
+            sd = float(sd_from_range(number(&#34;min&#34;), number(&#34;max&#34;), count))
+        return mean - sd, mean + sd
+    if np.isfinite(gmean):
+        gsd = number(&#34;gsd&#34;)
+        if not np.isfinite(gsd) and np.isfinite(gcv := number(&#34;gcv&#34;)):
+            gsd = float(np.exp(np.sqrt(np.log(gcv**2 + 1))))
+        return gmean / gsd, gmean * gsd
+    if np.isfinite(median):
+        sd = float(sd_from_range(number(&#34;min&#34;), number(&#34;max&#34;), count))
+        # a median with its interquartile range, which the curation writes
+        # into the comment (Li2020a)
+        comment = row.get(&#34;comments&#34;)
+        if (
+            not np.isfinite(sd)
+            and isinstance(comment, str)
+            and (match := QUARTILES.search(comment))
+        ):
+            sd = (float(match.group(2)) - float(match.group(1))) / IQR_PER_SD
+        return median - sd, median + sd
+    return np.nan, np.nan
+
+
+@dataclass(frozen=True)
+class Point:
+    &#34;&#34;&#34;A reported parameter against the prediction of the model.
+
+    Attributes:
+        study: the study of the arm.
+        arm: the key of the simulation of the arm.
+        parameter: the reported parameter, a key of `PARAMETERS`.
+        free: the parameter of the unbound lenvatinib.
+        observed: the reported value, in the unit of the comparison.
+        predicted: the value of the analysis of the simulation, in the same
+            unit.
+    &#34;&#34;&#34;
+
+    study: str
+    arm: str
+    parameter: str
+    free: bool
+    observed: float
+    predicted: float
+
+
+def _finite(time: np.ndarray, concentration: np.ndarray) -&gt; bool:
+    &#34;&#34;&#34;Whether a simulated profile was integrated to its end.
+
+    The run over the draws of the fitted parameters
+    (`run_simulation pkdb_models.models.lenvatinib --uncertainty`) has draws
+    which the integrator cannot follow, whose profile is `NaN` from the point
+    it failed at; such a profile has no parameters and is left out.
+
+    Args:
+        time: the time of the profile.
+        concentration: the concentration of the profile.
+
+    Returns:
+        Whether every value of both is a number.
+    &#34;&#34;&#34;
+    return bool(np.isfinite(time).all() and np.isfinite(concentration).all())
+
+
+def in_unit(value: Quantity, unit: str, Mr: Quantity) -&gt; float:
+    &#34;&#34;&#34;Get a value in a unit, with the molecular weight where the dimension differs.
+
+    The concentrations and the areas of the model are molar and those of the
+    publications are a mass per volume or the other way around, so a value
+    whose dimension is not that of the unit is multiplied or divided by the
+    molecular weight of lenvatinib.
+
+    Args:
+        value: the value, of the registry of the experiment.
+        unit: the unit of the comparison.
+        Mr: the molecular weight of lenvatinib.
+
+    Returns:
+        The magnitude of the value in the unit.
+
+    Raises:
+        DimensionalityError: for a value which the molecular weight does not
+            bring to the unit either.
+    &#34;&#34;&#34;
+    for candidate in (value, value * Mr, value / Mr):
+        if candidate.is_compatible_with(unit):
+            return float(candidate.to(unit).magnitude)
+    return float(value.to(unit).magnitude)
+
+
+def arm_simulation(experiment: LenvatinibSimulationExperiment, arm: Arm) -&gt; Simulation:
+    &#34;&#34;&#34;Get the simulation of the single dose of an arm.
+
+    Args:
+        experiment: the experiment which simulates the arm, its default
+            changes and its map of the fed state.
+        arm: the arm of a study.
+
+    Returns:
+        The simulation of the arm until `END`.
+    &#34;&#34;&#34;
+    dose = &#34;SOLDOSE_lvn&#34; if arm.solution else &#34;PODOSE_lvn&#34;
+    return Simulation(
+        time_unit=&#34;hr&#34;,
+        end=END,
+        preinit_changes={
+            **experiment.default_changes(),
+            &#34;BW&#34;: Q(arm.bodyweight, &#34;kg&#34;),
+            &#34;FED&#34;: Q(
+                experiment.fasting_map[&#34;fed&#34; if arm.fed else &#34;fasted&#34;],
+                &#34;dimensionless&#34;,
+            ),
+            &#34;LI__f_cyp3a4&#34;: Q(arm.cyp3a4, &#34;dimensionless&#34;),
+            &#34;CP_severity&#34;: Q(arm.cirrhosis, &#34;dimensionless&#34;),
+            dose: Q(arm.dose, &#34;mg&#34;),
+            **(
+                {&#34;f_renal_function&#34;: Q(arm.renal, &#34;dimensionless&#34;)}
+                if arm.renal != 1.0
+                else {}
+            ),
+            **({&#34;HEIGHT&#34;: Q(arm.height, &#34;cm&#34;)} if arm.height else {}),
+        },
+    )
+
+
+class PKParametersExperiment(LenvatinibSimulationExperiment):
+    &#34;&#34;&#34;The reported pharmacokinetic parameters of the studies against the model.&#34;&#34;&#34;
+
+    simulation_sexes: ClassVar[Mapping[str, Sex]] = {
+        arm.sid: arm.sex for arm in (*ARMS, *ACCUMULATIONS) if arm.sex == Sex.FEMALE
+    }
+
+    @override
+    def simulations(self) -&gt; dict[str, Simulation]:
+        simulations: dict[str, Simulation] = {
+            arm.sid: arm_simulation(self, arm) for arm in ARMS
+        }
+        # the 15 daily doses of the accumulation indices of Kitano2022, whose
+        # first and last interval the ratios compare
+        times = [INTERVAL * day for day in range(ACCUMULATION_DAYS)]
+        for arm in ACCUMULATIONS:
+            dose = Q(arm.dose, &#34;mg&#34;)
+            simulations[arm.sid] = Simulation(
+                time_unit=&#34;hr&#34;,
+                end=INTERVAL * ACCUMULATION_DAYS,
+                preinit_changes={
+                    **self.default_changes(),
+                    &#34;BW&#34;: Q(arm.bodyweight, &#34;kg&#34;),
+                },
+                changes=[
+                    Change(times[:1], {&#34;PODOSE_lvn&#34;: dose}),
+                    self.add_doses(times[1:], {&#34;PODOSE_lvn&#34;: dose}),
+                ],
+            )
+        return simulations
+
+    @override
+    def data(self) -&gt; dict[str, Data]:
+        self.add_selections_data(
+            selections=[
+                &#34;time&#34;,
+                *CONCENTRATIONS.values(),
+                &#34;Carm_free_uc_lvn&#34;,
+                &#34;Aurine_lvn&#34;,
+            ]
+        )
+        return {}
+
+    def reported(
+        self, arm: Arm, parameters: Mapping[str, object] = PARAMETERS
+    ) -&gt; list[Reported]:
+        &#34;&#34;&#34;Get the reported parameters of an arm, the total and the unbound ones.
+
+        The rows of the tables of the arm are selected by `Arm.rows`, by the
+        plasma and, for the excretion (`URINE_PARAMETERS`), by the urine; a
+        row of the unbound lenvatinib is marked by the curation (`is_unbound`).
+
+        Args:
+            arm: the arm of a study.
+            parameters: the measurement types which are read, by their name in
+                the tables.
+
+        Returns:
+            The reported parameters of the arm.
+
+        Raises:
+            ValueError: if a parameter of an arm has more than one row of the
+                total or of the unbound lenvatinib in a table.
+        &#34;&#34;&#34;
+        reported: list[Reported] = []
+        for source in arm.sources:
+            df = self.load_dataframe(source, study=arm.study)
+            df = df[
+                (df[&#34;substance&#34;] == &#34;lenvatinib&#34;)
+                &amp; df[&#34;tissue&#34;].isin([&#34;plasma&#34;, &#34;urine&#34;])
+            ]
+            for column, value in arm.rows.items():
+                df = df[df[column].astype(str) == value]
+            seen: set[tuple[str, str | None, bool]] = set()
+            for _, row in df.iterrows():
+                values = row.to_dict()
+                free = is_unbound(values)
+                measurement = str(row[&#34;measurement_type&#34;])
+                parameter = UNBOUND_TYPES.get(measurement, measurement)
+                if parameter not in parameters:
+                    continue
+                # the parameters of the plasma profile are the ones of the
+                # plasma; the renal clearance is the plasma or the urine
+                # (its tables differ), the recovery the urine
+                if parameter not in URINE_PARAMETERS and row[&#34;tissue&#34;] != &#34;plasma&#34;:
+                    continue
+                if parameter == &#34;recovery&#34; and row[&#34;tissue&#34;] != &#34;urine&#34;:
+                    continue
+                # the central value of the publication: the arithmetic or the
+                # geometric mean, the median where the table has no mean
+                value = next(
+                    (
+                        float(row[column])
+                        for column in (&#34;mean&#34;, &#34;gmean&#34;, &#34;median&#34;)
+                        if np.isfinite(row[column])
+                    ),
+                    None,
+                )
+                if value is None:
+                    continue
+                until: str | None = None
+                if parameter in (&#34;auc_end&#34;, &#34;recovery&#34;) and np.isfinite(row[&#34;time&#34;]):
+                    until = f&#34;{row[&#39;time&#39;]:g} {row[&#39;time_unit&#39;]}&#34;
+                elif parameter == &#34;auc_end&#34;:
+                    # the area over the whole profile of the publication,
+                    # whose end the table does not print
+                    continue
+                key = (parameter, until, free)
+                if key in seen:
+                    raise ValueError(
+                        f&#34;&#39;{parameter}&#39; ({&#39;unbound&#39; if free else &#39;total&#39;}) of &#34;
+                        f&#34;&#39;{arm.sid}&#39; has several rows in &#39;{arm.study}&#39; &#39;{source}&#39;.&#34;
+                    )
+                seen.add(key)
+                reported.append(
+                    Reported(
+                        parameter,
+                        until,
+                        value,
+                        str(row[&#34;unit&#34;]),
+                        free,
+                        *spread(values),
+                        count=float(row[&#34;count&#34;]),
+                    )
+                )
+        return reported
+
+    def _points(self) -&gt; list[Point]:
+        &#34;&#34;&#34;Get the reported parameters of every arm with the prediction.&#34;&#34;&#34;
+        points: list[Point] = []
+        for arm in ARMS:
+            points.extend(
+                point
+                for point, _ in self.arm_points(arm, self.results[f&#34;task_{arm.sid}&#34;])
+            )
+        return points
+
+    def arm_points(
+        self, arm: Arm, result: ScanResult
+    ) -&gt; list[tuple[Point, tuple[float, float]]]:
+        &#34;&#34;&#34;Get the reported parameters of an arm with the prediction of its simulation.
+
+        Args:
+            arm: the arm of a study.
+            result: the result of the simulation of the arm (`simulations`),
+                of this experiment or of another which simulates it.
+
+        Returns:
+            The points of the arm, each with the error bar of the reported
+            value (its spread, see `spread`) in the unit of the comparison.
+        &#34;&#34;&#34;
+        points: list[tuple[Point, tuple[float, float]]] = []
+        # every quantity of the comparison is in the registry of the
+        # experiment: the molecular weight, the reported values and the
+        # parameters of the analysis, which come in the registry of pkpdutils
+        ureg = self.ureg
+        Mr = self._quantity(self.Mr[&#34;lvn&#34;])
+        units = result.units
+        time = np.asarray(result[&#34;time&#34;]).ravel()
+        dose = (ureg.Quantity(arm.dose, &#34;mg&#34;) / Mr).to(&#34;mmole&#34;)
+        for item in self.reported(arm):
+            name, target = PARAMETERS[item.parameter]
+            if item.parameter in URINE_PARAMETERS:
+                predicted = self._excretion(result, item, dose)
+            else:
+                selection = observable(arm.study, item.free)
+                concentration = np.asarray(result[selection]).ravel()
+                if not _finite(time, concentration):
+                    continue
+                nca = nca_single_dose(
+                    time=time,
+                    concentration=concentration,
+                    dose=dose,
+                    time_unit=str(units[&#34;time&#34;]),
+                    unit=str(units[selection]),
+                    until=ureg.Quantity(item.until) if item.until else None,
+                )
+                predicted = self._quantity(nca.to_quantities()[name])
+                if not np.isfinite(predicted.magnitude):
+                    continue
+            if predicted is None:
+                continue
+            observed = in_unit(ureg.Quantity(item.value, item.unit), target, Mr)
+            # the spread in the unit of the comparison, by the factor of its
+            # conversion
+            factor = observed / item.value if item.value else np.nan
+            points.append(
+                (
+                    Point(
+                        study=arm.study,
+                        arm=arm.sid,
+                        parameter=item.parameter,
+                        free=item.free,
+                        observed=observed,
+                        predicted=in_unit(predicted, target, Mr),
+                    ),
+                    (item.low * factor, item.high * factor),
+                )
+            )
+        return points
+
+    def _excretion(
+        self, result: ScanResult, item: Reported, dose: Quantity
+    ) -&gt; Quantity | None:
+        &#34;&#34;&#34;Get the excretion of unchanged lenvatinib into the urine of a result.
+
+        The recovery is the amount in the urine at the end of the window of
+        the table, or at the end of the simulation for a table without one
+        (the whole excretion), relative to the dose; the renal clearance is
+        the amount in the urine over the area of the plasma concentration,
+        both at the end of the simulation, which the window of a table hardly
+        changes (the ratio of the two is the clearance of every window).
+
+        Args:
+            result: the simulation of the arm.
+            item: the reported recovery or renal clearance.
+            dose: the dose [mmole].
+
+        Returns:
+            The predicted parameter, `None` for a profile which the integrator
+            did not follow to its end.
+        &#34;&#34;&#34;
+        ureg = self.ureg
+        units = result.units
+        time = np.asarray(result[&#34;time&#34;]).ravel()
+        amount = np.asarray(result[&#34;Aurine_lvn&#34;]).ravel()
+        concentration = np.asarray(result[&#34;Carm_lvn&#34;]).ravel()
+        if not (_finite(time, amount) and _finite(time, concentration)):
+            return None
+        t = ureg.Quantity(time, str(units[&#34;time&#34;]))
+        a = ureg.Quantity(amount, str(units[&#34;Aurine_lvn&#34;]))
+        if item.parameter == &#34;recovery&#34;:
+            end = t[-1] if item.until is None else ureg.Quantity(item.until)
+            excreted = ureg.Quantity(
+                float(np.interp(end.to(t.units).magnitude, t.magnitude, a.magnitude)),
+                a.units,
+            )
+            return self._quantity((excreted / dose).to(&#34;percent&#34;))
+        c = ureg.Quantity(concentration, str(units[&#34;Carm_lvn&#34;]))
+        area = ureg.Quantity(
+            float(np.trapezoid(c.magnitude, t.magnitude)), c.units * t.units
+        )
+        return self._quantity((a[-1] / area).to(&#34;l/hr&#34;))
+
+    def _accumulation(self) -&gt; list[Point]:
+        &#34;&#34;&#34;Get the accumulation indices of the arms with the prediction.
+
+        The index of a parameter is its value in the last interval of the
+        treatment divided by the one in the first, in the simulation of the
+        15 daily doses; the exposure is the area of the interval and the
+        maximum is its maximum, so the ratios need no analysis.
+
+        Returns:
+            The reported indices with the prediction of the model.
+        &#34;&#34;&#34;
+        points: list[Point] = []
+        for arm in ACCUMULATIONS:
+            result = self.results[f&#34;task_{arm.sid}&#34;]
+            # the time of a result is in the time unit of the model, the
+            # intervals are in hours
+            time = (
+                self.ureg.Quantity(
+                    np.asarray(result[&#34;time&#34;]).ravel(), str(result.units[&#34;time&#34;])
+                )
+                .to(&#34;hr&#34;)
+                .magnitude
+            )
+            concentration = np.asarray(result[CONCENTRATIONS[False]]).ravel()
+            if not _finite(time, concentration):
+                continue
+            last = INTERVAL * (ACCUMULATION_DAYS - 1)
+            intervals = {
+                &#34;first&#34;: (time &gt;= 0.0) &amp; (time &lt;= INTERVAL),
+                &#34;last&#34;: (time &gt;= last) &amp; (time &lt;= last + INTERVAL),
+            }
+            values: dict[str, dict[str, float]] = {}
+            for name, mask in intervals.items():
+                values[name] = {
+                    &#34;auc&#34;: float(np.trapezoid(concentration[mask], time[mask])),
+                    &#34;cmax&#34;: float(np.max(concentration[mask])),
+                }
+            for item in self.reported(arm, parameters=INDICES):
+                parameter = INDICES[item.parameter]
+                points.append(
+                    Point(
+                        study=arm.study,
+                        arm=arm.sid,
+                        parameter=item.parameter,
+                        free=False,
+                        observed=item.value,
+                        predicted=values[&#34;last&#34;][parameter]
+                        / values[&#34;first&#34;][parameter],
+                    )
+                )
+        return points
+
+    def _quantity(self, value: Quantity) -&gt; Quantity:
+        &#34;&#34;&#34;Get a quantity of another registry in the registry of the experiment.
+
+        Args:
+            value: the quantity, e.g. of the registry of pkpdutils.
+
+        Returns:
+            The same quantity in `self.ureg`.
+        &#34;&#34;&#34;
+        return self.ureg.Quantity(value.magnitude, f&#34;{value.units:~}&#34;)
+
+    @override
+    def charts(self) -&gt; dict[str, Chart]:
+        &#34;&#34;&#34;Draw the reported parameters against the prediction, one panel each.
+
+        Every panel is one parameter on logarithmic axes with the line of
+        identity and the band of a factor of two, the arms of a study in its
+        color; a filled circle is the total lenvatinib and an open square the
+        unbound one.
+        &#34;&#34;&#34;
+        points = self._points() + self._accumulation()
+        parameters = [p for p in (*PARAMETERS, *INDICES) if p != &#34;clearance&#34;]
+        shown = [p for p in parameters if any(q.parameter == p for q in points)]
+        if not shown:
+            # a draw of the uncertainty run which the integrator could not
+            # follow in any arm, see `_finite`
+            return {}
+        rows = (len(shown) + 1) // 2
+        chart = Chart(
+            1080,
+            300 * rows,
+            rows=rows,
+            columns=2,
+            fonts=FONTS,
+            legend_position=&#34;bottom&#34;,
+            legend_columns=5,
+            legend_title=&#34;study&#34;,
+        )
+        for index, parameter in enumerate(shown):
+            # the clearance of a table is `clearance` or `oral clearance`,
+            # one panel of the oral clearance of the model
+            same = {parameter}
+            if parameter == &#34;oral clearance&#34;:
+                same.add(&#34;clearance&#34;)
+            name, unit = TITLES[parameter]
+
+            def label(text: str, unit: str = unit) -&gt; str:
+                &#34;&#34;&#34;Get the label of an axis, with the unit of the parameter.&#34;&#34;&#34;
+                return f&#34;{text} [{unit}]&#34; if unit else text
+
+            group = [q for q in points if q.parameter in same]
+            values = [q.observed for q in group] + [q.predicted for q in group]
+            low = min(v for v in values if v &gt; 0) / 3
+            high = max(values) * 3
+            plot = chart.plot(
+                index // 2,
+                index % 2,
+                title=f&#34;{name} [{unit}]&#34; if unit else name,
+                x=ChartAxis(label=label(&#34;observed&#34;), scale=&#34;log&#34;, min=low, max=high),
+                y=ChartAxis(label=label(&#34;predicted&#34;), scale=&#34;log&#34;, min=low, max=high),
+                legend=True,
+            )
+            line = np.array([low, high])
+            plot.area(line, line / 2, line * 2, color=&#34;black&#34;, fill_opacity=0.1)
+            plot.curve(line, line, color=&#34;black&#34;, width=1.5)
+            if index == 0:
+                # the legend of the figure, which the renderer collects below
+                # the grid: the entries are declared once, in the first panel,
+                # and the curves of the points carry no label
+                for study, color in COLORS.items():
+                    plot.curve(
+                        [],
+                        [],
+                        line=&#34;none&#34;,
+                        marker=&#34;circle&#34;,
+                        size=5,
+                        color=color,
+                        label=study,
+                    )
+                plot.curve(
+                    [],
+                    [],
+                    line=&#34;none&#34;,
+                    marker=&#34;square&#34;,
+                    size=5,
+                    color=&#34;black&#34;,
+                    marker_fill=&#34;white&#34;,
+                    marker_edge=&#34;black&#34;,
+                    label=&#34;unbound lenvatinib&#34;,
+                )
+            for study, color in COLORS.items():
+                for free, marker in ((False, &#34;circle&#34;), (True, &#34;square&#34;)):
+                    arms = [q for q in group if q.study == study and q.free == free]
+                    if not arms:
+                        continue
+                    plot.curve(
+                        [q.observed for q in arms],
+                        [q.predicted for q in arms],
+                        line=&#34;none&#34;,
+                        marker=marker,
+                        size=5,
+                        color=color,
+                        marker_fill=&#34;white&#34; if free else color,
+                        marker_edge=color,
+                    )
+        return {&#34;pk_parameters&#34;: chart}
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(
+        PKParametersExperiment, output_dir=PKParametersExperiment.__name__
+    )
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/misc/pk_parameters.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/misc/pk_parameters.py">pk_parameters.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

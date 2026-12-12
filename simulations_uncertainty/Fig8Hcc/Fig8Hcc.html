@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig8Hcc | sbmlsim experiment</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
+  --fg: #1b1f24; --fg-soft: #5b6472; --line: #e3e6ea;
+  --accent: #3b5bdb; --training: #2f9e44; --validation: #1c7ed6; --outlier: #e8590c;
+  --excluded: #868e96;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --bg-soft: #1a1e24; --bg-card: #1a1e24;
+    --fg: #e6e9ee; --fg-soft: #9aa4b2; --line: #2a3038;
+    --accent: #748ffc; --training: #51cf66; --validation: #4dabf7; --outlier: #ff922b;
+    --excluded: #adb5bd;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 14px 24px 0;
+}
+.top .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.top .sub { color: var(--fg-soft); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.badge {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--fg-soft); white-space: nowrap;
+}
+.badge b { color: var(--fg); font-weight: 600; }
+.badge.failed, .badge.failed b { color: var(--outlier); border-color: var(--outlier); }
+nav.sections { display: flex; gap: 4px; margin-top: 12px; }
+nav.sections a {
+  padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--fg-soft);
+  font-size: 14px; font-weight: 550;
+}
+nav.sections a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.search { display: flex; gap: 8px; align-items: center; padding: 10px 0 12px; }
+.search input {
+  flex: 1; max-width: 460px; padding: 8px 12px; font-size: 14px; color: var(--fg);
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--fg-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.chip[data-kind="training"][aria-pressed="true"] { background: var(--training); }
+.chip[data-kind="validation"][aria-pressed="true"] { background: var(--validation); }
+.chip[data-kind="outlier"][aria-pressed="true"] { background: var(--outlier); }
+.chip[data-kind="excluded"][aria-pressed="true"] { background: var(--excluded); }
+#hits { color: var(--fg-soft); font-size: 12.5px; margin-left: auto; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+section { margin-bottom: 44px; scroll-margin-top: 150px; }
+section > h2 {
+  font-size: 17px; font-weight: 650; margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 14px; font-weight: 600; color: var(--fg-soft); margin: 26px 0 10px;
+     text-transform: uppercase; letter-spacing: .04em; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+/* a heading which opens a card sits at the padding of the card */
+.card > h3:first-child { margin-top: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        margin-bottom: 16px; }
+/* the gap of the grid is the space between its cards */
+.grid > .card { margin-bottom: 0; }
+.card.wide { grid-column: 1 / -1; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+/* two tables in one card, e.g. the networks and their arrays */
+table + table { margin-top: 24px; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--fg-soft); font-weight: 600; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--fg); }
+th[data-sort]::after { content: " ⇅"; opacity: .35; }
+th[data-sort].asc::after { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+td.num, th.num { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--bg-soft); }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; font-size: 13.5px;
+      margin: 0; }
+.kv dt { color: var(--fg-soft); }
+.kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+
+.tag { border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.tag.training { background: var(--training); }
+.tag.validation { background: var(--validation); }
+.tag.outlier { background: var(--outlier); }
+.tag.excluded { background: var(--excluded); }
+.warn { color: var(--outlier); }
+
+/* what a value means, on the header of a column or next to a figure */
+.hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--fg-soft);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: help;
+  position: relative; vertical-align: middle; user-select: none;
+}
+.hint:hover, .hint:focus { border-color: var(--accent); color: var(--accent); }
+.hint::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
+  z-index: 20; pointer-events: none;
+}
+.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a tooltip of the last columns would leave the page */
+td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
+/* on a phone a wide table scrolls inside its card and not the page; the
+   tooltips of its header open downwards, into the table, not above the card */
+@media (max-width: 700px) {
+  .card { overflow-x: auto; }
+  th .hint::after { bottom: auto; top: calc(100% + 8px); }
+  /* the header of a phone is not sticky, it would cover half of the screen,
+     and its rows wrap; the gutter is 16px */
+  header.top { position: static; padding: 12px 16px 0; }
+  main { padding: 16px; }
+  footer { padding: 8px 16px 24px; }
+  section { scroll-margin-top: 16px; }
+  nav.sections { overflow-x: auto; }
+  nav.sections a { padding: 8px 10px; white-space: nowrap; }
+  .search { flex-wrap: wrap; }
+  .search input { flex-basis: 100%; max-width: none; }
+}
+
+figure { margin: 0; }
+figure img, figure svg {
+  width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 8px; cursor: zoom-in;
+}
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
+
+.mapping { }
+.mapping header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.mapping header .name { font-weight: 650; }
+.mapping header .exp { color: var(--fg-soft); font-size: 13px; }
+.mapping .metrics { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--fg-soft); }
+.mapping .metrics b { color: var(--fg); font-weight: 600; }
+.hidden { display: none !important; }
+.failed { color: var(--outlier); }
+.empty { color: var(--fg-soft); font-style: italic; padding: 16px 0; }
+
+pre.code {
+  margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.5; tab-size: 4;
+}
+#lightbox {
+  position: fixed; inset: 0; background: rgba(8,10,14,.86); z-index: 50;
+  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
+</style>
+<style>
+  /* a figure of one panel is not stretched to the width of the page, a figure
+     of many panels still uses it */
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
+</style>
+</head>
+<body data-items="figures">
+
+<header class="top">
+  <div class="row">
+    <h1>Fig8Hcc</h1>
+    <span class="sub">simulation experiment</span>
+    <div class="badges">
+<span class="badge">models <b>1</b></span>
+<span class="badge">datasets <b>20</b></span>
+<span class="badge">figures <b>1</b></span>
+    </div>
+  </div>
+  <nav class="sections">
+<a href="#overview">Overview</a>
+<a href="#figures">Figures</a>
+<a href="#code">Code</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search figures, models, datasets …" autocomplete="off">
+    <span id="hits"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Overview</h2>
+
+  <h3>Models</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">model</th><th data-sort="text">source</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">model</td><td><a href="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml" title="../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml">lenvatinib_body_flat.xml</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Datasets</h3>
+  <div class="card">
+    <table data-filter="row">
+      <thead><tr><th data-sort="text">dataset</th><th data-sort="text">file</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">Finn2021__ANG2_LVN_serum</td><td><a href="datasets/Fig8Hcc_Finn2021__ANG2_LVN_serum.tsv">datasets/Fig8Hcc_Finn2021__ANG2_LVN_serum.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF19_LVN_serum</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF19_LVN_serum.tsv">datasets/Fig8Hcc_Finn2021__FGF19_LVN_serum.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF23_LVN_serum</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF23_LVN_serum.tsv">datasets/Fig8Hcc_Finn2021__FGF23_LVN_serum.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__VEGF_LVN_serum</td><td><a href="datasets/Fig8Hcc_Finn2021__VEGF_LVN_serum.tsv">datasets/Fig8Hcc_Finn2021__VEGF_LVN_serum.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__ANG2_LVN_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__ANG2_LVN_CRPR.tsv">datasets/Fig8Hcc_Finn2021__ANG2_LVN_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF19_LVN_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF19_LVN_CRPR.tsv">datasets/Fig8Hcc_Finn2021__FGF19_LVN_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF23_LVN_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF23_LVN_CRPR.tsv">datasets/Fig8Hcc_Finn2021__FGF23_LVN_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__VEGF_LVN_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__VEGF_LVN_CRPR.tsv">datasets/Fig8Hcc_Finn2021__VEGF_LVN_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__ANG2_LVN_other</td><td><a href="datasets/Fig8Hcc_Finn2021__ANG2_LVN_other.tsv">datasets/Fig8Hcc_Finn2021__ANG2_LVN_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF19_LVN_other</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF19_LVN_other.tsv">datasets/Fig8Hcc_Finn2021__FGF19_LVN_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF23_LVN_other</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF23_LVN_other.tsv">datasets/Fig8Hcc_Finn2021__FGF23_LVN_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__VEGF_LVN_other</td><td><a href="datasets/Fig8Hcc_Finn2021__VEGF_LVN_other.tsv">datasets/Fig8Hcc_Finn2021__VEGF_LVN_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__ANG2_SOF_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__ANG2_SOF_CRPR.tsv">datasets/Fig8Hcc_Finn2021__ANG2_SOF_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF19_SOF_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF19_SOF_CRPR.tsv">datasets/Fig8Hcc_Finn2021__FGF19_SOF_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF23_SOF_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF23_SOF_CRPR.tsv">datasets/Fig8Hcc_Finn2021__FGF23_SOF_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__VEGF_SOF_CRPR</td><td><a href="datasets/Fig8Hcc_Finn2021__VEGF_SOF_CRPR.tsv">datasets/Fig8Hcc_Finn2021__VEGF_SOF_CRPR.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__ANG2_SOF_other</td><td><a href="datasets/Fig8Hcc_Finn2021__ANG2_SOF_other.tsv">datasets/Fig8Hcc_Finn2021__ANG2_SOF_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF19_SOF_other</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF19_SOF_other.tsv">datasets/Fig8Hcc_Finn2021__FGF19_SOF_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__FGF23_SOF_other</td><td><a href="datasets/Fig8Hcc_Finn2021__FGF23_SOF_other.tsv">datasets/Fig8Hcc_Finn2021__FGF23_SOF_other.tsv</a></td></tr>
+      <tr><td class="mono">Finn2021__VEGF_SOF_other</td><td><a href="datasets/Fig8Hcc_Finn2021__VEGF_SOF_other.tsv">datasets/Fig8Hcc_Finn2021__VEGF_SOF_other.tsv</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>Figures (1)</h2>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name mono">Fig8</span>
+      <span class="exp">
+<a href="Fig8Hcc_Fig8.svg">svg</a><a href="Fig8Hcc_Fig8.json">spec</a>      </span>
+    </header>
+    <figure data-figure="Fig8" data-figure-spec-src="Fig8Hcc_Fig8.spec.js">
+  <img loading="lazy" src="Fig8Hcc_Fig8.svg" alt="Fig8" width="1320" height="1620">
+</figure>
+  </div>
+  <p class="empty hidden" data-empty>No figure matches the search.</p>
+</section>
+
+<section id="code">
+  <h2>Code</h2>
+  <div class="card">
+    <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig8_hcc.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig8_hcc.py">fig8_hcc.py</a></p>
+    <pre class="code"><code>&#34;&#34;&#34;Figure 8 of the manuscript: hepatocellular carcinoma (HCC).
+
+Child-Pugh A on the REFLECT dose rule (12 mg from 60 kg, solid; 8 mg below,
+dashed). The biomarkers are fitted (Finn2021); the tumour is the DTC tumour
+of figure 7 with a distribution of the drug sensitivity of HCC.
+mRECIST reads the viable (enhancing) tumour, RECIST 1.1 the whole lesions:
+the waterfalls by mRECIST are compared with the viable diameters of the
+model (`PD__SLDv_relchange`), the one by RECIST 1.1 with the SLD. Biomarkers
+are drawn at the daily trough (pre-dose).
+
+A-D: VEGF, ANG2, FGF19 and FGF23 in REFLECT: the lenvatinib arm (black) and
+the patients with (CR/PR, green) and without (grey) an objective response.
+E-I: the waterfalls of the maximal change: Study 202 (E, mRECIST), the
+Japanese REFLECT patients by the investigators (F) and the masked review
+(G, mRECIST), and the REFLECT responders by RECIST 1.1 (H, 90 of 478) and
+mRECIST (I, 194 of 478); orange: the predicted patients; black: the typical
+patient (12 mg); the bars in the colors of their maximal change, one
+definition for all trials on the target lesions alone (dark green: -100 %,
+green: at most -30 %, grey: stable, red: at least +20 %). The distribution
+is fitted to E, G and I. J: the maximal change over the sensitivity, whole
+lesions (solid) and viable tumour (dashed); orange: the sensitivities of 5
+to 95 % of the patients of HCC (shaded) and the median patient on the viable
+tumour (circle). K: the sensitivities of the patients and the pooled
+distribution. L, M: the SLD of
+the REFLECT responders (grey; squares: mean and SD per 8 weeks) and of the
+predicted responders (orange). N: the SLD of the typical patient (black;
+dashed: viable tumour) and of 0.1- to 10-fold sensitivity.
+
+O-T: the dose dependency of the patients of HCC (Child-Pugh A, advanced
+cancer, 75 kg), 4 to 24 mg once daily (colors), with the pooled distribution
+of the sensitivity of K. O: the SLD of the median patient per dose; no trial
+reports the SLD of all its patients over the time (REFLECT draws only its
+responders, L and M). P: the SLD of all patients at 12 mg (median, 25-75 %
+and 5-95 % bands). Q: the maximal change of the viable tumour (mRECIST) over
+the dose, median patient and 25 to 75 % of the patients. R: the exposure,
+the kinase inhibition, VEGF, the shrinkage of the median patient and the
+response over the dose, relative to 24 mg. S: the objective response rate
+over the dose by mRECIST (solid) and RECIST 1.1 (dashed) with REFLECT, Study
+202 (Ikeda2017) and the Japanese REFLECT patients (Yamashita2020); dotted to
+the small open square: the response at the dose intensity of REFLECT. T: the
+patients without a progression at 12 mg: the progression of the viable
+target lesions (20 % above the nadir; dotted) and an empirical constant
+hazard of the events the model does not describe (new lesions, non-target
+progression, deaths), fitted to the Kaplan-Meier curve of the PFS of the
+Japanese REFLECT patients (Yamashita2020) and validated by the TTP of Study
+202 (Ikeda2017, small squares).
+&#34;&#34;&#34;
+
+import dataclasses
+from collections.abc import Mapping
+from functools import cached_property
+from typing import ClassVar, override
+
+import numpy as np
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, FillStyle
+from sbmlsim.simulation import Scan, Simulation
+
+from pkdb_models.models.lenvatinib import MODEL
+from pkdb_models.models.lenvatinib.experiments import sensitivity, tumor_charts
+from pkdb_models.models.lenvatinib.experiments.manuscript.base import (
+    SEPARATOR,
+)
+from pkdb_models.models.lenvatinib.experiments.manuscript.dose_response import (
+    FINN_LINES,
+    TUMOUR_SCANS,
+    DoseResponseFigure,
+)
+from pkdb_models.models.lenvatinib.experiments.manuscript.fig7_thyroid import (
+    KD_FACTORS,
+    KD_SCAN,
+)
+from pkdb_models.models.lenvatinib.experiments.scans.scan_parameters import ScanSpec
+from pkdb_models.models.lenvatinib.experiments.studies import (
+    Finn2021,
+    Finn2024,
+    Ikeda2017,
+    Yamashita2020,
+)
+
+#: the dose of the scan of the sensitivity [mg]
+DOSE = 12.0
+#: the patients of the lenvatinib arm of REFLECT
+REFLECT_PATIENTS = 478
+#: the color of hepatocellular carcinoma, of its patients and its predictions
+HCC_COLOR = &#34;tab:orange&#34;
+#: the label of the typical patient, the fitted tumour at 12 mg
+TYPICAL_LABEL = &#34;typical patient, 12 mg&#34;
+#: the waterfalls of the patients: the study (Ikeda2017 without), the figure,
+#: the fraction of the trial the patients are (the responders of Finn2024, 90
+#: and 194 of the 478 patients) and the fill of the squares of their patients
+WATERFALLS: dict[str, tuple[type[Finn2024] | None, str, float, FillStyle]] = {
+    &#34;Ikeda2017&#34;: (None, &#34;Fig2A&#34;, 1.0, &#34;full&#34;),
+    &#34;Yamashita2020 investigator&#34;: (Yamashita2020, &#34;Fig2A&#34;, 1.0, &#34;left&#34;),
+    &#34;Yamashita2020 masked review&#34;: (Yamashita2020, &#34;Fig2C&#34;, 1.0, &#34;right&#34;),
+    &#34;Finn2024 RECIST 1.1&#34;: (Finn2024, &#34;Fig1A&#34;, 90 / REFLECT_PATIENTS, &#34;bottom&#34;),
+    &#34;Finn2024 mRECIST&#34;: (Finn2024, &#34;Fig1B&#34;, 194 / REFLECT_PATIENTS, &#34;top&#34;),
+}
+#: the waterfalls of the pooled distribution, one per trial: the masked
+#: review of Yamashita2020 and mRECIST of Finn2024 (the response rate of the
+#: trial), the investigator and RECIST 1.1 rank the same patients again
+POOLED: tuple[str, ...] = (
+    &#34;Ikeda2017&#34;,
+    &#34;Yamashita2020 masked review&#34;,
+    &#34;Finn2024 mRECIST&#34;,
+)
+#: the readouts of the criteria: RECIST 1.1 measures the whole lesions,
+#: mRECIST their viable (arterially enhancing) tumour
+WHOLE = &#34;PD__SLD_relchange&#34;
+VIABLE = &#34;PD__SLDv_relchange&#34;
+#: the readout of every waterfall, by its criterion
+READOUTS: dict[str, str] = {
+    &#34;Ikeda2017&#34;: VIABLE,
+    &#34;Yamashita2020 investigator&#34;: VIABLE,
+    &#34;Yamashita2020 masked review&#34;: VIABLE,
+    &#34;Finn2024 RECIST 1.1&#34;: WHOLE,
+    &#34;Finn2024 mRECIST&#34;: VIABLE,
+}
+#: the short labels of the waterfalls in the legends
+SHORT: dict[str, str] = {
+    &#34;Ikeda2017&#34;: &#34;Ikeda2017&#34;,
+    &#34;Yamashita2020 investigator&#34;: &#34;Yamashita inv.&#34;,
+    &#34;Yamashita2020 masked review&#34;: &#34;Yamashita masked&#34;,
+    &#34;Finn2024 RECIST 1.1&#34;: &#34;Finn RECIST&#34;,
+    &#34;Finn2024 mRECIST&#34;: &#34;Finn mRECIST&#34;,
+}
+#: the objective response of RECIST: a maximal change of at most -30 %
+RESPONSE = -30.0
+#: the colors and markers of the populations of the data of Finn2021, the
+#: day offsets keep the error bars of the response groups apart
+POPULATIONS: dict[str, tuple[str, str, float]] = {
+    &#34;LVN_serum&#34;: (&#34;black&#34;, &#34;square&#34;, 0.0),
+    &#34;LVN_CRPR&#34;: (tumor_charts.RESPONSE_DARK, &#34;square&#34;, -1.0),
+    &#34;LVN_other&#34;: (tumor_charts.STABLE, &#34;square&#34;, 1.0),
+}
+#: the short labels of the patients by response of Finn2021 in the legends
+RESPONSE_LABELS: dict[str, str] = {&#34;LVN_CRPR&#34;: &#34;CR/PR&#34;, &#34;LVN_other&#34;: &#34;non-CR/PR&#34;}
+#: the range of the change of VEGF over time [%], with room for the legend
+#: above the data
+VEGF_RANGE: tuple[float, float] = (-60.0, 300.0)
+
+
+class Fig8Hcc(DoseResponseFigure):
+    &#34;&#34;&#34;Figure 8: the tumour response of hepatocellular carcinoma.&#34;&#34;&#34;
+
+    cancer = True
+
+    figure_id = &#34;Fig8&#34;
+    pk_of_scans = False
+    studies = (Finn2021, Finn2024)
+    #: the biomarkers, the relative changes of the PD component
+    markers: ClassVar[tuple[str, ...]] = tuple(Finn2021.infos_pd)
+    scan_map: ClassVar[dict[str, ScanSpec]] = {
+        &#34;kd_scan&#34;: KD_SCAN,
+        &#34;dose_hcc&#34;: TUMOUR_SCANS[&#34;dose_hcc&#34;],
+    }
+    dose_diseases = (&#34;hcc&#34;,)
+    #: the readouts of the figure, which keep the many points of the grids of
+    #: the dose small
+    selections = (
+        &#34;time&#34;,
+        &#34;Carm_lvn&#34;,
+        *Finn2021.infos_pd,
+        &#34;PD__SLD_relchange&#34;,
+        &#34;PD__SLDv_relchange&#34;,
+        &#34;PD__I_lvn&#34;,
+    )
+
+    @override
+    def simulations(self) -&gt; Mapping[str, Scan | Simulation]:
+        # the scan of the sensitivity only colors the factors, it is not simulated
+        return {
+            key: simulation
+            for key, simulation in super().simulations().items()
+            if not key.startswith(&#34;scan_po_&#34;)
+        }
+
+    @override
+    def own_simulations(self) -&gt; dict[str, Scan | Simulation]:
+        &#34;&#34;&#34;Get the scan of the sensitivity and its grid at 12 mg and 75 kg.
+
+        The fitted tumour is the arm of Finn2024.
+        &#34;&#34;&#34;
+        kd, emax = self.fitted_tumour()
+        changes = self.hcc_changes(self.hcc_bodyweights[DOSE])
+        simulations: dict[str, Scan | Simulation] = {
+            self.to_sid(f&#34;kd_{factor:g}&#34;): self.daily_simulation(
+                DOSE,
+                7 * Finn2024.weeks,
+                {
+                    **self.fitted_values(),
+                    **changes,
+                    &#34;PD__kd_tumor&#34;: self.Q_(kd * factor, &#34;1/min&#34;),
+                    &#34;PD__Emax_growth_tumor&#34;: self.Q_(emax * factor, &#34;dimensionless&#34;),
+                },
+                drawn=False,
+            )
+            for factor in KD_FACTORS
+            if factor != 1.0
+        }
+        simulations.update(self.sensitivity_grid(DOSE, 7 * Finn2024.weeks, changes))
+        simulations.update(self.dose_simulations())
+        return simulations
+
+    @staticmethod
+    def _study(study: type, key: str) -&gt; str:
+        return f&#34;{study.__name__}{SEPARATOR}{key}&#34;
+
+    @staticmethod
+    def _weeks() -&gt; np.ndarray:
+        return np.linspace(0.0, Finn2024.weeks, 2 * Finn2024.weeks + 1)
+
+    @cached_property
+    def _grids(self) -&gt; dict[str, tuple[np.ndarray, np.ndarray]]:
+        &#34;&#34;&#34;Get the change [%] of the grid on `_weeks` and its maximal changes per readout.
+
+        The whole lesions of RECIST 1.1 (`WHOLE`) and the viable tumour of
+        mRECIST (`VIABLE`).
+        &#34;&#34;&#34;
+        grids = {}
+        for sid in (WHOLE, VIABLE):
+            values = self.grid_readout(sid, self._weeks(), unit=&#34;percent&#34;)
+            grids[sid] = (values, sensitivity.maximal_changes(self._weeks(), values))
+        return grids
+
+    def _grid(self, key: str) -&gt; tuple[np.ndarray, np.ndarray]:
+        &#34;&#34;&#34;Get the grid of the readout of the criterion of a waterfall.&#34;&#34;&#34;
+        return self._grids[READOUTS[key]]
+
+    def _waterfall_data(self, key: str) -&gt; tuple[np.ndarray, list[str]]:
+        &#34;&#34;&#34;Get the maximal change of the patients of a waterfall and their colors.&#34;&#34;&#34;
+        study, fig_id, _, _ = WATERFALLS[key]
+        if study is None:
+            return Ikeda2017.waterfall_data(self)
+        return study.waterfall_data(self, fig_id)
+
+    def _values(self, key: str) -&gt; np.ndarray:
+        &#34;&#34;&#34;Get the maximal change of the patients of a waterfall.&#34;&#34;&#34;
+        return self._waterfall_data(key)[0]
+
+    @cached_property
+    def _pooled(self) -&gt; sensitivity.Distribution:
+        &#34;&#34;&#34;Get the one distribution of the sensitivity of the waterfalls of `POOLED`.&#34;&#34;&#34;
+        return sensitivity.fit_pooled(
+            [
+                (self._grid(key)[1], self._values(key), WATERFALLS[key][2])
+                for key in POOLED
+            ]
+        )
+
+    def _distribution(self, key: str) -&gt; sensitivity.Distribution:
+        &#34;&#34;&#34;Get the pooled distribution with the share of the trial of a waterfall.&#34;&#34;&#34;
+        return dataclasses.replace(self._pooled, selected=WATERFALLS[key][2])
+
+    def _waterfall(
+        self, plot: ChartPlot, key: str, typical: str, *, label: bool, categories: bool
+    ) -&gt; None:
+        &#34;&#34;&#34;Draw a waterfall with the typical patient and the predicted patients.
+
+        `label` names the simulations in the legend, `categories` the colors
+        of the bars.
+        &#34;&#34;&#34;
+        values = self._values(key)
+        patients = tumor_charts.change_waterfall(plot, values, labels=categories)
+        study, fig_id, _, _ = WATERFALLS[key]
+        self.mark_data(plot, study.__name__ if study else &#34;Ikeda2017&#34;, fig_id)
+        _, changes = self._grid(key)
+        self.predicted_waterfall(
+            plot,
+            self._distribution(key),
+            changes,
+            values.size,
+            color=HCC_COLOR,
+            label=&#34;HCC patients, predicted&#34; if label else None,
+        )
+        self.minimum_rule(
+            plot,
+            typical,
+            xmax=patients,
+            label=TYPICAL_LABEL if label else None,
+            sid=READOUTS[key],
+        )
+
+    def _responders(self, plot: ChartPlot, key: str, *, label: bool) -&gt; None:
+        &#34;&#34;&#34;Draw the mean and SD of the predicted responders of a distribution.&#34;&#34;&#34;
+        sld, changes = self._grid(key)
+        distribution = self._distribution(key)
+        patients = sensitivity.population(distribution, sld)
+        maxima = sensitivity.population(distribution, changes[:, None])[:, 0]
+        responders = patients[maxima &lt;= RESPONSE]
+        if responders.shape[0] &lt; 2:
+            return
+        mean, sd = responders.mean(axis=0), responders.std(axis=0, ddof=1)
+        color = HCC_COLOR
+        weeks = self._weeks()
+        plot.band(
+            weeks,
+            mean - sd,
+            mean + sd,
+            color=color,
+            fill_opacity=0.2,
+            line=&#34;none&#34;,
+            label=&#34;predicted responders, SD&#34; if label else None,
+        )
+        plot.curve(
+            weeks,
+            mean,
+            color=color,
+            width=2.5,
+            label=&#34;predicted responders, mean&#34; if label else None,
+        )
+
+    def _finn_curves(self, plot: ChartPlot, sid: str, *, label: bool) -&gt; None:
+        &#34;&#34;&#34;Draw the simulations of both arms of Finn2021.&#34;&#34;&#34;
+        colors = dict(zip(Finn2021.groups, (&#34;black&#34;, &#34;black&#34;), strict=True))
+        for group in Finn2021.groups:
+            self.simulation_curve(
+                plot,
+                self._study(Finn2021, self.to_sid(group)),
+                sid,
+                color=colors[group],
+                time_unit=&#34;day&#34;,
+                line=FINN_LINES[group],
+                label=Finn2021.legend[group] if label else None,
+            )
+
+    def _finn_data(
+        self, plot: ChartPlot, marker: str, group: str, *, label: bool
+    ) -&gt; None:
+        &#34;&#34;&#34;Draw the medians of a population of Finn2021 with their SDs.&#34;&#34;&#34;
+        color, symbol, offset = POPULATIONS[group]
+        self.data_points(
+            plot,
+            self._study(Finn2021, self.to_sid(f&#34;{marker}_{group}&#34;)),
+            color=color,
+            marker=symbol,
+            label=f&#34;{RESPONSE_LABELS.get(group, Finn2021.population_labels[group])} (median, SD)&#34;
+            if label
+            else None,
+            unit=&#34;percent&#34;,
+            time_unit=&#34;day&#34;,
+            offset=offset,
+        )
+
+    @staticmethod
+    def _time_change_axis(marker: str) -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the axis of the change of a biomarker over time, VEGF with room for the legend.&#34;&#34;&#34;
+        if marker == &#34;VEGF&#34;:
+            low, high = VEGF_RANGE
+            return ChartAxis(label=f&#34;{marker} change [%]&#34;, min=low, max=high)
+        return ChartAxis(label=f&#34;{marker} change [%]&#34;)
+
+    @override
+    def chart(self) -&gt; Chart:
+        chart = self.new_chart(6, 4)
+        letters = iter(&#34;ABCDEFGHIJKLMNOPQRSTUVWXYZ&#34;)
+
+        def letter(plot: ChartPlot) -&gt; None:
+            self.letter(plot, next(letters))
+
+        maximal = ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=60.0)
+        patients = ChartAxis(label=&#34;patients&#34;, min=0.0)
+        # the typical patient: the fitted tumour at 12 mg and 75 kg
+        typical = self._study(Finn2024, &#34;LVN12&#34;)
+
+        # C to F: the serum biomarkers of REFLECT (Finn2021): the lenvatinib
+        # arm and its patients with and without an objective response
+        for column, sid in enumerate(self.markers):
+            marker = sid.removeprefix(&#34;PD__&#34;).removesuffix(&#34;_relchange&#34;)
+            plot = chart.plot(
+                0,
+                column,
+                title=f&#34;{marker}, HCC, Finn2021&#34;,
+                x=self.time_axis(Finn2021.days, 14, unit=&#34;day&#34;),
+                y=self._time_change_axis(marker),
+                legend=column == 0,
+                legend_loc=&#34;upper left&#34;,
+            )
+            plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+            self._finn_curves(plot, sid, label=column == 0)
+            for group in POPULATIONS:
+                self._finn_data(plot, marker, group, label=column == 0)
+            letter(plot)
+
+        # G to K: the waterfalls of all patients and of the responders
+        waterfalls = (
+            (&#34;Ikeda2017&#34;, &#34;HCC, Ikeda2017, mRECIST&#34;),
+            (&#34;Yamashita2020 investigator&#34;, &#34;HCC, Yamashita2020, inv.&#34;),
+            (&#34;Yamashita2020 masked review&#34;, &#34;HCC, Yamashita2020, masked&#34;),
+            (&#34;Finn2024 RECIST 1.1&#34;, &#34;HCC, Finn2024, RECIST 1.1&#34;),
+            (&#34;Finn2024 mRECIST&#34;, &#34;HCC, Finn2024, mRECIST&#34;),
+        )
+        for k, (key, title) in enumerate(waterfalls):
+            plot = chart.plot(
+                1 + k // 4,
+                k % 4,
+                title=title,
+                x=patients,
+                y=maximal,
+                # the colors of the bars above the responders of I
+                legend=k in (0, 4),
+                legend_loc=&#34;lower left&#34; if k == 0 else &#34;upper left&#34;,
+            )
+            self._waterfall(
+                plot, key, typical, label=k == 0, categories=k == len(waterfalls) - 1
+            )
+            # the patients of the waterfall, whose bars have no legend entry
+            plot.text(
+                0.97,
+                0.92,
+                f&#34;n={self._values(key).size}&#34;,
+                coordinates=&#34;axes&#34;,
+                anchor=&#34;end&#34;,
+                size=13.0,
+            )
+            letter(plot)
+
+        # K: the one distribution of the drug sensitivity of all waterfalls,
+        # its legend in the empty column right of the panel
+        plot = chart.plot(
+            2,
+            2,
+            title=&#34;sensitivity of the patients, HCC&#34;,
+            x=ChartAxis(
+                label=&#34;drug sensitivity of the tumour (fold)&#34;,
+                scale=&#34;log&#34;,
+                min=0.01,
+                max=100.0,
+            ),
+            y=ChartAxis(label=&#34;fraction of patients&#34;, min=0.0, max=1.0),
+            legend=True,
+            legend_loc=&#34;center left&#34;,
+            legend_anchor=(1.0, 0.5),
+        )
+        plot.rule(1.0, orientation=&#34;vertical&#34;, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+        for k, (key, (_, _, _, fill_style)) in enumerate(WATERFALLS.items()):
+            self.distribution_points(
+                plot,
+                self._grid(key)[1],
+                self._values(key),
+                self._distribution(key),
+                color=HCC_COLOR,
+                fill_style=fill_style,
+                label=&#34;HCC&#34; if k == 0 else None,
+                line=k == 0,
+                points_label=SHORT[key],
+            )
+        letter(plot)
+
+        # J: the maximal change over the drug sensitivity
+        plot = chart.plot(
+            2,
+            1,
+            title=&#34;maximal change by sensitivity, HCC&#34;,
+            x=ChartAxis(
+                label=&#34;drug sensitivity of the tumour (fold)&#34;,
+                scale=&#34;log&#34;,
+                min=0.01,
+                max=100.0,
+            ),
+            y=ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=60.0),
+            legend=True,
+            # above the curves of the sensitive tumours
+            legend_loc=&#34;upper right&#34;,
+        )
+        plot.rule(
+            RESPONSE, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0, label=&#34;response, -30 %&#34;
+        )
+        plot.rule(1.0, orientation=&#34;vertical&#34;, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+        for sid, line, name in (
+            (WHOLE, &#34;solid&#34;, &#34;RECIST 1.1, whole lesions&#34;),
+            (VIABLE, &#34;dashed&#34;, &#34;mRECIST, viable tumour&#34;),
+        ):
+            plot.curve(
+                np.asarray(sensitivity.FACTORS),
+                self._grids[sid][1],
+                color=&#34;black&#34;,
+                width=2.0,
+                line=line,
+                label=name,
+            )
+        # the patients of HCC: the 90 % of their sensitivities shaded, the
+        # median patient on the curve of the viable tumour (mRECIST)
+        low, median, high = self._pooled.factors([0.05, 0.5, 0.95])
+        plot.band(
+            [low, high],
+            [-100.0, -100.0],
+            [60.0, 60.0],
+            color=HCC_COLOR,
+            fill_opacity=0.15,
+            line=&#34;none&#34;,
+            label=&#34;HCC patients, 5 to 95 %&#34;,
+        )
+        factors = np.log(np.asarray(sensitivity.FACTORS))
+        self.prediction_point(
+            plot,
+            median,
+            float(np.interp(np.log(median), factors, self._grids[VIABLE][1])),
+            color=HCC_COLOR,
+            label=f&#34;HCC median patient ({median:.2g})&#34;,
+        )
+        letter(plot)
+
+        # N, O: the SLD of the responders of Finn2024
+        for column, (title, (spider, _)) in enumerate(Finn2024.assessments.items()):
+            plot = chart.plot(
+                3,
+                column,
+                title=f&#34;responders, HCC, {title}&#34;,
+                x=self.time_axis(Finn2024.weeks, 24, unit=&#34;week&#34;),
+                y=ChartAxis(label=&#34;SLD change [%]&#34;, min=-100.0, max=60.0),
+                legend=column == 0,
+                legend_loc=&#34;upper right&#34;,
+            )
+            Finn2024.draw_spider(self, plot, spider)
+            self._responders(plot, f&#34;Finn2024 {title}&#34;, label=column == 0)
+            letter(plot)
+
+        # P: the SLD over the drug sensitivity
+        plot = chart.plot(
+            3,
+            2,
+            title=&#34;tumour size by sensitivity, HCC&#34;,
+            x=self.time_axis(Finn2024.weeks, 24, unit=&#34;week&#34;),
+            # the axis of the responders (L, M)
+            y=ChartAxis(label=&#34;SLD change [%]&#34;, min=-100.0, max=60.0),
+            legend=True,
+            legend_loc=&#34;upper left&#34;,
+        )
+        plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
+        colors = self.scan_colors(&#34;kd_scan&#34;, KD_FACTORS)
+        for factor, color in zip(KD_FACTORS, colors, strict=True):
+            self.band_curve(
+                plot,
+                typical if factor == 1.0 else self.to_sid(f&#34;kd_{factor:g}&#34;),
+                WHOLE,
+                unit=&#34;percent&#34;,
+                color=&#34;black&#34; if factor == 1.0 else color,
+                width=2.0 if factor == 1.0 else 1.5,
+                bands=False,
+                label=&#34;typical patient, whole lesions&#34; if factor == 1.0 else None,
+            )
+        self.band_curve(
+            plot,
+            typical,
+            VIABLE,
+            unit=&#34;percent&#34;,
+            color=&#34;black&#34;,
+            line=&#34;dashed&#34;,
+            width=2.0,
+            bands=False,
+            label=&#34;typical patient, viable tumour&#34;,
+        )
+        self.scan_colorbar(plot, &#34;kd_scan&#34;, placement=&#34;right&#34;)
+        letter(plot)
+
+        # O to T: the dose dependency of the tumour of the patients
+        self.add_median_patient(chart, 4, 0, &#34;hcc&#34;)
+        self.add_all_patients(chart, 4, 1, &#34;hcc&#34;)
+        self.add_maximal_change(chart, 4, 2, &#34;hcc&#34;)
+        self.add_dose_response(chart, 4, 3, &#34;hcc&#34;)
+        self.add_response_rate(chart, 5, 0, &#34;hcc&#34;)
+        self.add_progression(chart, 5, 2, &#34;hcc&#34;, legend_loc=&#34;beside&#34;)
+        return chart
+
+
+if __name__ == &#34;__main__&#34;:
+    MODEL.run_experiments(Fig8Hcc, output_dir=Fig8Hcc.__name__)
+</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig8_hcc.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig8_hcc.py">fig8_hcc.py</a></footer>
+
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- search and the filter chips ------------------------------------
+  const search = document.getElementById("search");
+  const hits = document.getElementById("hits");
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const cards = Array.from(document.querySelectorAll('[data-filter="card"]'));
+  const rows = Array.from(document.querySelectorAll('table[data-filter="row"] tbody tr'));
+  const empty = document.querySelector("[data-empty]");
+  const itemLabel = document.body.dataset.items || "items";
+
+  const haystack = new Map();
+  for (const node of [...cards, ...rows]) {
+    haystack.set(node, node.textContent.toLowerCase());
+  }
+
+  function activeKinds() {
+    return new Set(chips.filter((c) => c.getAttribute("aria-pressed") === "true")
+                        .map((c) => c.dataset.kind));
+  }
+
+  function matches(node, query, kinds) {
+    const kind = node.dataset.kind;
+    if (kind && !kinds.has(kind)) return false;
+    return !query || haystack.get(node).includes(query);
+  }
+
+  function apply() {
+    const query = search.value.trim().toLowerCase();
+    const kinds = activeKinds();
+    let shownCards = 0;
+    for (const node of cards) {
+      const show = matches(node, query, kinds);
+      node.classList.toggle("hidden", !show);
+      if (show) shownCards += 1;
+    }
+    for (const node of rows) {
+      node.classList.toggle("hidden", !matches(node, query, kinds));
+    }
+    if (empty) empty.classList.toggle("hidden", shownCards > 0 || cards.length === 0);
+    const filtering = Boolean(query) || (chips.length > 0 && kinds.size < chips.length);
+    hits.textContent = filtering
+      ? shownCards + " / " + cards.length + " " + itemLabel
+      : "";
+  }
+
+  search.addEventListener("input", apply);
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+    } else if (event.key === "Escape") {
+      if (document.activeElement === search && search.value) { search.value = ""; apply(); }
+      closeLightbox();
+    }
+  });
+
+  // ---- sortable tables -------------------------------------------------
+  function cellValue(row, index, kind) {
+    const text = row.cells[index] ? row.cells[index].textContent.trim() : "";
+    if (kind !== "num") return text.toLowerCase();
+    // the AIC of a perfect fit is -inf, a cell without a value sorts last
+    if (text === "-inf") return Number.NEGATIVE_INFINITY;
+    const value = parseFloat(text);
+    return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+  }
+
+  for (const table of document.querySelectorAll("table")) {
+    const headers = Array.from(table.querySelectorAll("th[data-sort]"));
+    headers.forEach((th, index) => {
+      th.addEventListener("click", () => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const kind = th.dataset.sort;
+        const descending = th.classList.contains("asc");
+        for (const other of headers) other.classList.remove("asc", "desc");
+        th.classList.add(descending ? "desc" : "asc");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const left = cellValue(a, index, kind);
+          const right = cellValue(b, index, kind);
+          if (left < right) return descending ? 1 : -1;
+          if (left > right) return descending ? -1 : 1;
+          return 0;
+        });
+        for (const row of sorted) body.appendChild(row);
+      });
+    });
+  }
+
+  // ---- the section the page is scrolled to -----------------------------
+  // a tab (data-tab) is not a section, its page marks the tab which is shown
+  const links = Array.from(document.querySelectorAll("nav.sections a:not([data-tab])"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  function scrollspy() {
+    let current = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top < 200) current = index;
+    });
+    links.forEach((link, index) => link.classList.toggle("active", index === current));
+  }
+  window.addEventListener("scroll", scrollspy, { passive: true });
+  scrollspy();
+
+  // ---- click a figure to enlarge it ------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
+  }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+
+  apply();
+})();
+</script>
+</body>
+</html>

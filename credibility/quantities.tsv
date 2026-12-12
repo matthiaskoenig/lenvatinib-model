@@ -1,0 +1,28 @@
+context	quantity	description	ratio	coverage	n_points
+describe	Carm_lvn	the plasma concentration of lenvatinib	False	covered	96
+describe	Carm_free_lvn	the unbound plasma concentration of lenvatinib	False	covered	11
+describe	Carm_free_uc_lvn	the unbound plasma concentration of lenvatinib by centrifugal filtration	False	covered	11
+describe	Carm_lvn_m2	the plasma concentration of M2	False	covered	6
+describe	Carm_lvntot	the plasma concentration of lenvatinib and its metabolites in lenvatinib equivalents, the total radioactivity	False	covered	11
+describe	Aurine_lvn	the cumulative amount of unchanged lenvatinib in urine	False	covered	13
+describe	Aurine_lvn_m2	the cumulative amount of M2 in urine	False	covered	13
+describe	Aurine_lvntot	the cumulative amount of lenvatinib and its metabolites in urine, the total radioactivity	False	covered	7
+describe	Afeces_lvn	the cumulative amount of unchanged lenvatinib in feces	False	covered	10
+describe	Afeces_lvn_m2	the cumulative amount of M2 in feces	False	covered	10
+describe	Afeces_lvntot	the cumulative amount of lenvatinib and its metabolites in feces, the total radioactivity	False	covered	10
+dose	Carm_lvn	the plasma concentration of lenvatinib	False	covered	186
+population	Carm_lvn	the plasma concentration of lenvatinib	False	covered	152
+interaction	Carm_lvn	the plasma concentration of lenvatinib	False	covered	24
+interaction	Carm_free_lvn	the unbound plasma concentration of lenvatinib	False	covered	11
+renal	Carm_lvn	the plasma concentration of lenvatinib	False	covered	44
+renal	Carm_free_uc_lvn	the unbound plasma concentration of lenvatinib by centrifugal filtration	False	covered	43
+pd_describe	PD__VEGF_ratio	the ratio of VEGF to its baseline	False	covered	8
+pd_describe	PD__ANG2_ratio	the ratio of ANG2 to its baseline	False	covered	8
+pd_describe	PD__FGF19_ratio	the ratio of FGF19 to its baseline	False	covered	8
+pd_describe	PD__FGF23_ratio	the ratio of FGF23 to its baseline	False	covered	8
+pd	PD__VEGF	the concentration of VEGF	False	covered	4
+pd	PD__ANG2	the concentration of ANG2	False	covered	2
+pd	PD__FGF19	the concentration of FGF19	False	covered	2
+pd	PD__FGF23	the concentration of FGF23	False	covered	2
+thyroid	PD__SLD_ratio	the ratio of the sum of the target lesion diameters to its baseline	False	covered	12
+thyroid	PD__Tg_ratio	the ratio of serum thyroglobulin to its baseline	False	covered	34

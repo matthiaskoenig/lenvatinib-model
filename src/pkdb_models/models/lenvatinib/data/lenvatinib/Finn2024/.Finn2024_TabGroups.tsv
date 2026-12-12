@@ -1,0 +1,76 @@
+study	name	group_count	parent	measurement_type	count	substance	choice	mean	median	sd	se	cv	min	max	gmean	gsd	gcv	unit	comments
+Finn2024	all	478	NA	age	150	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group >=65 to <75 years
+Finn2024	all	478	NA	age	270	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2024	all	478	NA	age	58	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2024	all	478	NA	child-pugh score numeric	107	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A6
+Finn2024	all	478	NA	child-pugh score numeric	368	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A5
+Finn2024	all	478	NA	concentration	195	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	all	478	NA	concentration	222	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	all	478	NA	concentration	255	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	ng/ml	AFP level at baseline group <200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	all	478	NA	concentration	281	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	ng/ml	AFP level at baseline group <400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	all	478	NA	disease	33	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Alcohol
+Finn2024	all	478	NA	disease	259	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease: hepatitis B
+Finn2024	all	478	NA	disease	103	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2024	all	478	NA	ecog	174	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 1
+Finn2024	all	478	NA	ecog	304	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 0
+Finn2024	all	478	NA	extrahepatic metastasis	187	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	all	478	NA	extrahepatic metastasis	291	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	all	478	NA	portal vein invasion	369	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	all	478	NA	portal vein invasion	109	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	all	478	NA	sex	73	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	all	478	NA	sex	405	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	all	478	NA	weight	153	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	bodyweight group <60 kg (lenvatinib 8 mg/day)
+Finn2024	all	478	NA	weight	325	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	bodyweight group >=60 kg (lenvatinib 12 mg/day)
+Finn2024	all	478	NA	disease	478	NA	hepatocellular carcinoma	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	unresectable hepatocellular carcinoma (uHCC) with >=1 measurable target lesion and no prior systemic treatment
+Finn2024	all	478	NA	healthy	478	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	all	478	NA	species	478	NA	homo sapiens	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	BW_ge60	325	all	weight	325	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	bodyweight group >=60 kg (lenvatinib 12 mg/day)
+Finn2024	BW_lt60	153	all	weight	153	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	bodyweight group <60 kg (lenvatinib 8 mg/day)
+Finn2024	mRECIST_R	194	all	age	105	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2024	mRECIST_R	194	all	age	27	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2024	mRECIST_R	194	all	age	62	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group >=65 to <75 years
+Finn2024	mRECIST_R	194	all	child-pugh score numeric	158	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A5
+Finn2024	mRECIST_R	194	all	child-pugh score numeric	36	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A6
+Finn2024	mRECIST_R	194	all	concentration	122	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	ng/ml	AFP level at baseline group <200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	mRECIST_R	194	all	concentration	128	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	ng/ml	AFP level at baseline group <400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	mRECIST_R	194	all	concentration	66	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	mRECIST_R	194	all	concentration	72	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	mRECIST_R	194	all	disease	11	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Alcohol
+Finn2024	mRECIST_R	194	all	disease	99	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease: hepatitis B
+Finn2024	mRECIST_R	194	all	disease	49	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2024	mRECIST_R	194	all	ecog	129	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 0
+Finn2024	mRECIST_R	194	all	ecog	65	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 1
+Finn2024	mRECIST_R	194	all	extrahepatic metastasis	93	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	mRECIST_R	194	all	extrahepatic metastasis	101	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	mRECIST_R	194	all	portal vein invasion	163	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	mRECIST_R	194	all	portal vein invasion	31	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	mRECIST_R	194	all	sex	31	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	mRECIST_R	194	all	sex	163	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	mRECIST_R	194	all	weight	131	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	bodyweight group >=60 kg (lenvatinib 12 mg/day)
+Finn2024	mRECIST_R	194	all	weight	63	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	bodyweight group <60 kg (lenvatinib 8 mg/day)
+Finn2024	mRECIST_CR	10	mRECIST_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	mRECIST_PR	184	mRECIST_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	RECIST_R	90	all	age	15	NA	NA	NA	NA	NA	NA	NA	75.0	NA	NA	NA	NA	yr	age group >=75 years
+Finn2024	RECIST_R	90	all	age	28	NA	NA	NA	NA	NA	NA	NA	65.0	75.0	NA	NA	NA	yr	age group >=65 to <75 years
+Finn2024	RECIST_R	90	all	age	47	NA	NA	NA	NA	NA	NA	NA	NA	65.0	NA	NA	NA	yr	age group <65 years
+Finn2024	RECIST_R	90	all	child-pugh score numeric	12	NA	NA	6.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A6
+Finn2024	RECIST_R	90	all	child-pugh score numeric	78	NA	NA	5.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	printed as Child-Pugh score A5
+Finn2024	RECIST_R	90	all	concentration	30	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	RECIST_R	90	all	concentration	34	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	NA	ng/ml	AFP level at baseline group >=200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	RECIST_R	90	all	concentration	56	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	200.0	NA	NA	NA	ng/ml	AFP level at baseline group <200 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	RECIST_R	90	all	concentration	60	alpha-fetoprotein	NA	NA	NA	NA	NA	NA	NA	400.0	NA	NA	NA	ng/ml	AFP level at baseline group <400 ng/mL; the table prints the groups split at 200 and at 400 ng/mL; tissue not printed, taken as serum
+Finn2024	RECIST_R	90	all	disease	5	NA	alcoholic liver disease	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Alcohol
+Finn2024	RECIST_R	90	all	disease	44	NA	hepatitis B	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease: hepatitis B
+Finn2024	RECIST_R	90	all	disease	27	NA	viral hepatitis	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	etiology of the liver disease printed as Hepatitis C; hepatitis C is missing from the vocabulary
+Finn2024	RECIST_R	90	all	ecog	24	NA	NA	1.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 1
+Finn2024	RECIST_R	90	all	ecog	66	NA	NA	0.0	NA	NA	NA	NA	NA	NA	NA	NA	NA	dimensionless	ECOG performance status 0
+Finn2024	RECIST_R	90	all	extrahepatic metastasis	33	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	RECIST_R	90	all	extrahepatic metastasis	57	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	printed as extrahepatic spread (EHS)
+Finn2024	RECIST_R	90	all	portal vein invasion	76	NA	N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	RECIST_R	90	all	portal vein invasion	14	NA	Y	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	macroscopic portal vein invasion (MPVI)
+Finn2024	RECIST_R	90	all	sex	15	NA	F	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	RECIST_R	90	all	sex	75	NA	M	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	RECIST_R	90	all	weight	25	NA	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	kg	bodyweight group <60 kg (lenvatinib 8 mg/day)
+Finn2024	RECIST_R	90	all	weight	65	NA	NA	NA	NA	NA	NA	NA	60.0	NA	NA	NA	NA	kg	bodyweight group >=60 kg (lenvatinib 12 mg/day)
+Finn2024	RECIST_CR	2	RECIST_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+Finn2024	RECIST_PR	88	RECIST_R	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

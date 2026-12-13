@@ -18,7 +18,7 @@ from pkpdsim.metadata import (
 )
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -238,11 +238,9 @@ class Tahara2017(LenvatinibSimulationExperiment):
             height=self.panel_height,
             width=self.panel_width * len(self.sources),
         )
-        plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, "day")), legend=True
-        )
+        plots = fig.create_plots(xaxis=self.axis(self.label_time, "day"), legend=True)
         for plot, (marker, sid) in zip(plots, self.relchanges.items(), strict=True):
-            plot.set_yaxis(self.axis_text(self.labels[sid], self.unit_relchange))
+            plot.set_yaxis(self.axis(self.labels[sid], self.unit_relchange))
             for arm in self.groups:
                 plot.add_data(
                     dataset=self.to_sid(f"{marker}_{arm}"),

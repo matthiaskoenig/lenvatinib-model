@@ -1,6 +1,6 @@
 # Lenvatinib body model
 
-Model `lenvatinib_body`, SBML Level 3 Version 2, read from lenvatinib\_body\_flat.xml, written by sbmlsim-core 0.86.0.
+Model `lenvatinib_body`, SBML Level 3 Version 2, read from lenvatinib\_body\_flat.xml, written by sbmlsim-core 0.87.0.
 
 Physiologically based pharmacokinetic (PBPK) model lenvatinib (body model)
 

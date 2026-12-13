@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pkpdsim.model import ExtraAction, FigureSettings, PKPDModel, PKPDReleaseSettings
 from sbmlsim.project import CheckSettings, SimulatorSettings
-from sbmlsim.release.settings import Author
+from sbmlsim.release.settings import Author, FigurePage
 
 from pkdb_models.models.lenvatinib.tolerances import ABSOLUTE_TOLERANCE
 
@@ -90,7 +90,7 @@ MODEL = PKPDModel(
     release=PKPDReleaseSettings(
         title="Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib",
         repository="matthiaskoenig/lenvatinib-model",
-        doi="",
+        doi="10.5281/zenodo.25137712",
         authors=(
             # the ORCIDs of the Zenodo records of the other models (apixaban)
             Author("Bedón, Shelee", "0009-0005-9147-0028", "Freie Universität Berlin"),
@@ -146,6 +146,13 @@ MODEL = PKPDModel(
         ),
         first_year=2026,
         data_license=None,
+        # the figures of the manuscript (the action `manuscript`) as a page of
+        # the site of the release
+        figure_pages=(
+            FigurePage(
+                action="manuscript", folder="manuscript", title="Manuscript figures"
+            ),
+        ),
     ),
 )
 """The lenvatinib model: its commands, see `pkpdsim.model`."""

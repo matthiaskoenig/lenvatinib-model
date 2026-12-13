@@ -16,7 +16,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -155,15 +155,13 @@ class Shumaker2015a(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
         # linear scale and log scale (Fig1)
-        plots[0].set_xaxis(
-            self.axis_text(self.label_time, self.unit_time), min=-1, max=49
-        )
-        plots[0].set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+        plots[0].set_xaxis(self.axis(self.label_time, self.unit_time, min=-1, max=49))
+        plots[0].set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
         plots[1].set_yaxis(
-            self.axis_text(self.label_lvn_plasma, self.unit_lvn), scale="log", min=0.5
+            self.axis(self.label_lvn_plasma, self.unit_lvn, scale="log", min=0.5)
         )
         for plot in plots:
             for sid, name in self.infos_pk.items():

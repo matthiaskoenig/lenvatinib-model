@@ -57,16 +57,36 @@ class Finn2024(LenvatinibSimulationExperiment):
 
     @classmethod
     def draw_spider(
-        cls, experiment: LenvatinibSimulationExperiment, plot: ChartPlot, fig_id: str
+        cls,
+        experiment: LenvatinibSimulationExperiment,
+        plot: ChartPlot,
+        fig_id: str,
+        *,
+        legend: str | None = None,
     ) -> None:
-        """Draw the change of the SLD of every responder over the weeks."""
+        """Draw the change of the SLD of every responder over the weeks.
+
+        With a legend group `legend` the responders and their means are one
+        entry (a tuple of the plot), two entries without.
+        """
         df = experiment.load_dataframe(fig_id, study=cls.__name__)
         n = df["individual"].nunique()
-        tumor_charts.spider(plot, df, label=experiment.with_n("Finn2024 responders", n))
+        if legend is None:
+            tumor_charts.spider(
+                plot, df, label=experiment.with_n("Finn2024 responders", n)
+            )
+            tumor_charts.mean_sd(
+                plot,
+                tumor_charts.binned_mean_sd(df),
+                label=experiment.with_n("Finn2024 mean, SD", n),
+            )
+            return
+        tumor_charts.spider(plot, df, legend=legend)
         tumor_charts.mean_sd(
             plot,
             tumor_charts.binned_mean_sd(df),
-            label=experiment.with_n("Finn2024 mean, SD", n),
+            label=experiment.with_n("Finn2024, mean, SD", n),
+            legend=legend,
         )
 
     @classmethod

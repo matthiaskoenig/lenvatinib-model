@@ -1,9 +1,9 @@
 {
   "experiment_id": "Nakamichi2015",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_female_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -20543,6 +20543,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Plasma lenvatinib [nM] over time [h] in 4 panels (day 1; day 15). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -20553,8 +20554,8 @@
             "xaxis": {
               "sid": "Fig1__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -1,
               "max": 25,
@@ -20565,8 +20566,8 @@
             "yaxis": {
               "sid": "Fig1__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20720,8 +20721,8 @@
             "xaxis": {
               "sid": "Fig1__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -1,
               "max": 25,
@@ -20732,8 +20733,8 @@
             "yaxis": {
               "sid": "Fig1__plot1_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LOG10",
               "min": 10,
               "max": null,
@@ -20887,8 +20888,8 @@
             "xaxis": {
               "sid": "Fig1__plot2_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": 335,
               "max": 361,
@@ -20899,8 +20900,8 @@
             "yaxis": {
               "sid": "Fig1__plot2_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21054,8 +21055,8 @@
             "xaxis": {
               "sid": "Fig1__plot3_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": 335,
               "max": 361,
@@ -21066,8 +21067,8 @@
             "yaxis": {
               "sid": "Fig1__plot3_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LOG10",
               "min": 10,
               "max": null,
@@ -21223,6 +21224,7 @@
       "width": 7.7,
       "height": 5.7,
       "settings": {},
+      "caption": "Plasma VEGF [ng/l] over time [day]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.",
       "subplots": [
         {
           "sid": null,
@@ -21233,8 +21235,8 @@
             "xaxis": {
               "sid": "Fig3__plot0_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21245,8 +21247,8 @@
             "yaxis": {
               "sid": "Fig3__plot0_yaxis",
               "name": "plasma VEGF [ng/l]",
-              "label": "plasma VEGF [ng/l]",
-              "unit": null,
+              "label": "plasma VEGF",
+              "unit": "ng/l",
               "scale": "LINEAR",
               "min": null,
               "max": null,

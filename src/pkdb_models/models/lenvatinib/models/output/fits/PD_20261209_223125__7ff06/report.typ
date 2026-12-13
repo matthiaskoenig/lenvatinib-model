@@ -87,7 +87,7 @@ with the number $n$ of data points of the training data and the number $n_p$ of 
 
 == Provenance
 
-The fit PD\_20261209\_223125\_\_7ff06 was run on 2026-12-09 21:31:53 UTC with sbmlsim 0.72.1 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.75.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1234). The models and data were those of commit #raw("2b0291260eac0adec8a1f36943be7a8536091d15") of #raw("/datam2/worktrees/pkdb-lvn-figures") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PD_20261209_223125__7ff06>). The fit kept the values #raw("lag_ref_lvn") \= 5.22029, #raw("t50_dis_lvn") \= 101.227, #raw("shape_dis_lvn") \= 0.92392, #raw("f_lag_fed_lvn") \= 20, #raw("LI__LVN2MX_k") \= 1.76474, #raw("LI__LVN2M2_k") \= 0.122513, #raw("ftissue_lvn") \= 13616.4, #raw("Kp_lvn") \= 0.428298, #raw("f_reabsorbed_lvn") \= 0.610907, #raw("f_reabsorbed_lvn_m2") \= 0.001, #raw("f_reabsorbed_lvn_mx") \= 0.0208959, #raw("LI__M2EXBI_k") \= 1.80128 and #raw("LI__MXEXBI_k") \= 0.116557 of the model fixed.
+The fit PD\_20261209\_223125\_\_7ff06 was run on 2026-12-09 21:31:53 UTC with sbmlsim 0.72.1 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.75.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1234). The models and data were those of commit #raw("2b0291260eac0adec8a1f36943be7a8536091d15") of #raw("https://github.com/matthiaskoenig/pkdb_models") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PD_20261209_223125__7ff06>). The fit kept the values #raw("lag_ref_lvn") \= 5.22029, #raw("t50_dis_lvn") \= 101.227, #raw("shape_dis_lvn") \= 0.92392, #raw("f_lag_fed_lvn") \= 20, #raw("LI__LVN2MX_k") \= 1.76474, #raw("LI__LVN2M2_k") \= 0.122513, #raw("ftissue_lvn") \= 13616.4, #raw("Kp_lvn") \= 0.428298, #raw("f_reabsorbed_lvn") \= 0.610907, #raw("f_reabsorbed_lvn_m2") \= 0.001, #raw("f_reabsorbed_lvn_mx") \= 0.0208959, #raw("LI__M2EXBI_k") \= 1.80128 and #raw("LI__MXEXBI_k") \= 0.116557 of the model fixed.
 
 #figure(
   table(
@@ -489,7 +489,7 @@ The fit PD\_20261209\_223125\_\_7ff06 was run on 2026-12-09 21:31:53 UTC with sb
   [NumPy],
   [2.5.5],
   [Repository],
-  raw("/datam2/worktrees/pkdb-lvn-figures"),
+  raw("https://github.com/matthiaskoenig/pkdb_models"),
   [Commit],
   raw("2b0291260eac0adec8a1f36943be7a8536091d15"),
   [Uncommitted changes],

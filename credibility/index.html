@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -704,7 +711,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -987,7 +994,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1281,7 +1288,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1542,7 +1549,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="mono">numerical_solver_error</td>
           <td class="num">35</td>
           <td class="num">3.44e-07</td>
-          <td class="mono wrap">Shumaker2014a.fm_free_lenvatinib_multi at 2880</td>
+          <td class="mono wrap">Shumaker2014a.fm_lenvatinib_multi at 2880</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -1581,7 +1588,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1589,7 +1596,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 3.4e-07 of 35 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Shumaker2014a.fm_free_lenvatinib_multi at 2880, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 3.4e-07 of 35 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Shumaker2014a.fm_lenvatinib_multi at 2880, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1837,7 +1844,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="mono">numerical_solver_error</td>
           <td class="num">87</td>
           <td class="num">2.72e-07</td>
-          <td class="mono wrap">PMDA2015.fm_unbound_lenvatinib_mild at 2880</td>
+          <td class="mono wrap">PMDA2015.fm_total_lenvatinib_mild at 2880</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -1876,7 +1883,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1884,7 +1891,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.7e-07 of 87 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at PMDA2015.fm_unbound_lenvatinib_mild at 2880, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.7e-07 of 87 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at PMDA2015.fm_total_lenvatinib_mild at 2880, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -2169,7 +2176,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -2470,7 +2477,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -2751,7 +2758,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; male: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; male: &#39;PD__Tg_ratio&#39; changes by 0.00125 from 1 without a change; female: &#39;PD__Vs_tumor&#39; changes by 0.00373 from 0.647 without a change; female: &#39;PD__Vr_tumor&#39; changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of &#39;GU__Clumen_st_lvn&#39; to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -2903,8 +2910,8 @@ td.status .soft { font-size: 12.5px; }
         <td class="named">mass balance<br><span class="soft">The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term.</span></td>
         <td class="mono">numerical_code_verification</td>
         <td class="num">10</td>
-        <td class="num">2.81e-15</td>
-        <td class="mono wrap">female Ri_lvn</td>
+        <td class="num">3.26e-15</td>
+        <td class="mono wrap">male Ri_lvn</td>
         <td><span class="state passed">passed</span></td>
       </tr>
       <tr>
@@ -2969,49 +2976,49 @@ td.status .soft { font-size: 12.5px; }
       <td class="mono">IVDOSE_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.362, urine 0.232, feces 0.407</td>
-      <td class="num">4.44e-16</td>
+      <td class="num">7.4e-16</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">Ri_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.37, urine 0.231, feces 0.399</td>
-      <td class="num">7.4e-16</td>
+      <td class="num">3.26e-15</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">PODOSE_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.419, urine 0.22, feces 0.362</td>
-      <td class="num">5.92e-16</td>
+      <td class="num">1.33e-15</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">SOLDOSE_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.351, urine 0.228, feces 0.421</td>
-      <td class="num">1.18e-15</td>
+      <td class="num">1.04e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">IVDOSE_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.511, urine 0.251, feces 0.238</td>
-      <td class="num">7.4e-16</td>
+      <td class="num">1.63e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">Ri_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.518, urine 0.251, feces 0.231</td>
-      <td class="num">2.81e-15</td>
+      <td class="num">1.93e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">PODOSE_lvn</td>
       <td class="num">0.0234</td>
       <td class="mono wrap">body 0.554, urine 0.24, feces 0.206</td>
-      <td class="num">1.33e-15</td>
+      <td class="num">1.48e-16</td>
     </tr>
     <tr>
       <td>female</td>
@@ -3210,12 +3217,12 @@ td.status .soft { font-size: 12.5px; }
       <dt>adopted fits</dt><dd class="mono">PK_20261212_052405__8a168
 PD_20261212_160353__c7ab1
 TUMOR_20261212_054625__c7ce7</dd>
-      <dt>sbmlsim</dt><dd class="mono">0.75.2</dd>
+      <dt>sbmlsim</dt><dd class="mono">0.79.2</dd>
       <dt>sbmlutils</dt><dd class="mono">0.23.0</dd>
-      <dt>sbmlsim-core</dt><dd class="mono">0.86.0</dd>
-      <dt>pkpdsim</dt><dd class="mono">0.66.0</dd>
-      <dt>commit</dt><dd class="mono">a68af39979d870ad8b7ec478c30b675ffd701872</dd>
-      <dt>date</dt><dd class="mono">2026-12-12T23:07:17+01:00</dd>
+      <dt>sbmlsim-core</dt><dd class="mono">0.87.0</dd>
+      <dt>pkpdsim</dt><dd class="mono">0.67.0</dd>
+      <dt>commit</dt><dd class="mono">f6de3463925654f4c1c342189e8f4c62b43e047b</dd>
+      <dt>date</dt><dd class="mono">2026-12-13T17:33:26+01:00</dd>
       <dt>lock</dt><dd><span class="soft">the declaration has no lock</span></dd>
     </dl>
   </div>
@@ -3223,7 +3230,7 @@ TUMOR_20261212_054625__c7ce7</dd>
 </main>
 
 <footer>
-created by sbmlsim 0.75.2 on 2026-12-12T23:07:17+01:00</footer>
+created by sbmlsim 0.79.2 on 2026-12-13T17:33:26+01:00</footer>
 
 <div id="lightbox"></div>
 

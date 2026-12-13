@@ -194,7 +194,8 @@
       "kind": "log",
       "bounds": {},
       "start": {},
-      "on_nonpositive": "exclude"
+      "on_nonpositive": "exclude",
+      "on_predose": "keep"
     }
   },
   "cost": 6.025706308910458,

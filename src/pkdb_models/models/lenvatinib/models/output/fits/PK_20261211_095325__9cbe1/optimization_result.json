@@ -423,7 +423,8 @@
       "kind": "log",
       "bounds": {},
       "start": {},
-      "on_nonpositive": "exclude"
+      "on_nonpositive": "exclude",
+      "on_predose": "keep"
     }
   },
   "provenance": {
@@ -438,7 +439,7 @@
       "optimizer": {
         "sampling": "SamplingType.START"
       },
-      "start": "/datam2/worktrees/pkdb-lvn-thyroid/pkdb_models/models/lenvatinib/results/fit/PK_20261211_094600__6ac3e",
+      "start": "PK_20261211_094600__6ac3e",
       "fixed_fits": [
         "PD_20261209_223125__7ff06"
       ]
@@ -455,9 +456,9 @@
       "numpy": "2.5.5"
     },
     "git": {
-      "root": "/datam2/worktrees/pkdb-lvn-thyroid",
       "sha": "7372470dcc88cb0a78cb7c849fabcf94b8354866",
-      "dirty": true
+      "dirty": true,
+      "repository": "https://github.com/matthiaskoenig/pkdb_models"
     },
     "files": {
       "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_FigS1.tsv": "9a34ea198812259c3aeed4a7e05503fba1034a5c80fb54ef5bcdf624c9b10a3e",

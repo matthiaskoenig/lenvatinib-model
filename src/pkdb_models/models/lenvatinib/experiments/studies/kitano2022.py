@@ -18,7 +18,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 from sbmlsim.units import Quantity
 
@@ -262,11 +262,9 @@ class Kitano2022(LenvatinibSimulationExperiment):
             height=self.panel_height * 2,
             width=self.panel_width * 2,
         )
-        plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, "day")), legend=True
-        )
+        plots = fig.create_plots(xaxis=self.axis(self.label_time, "day"), legend=True)
         for plot, (sid, marker) in zip(plots, self.infos_pd.items(), strict=True):
-            plot.set_yaxis(self.axis_text(self.labels[sid], self.unit_biomarker))
+            plot.set_yaxis(self.axis(self.labels[sid], self.unit_biomarker))
             plot.add_data(
                 task="task_LVN20M_PD",
                 xid="time",
@@ -289,18 +287,16 @@ class Kitano2022(LenvatinibSimulationExperiment):
             experiment=self, sid="FigS2", name=f"{self.__class__.__name__}", num_rows=2
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
-        plots[1].set_xaxis(
-            self.axis_text(self.label_time, self.unit_time), min=334, max=362
-        )
+        plots[1].set_xaxis(self.axis(self.label_time, self.unit_time, min=334, max=362))
         for group in self.groups:
             if group.endswith("D1"):
                 kp = 0
             elif group.endswith("D15"):
                 kp = 1
 
-            plots[kp].set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+            plots[kp].set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
             for sid, name in self.infos_pk.items():
                 # simulation
                 plots[kp].add_data(

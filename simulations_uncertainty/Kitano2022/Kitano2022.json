@@ -1,9 +1,9 @@
 {
   "experiment_id": "Kitano2022",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -12385,6 +12385,7 @@
       "width": null,
       "height": null,
       "settings": {},
+      "caption": "Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -12395,8 +12396,8 @@
             "xaxis": {
               "sid": "FigS2__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12407,8 +12408,8 @@
             "yaxis": {
               "sid": "FigS2__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12502,8 +12503,8 @@
             "xaxis": {
               "sid": "FigS2__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": 334,
               "max": 362,
@@ -12514,8 +12515,8 @@
             "yaxis": {
               "sid": "FigS2__plot1_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12611,6 +12612,7 @@
       "width": 15.4,
       "height": 11.4,
       "settings": {},
+      "caption": "VEGF serum [ng/l], ANG2 serum [ng/l], FGF19 serum [ng/l] and FGF23 serum [ng/l] over time [day] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.",
       "subplots": [
         {
           "sid": null,
@@ -12621,8 +12623,8 @@
             "xaxis": {
               "sid": "FigS3__plot0_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12633,8 +12635,8 @@
             "yaxis": {
               "sid": "FigS3__plot0_yaxis",
               "name": "VEGF serum [ng/l]",
-              "label": "VEGF serum [ng/l]",
-              "unit": null,
+              "label": "VEGF serum",
+              "unit": "ng/l",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12721,8 +12723,8 @@
             "xaxis": {
               "sid": "FigS3__plot1_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12733,8 +12735,8 @@
             "yaxis": {
               "sid": "FigS3__plot1_yaxis",
               "name": "ANG2 serum [ng/l]",
-              "label": "ANG2 serum [ng/l]",
-              "unit": null,
+              "label": "ANG2 serum",
+              "unit": "ng/l",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12821,8 +12823,8 @@
             "xaxis": {
               "sid": "FigS3__plot2_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12833,8 +12835,8 @@
             "yaxis": {
               "sid": "FigS3__plot2_yaxis",
               "name": "FGF19 serum [ng/l]",
-              "label": "FGF19 serum [ng/l]",
-              "unit": null,
+              "label": "FGF19 serum",
+              "unit": "ng/l",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12921,8 +12923,8 @@
             "xaxis": {
               "sid": "FigS3__plot3_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -12933,8 +12935,8 @@
             "yaxis": {
               "sid": "FigS3__plot3_yaxis",
               "name": "FGF23 serum [ng/l]",
-              "label": "FGF23 serum [ng/l]",
-              "unit": null,
+              "label": "FGF23 serum",
+              "unit": "ng/l",
               "scale": "LINEAR",
               "min": null,
               "max": null,

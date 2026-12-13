@@ -85,7 +85,7 @@ The residuals of the likelihood are in units of the noise, so the covariance is 
 
 == Provenance
 
-The fit PK\_20261212\_052405\_\_8a168 was run on 2026-12-12 04:24:15 UTC with sbmlsim 0.74.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.82.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("61e9f841d71d69005773c55e296d27b61a94d6da") of #raw("/datam2/worktrees/pkdb-lvn-thyroid") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261212_052405__8a168>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.742254, #raw("PD__Emax_ANG2") \= 0.812955, #raw("PD__Emax_FGF19") \= 5.19149, #raw("PD__Emax_FGF23") \= 5.42055, #raw("PD__kout_FGF19") \= $2.85 dot 10^(-5)$, #raw("PD__kout_FGF23") \= $3.53 dot 10^(-5)$, #raw("PD__kg_tumor") \= $2 dot 10^(-6)$, #raw("PD__kd_tumor") \= $2.9 dot 10^(-4)$, #raw("PD__f_res_tumor") \= 0.352908, #raw("PD__Emax_growth_tumor") \= 3.3742 and #raw("PD__k_clear_tumor") \= $2.26 dot 10^(-5)$ of the model fixed.
+The fit PK\_20261212\_052405\_\_8a168 was run on 2026-12-12 04:24:15 UTC with sbmlsim 0.74.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.82.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("61e9f841d71d69005773c55e296d27b61a94d6da") of #raw("https://github.com/matthiaskoenig/pkdb_models") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261212_052405__8a168>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.742254, #raw("PD__Emax_ANG2") \= 0.812955, #raw("PD__Emax_FGF19") \= 5.19149, #raw("PD__Emax_FGF23") \= 5.42055, #raw("PD__kout_FGF19") \= $2.85 dot 10^(-5)$, #raw("PD__kout_FGF23") \= $3.53 dot 10^(-5)$, #raw("PD__kg_tumor") \= $2 dot 10^(-6)$, #raw("PD__kd_tumor") \= $2.9 dot 10^(-4)$, #raw("PD__f_res_tumor") \= 0.352908, #raw("PD__Emax_growth_tumor") \= 3.3742 and #raw("PD__k_clear_tumor") \= $2.26 dot 10^(-5)$ of the model fixed.
 
 #figure(
   table(
@@ -801,7 +801,7 @@ The fit PK\_20261212\_052405\_\_8a168 was run on 2026-12-12 04:24:15 UTC with sb
   [NumPy],
   [2.5.5],
   [Repository],
-  raw("/datam2/worktrees/pkdb-lvn-thyroid"),
+  raw("https://github.com/matthiaskoenig/pkdb_models"),
   [Commit],
   raw("61e9f841d71d69005773c55e296d27b61a94d6da"),
   [Uncommitted changes],

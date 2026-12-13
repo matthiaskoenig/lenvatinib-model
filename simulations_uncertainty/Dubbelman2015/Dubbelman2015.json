@@ -1,9 +1,9 @@
 {
   "experiment_id": "Dubbelman2015",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -4163,6 +4163,7 @@
       "width": 23.1,
       "height": 17.1,
       "settings": {},
+      "caption": "Plasma lenvatinib [nM], plasma M2 [nM], plasma radioactivity [nM], lenvatinib in urine [\u03bcmol], M2 in urine [\u03bcmol] and 4 other quantities over time [h] in 9 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -4173,8 +4174,8 @@
             "xaxis": {
               "sid": "PK__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 170,
@@ -4185,8 +4186,8 @@
             "yaxis": {
               "sid": "PK__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LOG10",
               "min": 0.2,
               "max": null,
@@ -4280,8 +4281,8 @@
             "xaxis": {
               "sid": "PK__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 170,
@@ -4292,8 +4293,8 @@
             "yaxis": {
               "sid": "PK__plot1_yaxis",
               "name": "plasma M2 [nM]",
-              "label": "plasma M2 [nM]",
-              "unit": null,
+              "label": "plasma M2",
+              "unit": "nM",
               "scale": "LOG10",
               "min": 0.05,
               "max": null,
@@ -4387,8 +4388,8 @@
             "xaxis": {
               "sid": "PK__plot2_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 170,
@@ -4399,8 +4400,8 @@
             "yaxis": {
               "sid": "PK__plot2_yaxis",
               "name": "plasma radioactivity [nM]",
-              "label": "plasma radioactivity [nM]",
-              "unit": null,
+              "label": "plasma radioactivity",
+              "unit": "nM",
               "scale": "LOG10",
               "min": 2.0,
               "max": null,
@@ -4494,8 +4495,8 @@
             "xaxis": {
               "sid": "PK__plot3_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -4506,8 +4507,8 @@
             "yaxis": {
               "sid": "PK__plot3_yaxis",
               "name": "lenvatinib in urine [\u03bcmol]",
-              "label": "lenvatinib in urine [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -4601,8 +4602,8 @@
             "xaxis": {
               "sid": "PK__plot4_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -4613,8 +4614,8 @@
             "yaxis": {
               "sid": "PK__plot4_yaxis",
               "name": "M2 in urine [\u03bcmol]",
-              "label": "M2 in urine [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -4708,8 +4709,8 @@
             "xaxis": {
               "sid": "PK__plot5_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -4720,8 +4721,8 @@
             "yaxis": {
               "sid": "PK__plot5_yaxis",
               "name": "radioactivity in urine [\u03bcmol]",
-              "label": "radioactivity in urine [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -4815,8 +4816,8 @@
             "xaxis": {
               "sid": "PK__plot6_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -4827,8 +4828,8 @@
             "yaxis": {
               "sid": "PK__plot6_yaxis",
               "name": "lenvatinib in feces [\u03bcmol]",
-              "label": "lenvatinib in feces [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -4922,8 +4923,8 @@
             "xaxis": {
               "sid": "PK__plot7_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -4934,8 +4935,8 @@
             "yaxis": {
               "sid": "PK__plot7_yaxis",
               "name": "M2 in feces [\u03bcmol]",
-              "label": "M2 in feces [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -5029,8 +5030,8 @@
             "xaxis": {
               "sid": "PK__plot8_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": -2,
               "max": 250,
@@ -5041,8 +5042,8 @@
             "yaxis": {
               "sid": "PK__plot8_yaxis",
               "name": "radioactivity in feces [\u03bcmol]",
-              "label": "radioactivity in feces [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,

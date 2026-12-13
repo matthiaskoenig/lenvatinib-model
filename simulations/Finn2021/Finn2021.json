@@ -1,9 +1,9 @@
 {
   "experiment_id": "Finn2021",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -1578,6 +1578,7 @@
       "width": 15.4,
       "height": 11.4,
       "settings": {},
+      "caption": "VEGF change [%], ANG2 change [%], FGF19 change [%] and FGF23 change [%] over time [day] in 4 panels. Lines are the simulations of the model and markers the measured data.",
       "subplots": [
         {
           "sid": null,
@@ -1588,8 +1589,8 @@
             "xaxis": {
               "sid": "FigPD__plot0_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -1600,8 +1601,8 @@
             "yaxis": {
               "sid": "FigPD__plot0_yaxis",
               "name": "VEGF change [%]",
-              "label": "VEGF change [%]",
-              "unit": null,
+              "label": "VEGF change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -1736,8 +1737,8 @@
             "xaxis": {
               "sid": "FigPD__plot1_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -1748,8 +1749,8 @@
             "yaxis": {
               "sid": "FigPD__plot1_yaxis",
               "name": "ANG2 change [%]",
-              "label": "ANG2 change [%]",
-              "unit": null,
+              "label": "ANG2 change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -1884,8 +1885,8 @@
             "xaxis": {
               "sid": "FigPD__plot2_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -1896,8 +1897,8 @@
             "yaxis": {
               "sid": "FigPD__plot2_yaxis",
               "name": "FGF19 change [%]",
-              "label": "FGF19 change [%]",
-              "unit": null,
+              "label": "FGF19 change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -2032,8 +2033,8 @@
             "xaxis": {
               "sid": "FigPD__plot3_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -2044,8 +2045,8 @@
             "yaxis": {
               "sid": "FigPD__plot3_yaxis",
               "name": "FGF23 change [%]",
-              "label": "FGF23 change [%]",
-              "unit": null,
+              "label": "FGF23 change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,

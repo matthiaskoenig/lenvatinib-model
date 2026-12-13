@@ -75,7 +75,7 @@ class NCT00784303(LenvatinibSimulationExperiment):
             size=6.0,
             color="tab:gray",
             marker_edge="black",
-            label=experiment.with_n("Study 201 (mean, SD)", df["count"]),
+            label=experiment.with_n("Study 201", df["count"]),
         )
 
     @classmethod

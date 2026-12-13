@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -261,100 +268,90 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">
 <a href="LenvatinibParameterScan_timecourse__dose_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__dose_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="timecourse__dose_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__dose_scan.spec.js">
+<figure data-figure="timecourse__dose_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__dose_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_timecourse__dose_scan.svg" alt="timecourse__dose_scan" width="1296" height="1152">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">timecourse__food_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_timecourse__food_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__food_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="timecourse__food_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__food_scan.spec.js">
+<figure data-figure="timecourse__food_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__food_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_timecourse__food_scan.svg" alt="timecourse__food_scan" width="1296" height="1152">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">timecourse__hepatic_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_timecourse__hepatic_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__hepatic_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="timecourse__hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__hepatic_scan.spec.js">
+<figure data-figure="timecourse__hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__hepatic_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_timecourse__hepatic_scan.svg" alt="timecourse__hepatic_scan" width="1296" height="1152">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">timecourse__renal_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_timecourse__renal_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__renal_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="timecourse__renal_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__renal_scan.spec.js">
+<figure data-figure="timecourse__renal_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__renal_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_timecourse__renal_scan.svg" alt="timecourse__renal_scan" width="1296" height="1152">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">timecourse__cyp3a4_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_timecourse__cyp3a4_scan.svg">svg</a><a href="LenvatinibParameterScan_timecourse__cyp3a4_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="timecourse__cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__cyp3a4_scan.spec.js">
+<figure data-figure="timecourse__cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_timecourse__cyp3a4_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_timecourse__cyp3a4_scan.svg" alt="timecourse__cyp3a4_scan" width="1296" height="1152">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">pk_dose_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_pk_dose_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_dose_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="pk_dose_scan" data-figure-spec-src="LenvatinibParameterScan_pk_dose_scan.spec.js">
+<figure data-figure="pk_dose_scan" data-figure-spec-src="LenvatinibParameterScan_pk_dose_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_pk_dose_scan.svg" alt="pk_dose_scan" width="2160" height="720">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">pk_food_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_pk_food_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_food_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="pk_food_scan" data-figure-spec-src="LenvatinibParameterScan_pk_food_scan.spec.js">
+<figure data-figure="pk_food_scan" data-figure-spec-src="LenvatinibParameterScan_pk_food_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_pk_food_scan.svg" alt="pk_food_scan" width="2160" height="720">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">pk_hepatic_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_pk_hepatic_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_hepatic_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="pk_hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_pk_hepatic_scan.spec.js">
+<figure data-figure="pk_hepatic_scan" data-figure-spec-src="LenvatinibParameterScan_pk_hepatic_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_pk_hepatic_scan.svg" alt="pk_hepatic_scan" width="2160" height="720">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">pk_renal_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_pk_renal_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_renal_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="pk_renal_scan" data-figure-spec-src="LenvatinibParameterScan_pk_renal_scan.spec.js">
+<figure data-figure="pk_renal_scan" data-figure-spec-src="LenvatinibParameterScan_pk_renal_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_pk_renal_scan.svg" alt="pk_renal_scan" width="2160" height="720">
-</figure>
-  </div>
+</figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">pk_cyp3a4_scan</span>
       <span class="exp">
 <a href="LenvatinibParameterScan_pk_cyp3a4_scan.svg">svg</a><a href="LenvatinibParameterScan_pk_cyp3a4_scan.json">spec</a>      </span>
     </header>
-    <figure data-figure="pk_cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_pk_cyp3a4_scan.spec.js">
+<figure data-figure="pk_cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan_pk_cyp3a4_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan_pk_cyp3a4_scan.svg" alt="pk_cyp3a4_scan" width="2160" height="720">
-</figure>
-  </div>
+</figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 

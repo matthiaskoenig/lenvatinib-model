@@ -19,7 +19,7 @@ from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -249,10 +249,8 @@ class Nakamichi2015(LenvatinibSimulationExperiment):
             height=self.panel_height,
             width=self.panel_width,
         )
-        plot = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, "day")), legend=True
-        )[0]
-        plot.set_yaxis(self.axis_text("plasma VEGF", self.unit_biomarker))
+        plot = fig.create_plots(xaxis=self.axis(self.label_time, "day"), legend=True)[0]
+        plot.set_yaxis(self.axis("plasma VEGF", self.unit_biomarker))
         plot.add_data(
             task="task_LVN_PD",
             xid="time",
@@ -281,7 +279,7 @@ class Nakamichi2015(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
         # rows: day 1 (single dose), day 15 (15th daily dose); columns: linear
         # and log scale
@@ -289,17 +287,15 @@ class Nakamichi2015(LenvatinibSimulationExperiment):
             # day 15 follows the 15th dose at 336 hr
             start = 0 if kp < 2 else 336
             plot.set_xaxis(
-                self.axis_text(self.label_time, self.unit_time),
-                min=start - 1,
-                max=start + 25,
+                self.axis(
+                    self.label_time, self.unit_time, min=start - 1, max=start + 25
+                )
             )
             if kp % 2 == 0:
-                plot.set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+                plot.set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
             else:
                 plot.set_yaxis(
-                    self.axis_text(self.label_lvn_plasma, self.unit_lvn),
-                    scale="log",
-                    min=10,
+                    self.axis(self.label_lvn_plasma, self.unit_lvn, scale="log", min=10)
                 )
             plot.title = "day 1" if kp < 2 else "day 15"
 

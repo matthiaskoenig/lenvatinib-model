@@ -644,7 +644,7 @@
       "numpy": "2.5.5"
     },
     "git": {
-      "root": "/datam2/worktrees/pkdb-lvn-thyroid",
+      "repository": "https://github.com/matthiaskoenig/pkdb_models",
       "sha": "61e9f841d71d69005773c55e296d27b61a94d6da",
       "dirty": true
     },

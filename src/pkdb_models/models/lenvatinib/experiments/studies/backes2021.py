@@ -17,7 +17,7 @@ from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -183,18 +183,16 @@ class Backes2021(LenvatinibSimulationExperiment):
             experiment=self, sid="FigS1", name=f"{self.__class__.__name__}", num_rows=2
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
-        plots[1].set_xaxis(
-            self.axis_text(self.label_time, self.unit_time), min=334, max=344
-        )
+        plots[1].set_xaxis(self.axis(self.label_time, self.unit_time, min=334, max=344))
         for group in self.groups:
             if group.endswith("D1"):
                 kp = 0
             elif group.endswith("D15"):
                 kp = 1
 
-            plots[kp].set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+            plots[kp].set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
             for sid in self.infos_pk:
                 name = self.infos_pk[sid]
 

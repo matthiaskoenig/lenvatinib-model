@@ -17,7 +17,7 @@ from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -184,28 +184,27 @@ class Yamada2011(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
         # rows: single dose (Fig1A, up to 168 h) and the last dose of twice
         # daily dosing (Fig1B, up to 12 h); columns: linear and log scale
         for kp, plot in enumerate(plots):
             if kp % 2 == 0:
-                plot.set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+                plot.set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
             else:
                 plot.set_yaxis(
-                    self.axis_text(self.label_lvn_plasma, self.unit_lvn),
-                    scale="log",
-                    min=0.2 if kp == 1 else 4,
+                    self.axis(
+                        self.label_lvn_plasma,
+                        self.unit_lvn,
+                        scale="log",
+                        min=0.2 if kp == 1 else 4,
+                    )
                 )
-        plots[0].set_xaxis(
-            self.axis_text(self.label_time, self.unit_time), min=-1, max=25
-        )
-        plots[1].set_xaxis(
-            self.axis_text(self.label_time, self.unit_time), min=-2, max=170
-        )
+        plots[0].set_xaxis(self.axis(self.label_time, self.unit_time, min=-1, max=25))
+        plots[1].set_xaxis(self.axis(self.label_time, self.unit_time, min=-2, max=170))
         for plot in plots[2:]:
             plot.set_xaxis(
-                self.axis_text(self.label_time, self.unit_time), min=-0.5, max=12.5
+                self.axis(self.label_time, self.unit_time, min=-0.5, max=12.5)
             )
         plots[0].title = plots[1].title = "single dose"
         plots[2].title = plots[3].title = "twice daily, day 14"

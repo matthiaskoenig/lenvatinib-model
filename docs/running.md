@@ -23,6 +23,7 @@ uv run python -m sbmlsim.run factory specs/factory.json --out results/factory
 uv run python -m sbmlsim.run simulate specs/simulate.json --out results/simulate
 uv run python -m sbmlsim.run simulate specs/uncertainty.json --out results/uncertainty
 uv run python -m sbmlsim.run report specs/report.json --out results/report
+uv run python -m sbmlsim.run action specs/figures_manuscript.json --out results/figures_manuscript
 uv run python -m sbmlsim.run credibility specs/credibility.json --out results/credibility
 ```
 
@@ -69,6 +70,7 @@ python -m sbmlsim.run factory specs/factory.json --out results/factory
 python -m sbmlsim.run simulate specs/simulate.json --out results/simulate
 python -m sbmlsim.run simulate specs/uncertainty.json --out results/uncertainty
 python -m sbmlsim.run report specs/report.json --out results/report
+python -m sbmlsim.run action specs/figures_manuscript.json --out results/figures_manuscript
 python -m sbmlsim.run credibility specs/credibility.json --out results/credibility
 ```
 
@@ -87,6 +89,7 @@ uv run python -m sbmlsim.run factory specs/factory.json --out /results/factory
 uv run python -m sbmlsim.run simulate specs/simulate.json --out /results/simulate
 uv run python -m sbmlsim.run simulate specs/uncertainty.json --out /results/uncertainty
 uv run python -m sbmlsim.run report specs/report.json --out /results/report
+uv run python -m sbmlsim.run action specs/figures_manuscript.json --out /results/figures_manuscript
 uv run python -m sbmlsim.run credibility specs/credibility.json --out /results/credibility
 ```
 

@@ -8,14 +8,14 @@
       "TUMOR_20261212_054625__c7ce7"
     ],
     "versions": {
-      "sbmlsim": "0.75.2",
+      "sbmlsim": "0.79.2",
       "sbmlutils": "0.23.0",
-      "sbmlsim-core": "0.86.0",
-      "pkpdsim": "0.66.0"
+      "sbmlsim-core": "0.87.0",
+      "pkpdsim": "0.67.0"
     },
-    "commit": "a68af39979d870ad8b7ec478c30b675ffd701872",
+    "commit": "f6de3463925654f4c1c342189e8f4c62b43e047b",
     "dirty": null,
-    "date": "2026-12-12T23:07:17+01:00",
+    "date": "2026-12-13T17:33:26+01:00",
     "lock": null
   },
   "contexts": [
@@ -130,7 +130,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -219,7 +219,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 198,
-          "max_difference": 1.0269783084679317e-05,
+          "max_difference": 1.0269783024084902e-05,
           "at": "Shao2024.fm_lenvatinib_fasted_REF at 19.8",
           "acceptance_changed": false,
           "passed": true,
@@ -229,7 +229,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 198,
-          "max_difference": 9.24388940851994e-06,
+          "max_difference": 9.243888417373503e-06,
           "at": "Shao2024.fm_lenvatinib_fasted_REF at 19.8",
           "acceptance_changed": false,
           "passed": true,
@@ -259,8 +259,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -269,7 +269,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -289,7 +289,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -306,7 +306,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -440,7 +440,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -529,7 +529,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 186,
-          "max_difference": 1.0932526913040056e-06,
+          "max_difference": 1.0932528146280969e-06,
           "at": "Yamada2011.fm_multiple_LVN20_lenvatinib at 60",
           "acceptance_changed": false,
           "passed": true,
@@ -539,7 +539,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 186,
-          "max_difference": 1.736554926965528e-06,
+          "max_difference": 1.7365545254477119e-06,
           "at": "Yamada2011.fm_single_LVN0_5_lenvatinib at 10080",
           "acceptance_changed": false,
           "passed": true,
@@ -569,8 +569,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -579,7 +579,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -599,7 +599,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -616,7 +616,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -743,7 +743,7 @@
         },
         {
           "name": "GMFE",
-          "value": 1.8446950769731951,
+          "value": 1.844695076973014,
           "limit": "<= 1.5",
           "met": false
         }
@@ -761,7 +761,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -850,7 +850,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 159,
-          "max_difference": 9.911113804237891e-07,
+          "max_difference": 9.911621752298041e-07,
           "at": "Ikeda2016.fm_LVN12M_TUMOR_multi_lenvatinib at 20190",
           "acceptance_changed": false,
           "passed": true,
@@ -860,7 +860,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 159,
-          "max_difference": 6.255281088592732e-07,
+          "max_difference": 6.255357739287824e-07,
           "at": "Ikeda2016.fm_LVN12M_TUMOR_multi_lenvatinib at 20250",
           "acceptance_changed": false,
           "passed": true,
@@ -890,8 +890,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -900,7 +900,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -920,7 +920,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -937,7 +937,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -1095,7 +1095,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -1109,7 +1109,7 @@
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 3.4e-07 of 35 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Shumaker2014a.fm_free_lenvatinib_multi at 2880, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 3.4e-07 of 35 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Shumaker2014a.fm_lenvatinib_multi at 2880, acceptance unchanged: passed.",
           "step": null
         },
         {
@@ -1184,7 +1184,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 35,
-          "max_difference": 2.0996150367150086e-07,
+          "max_difference": 2.0996184649736574e-07,
           "at": "Shumaker2015a.fm_KTZ400_LVN5_lenvatinib at 30",
           "acceptance_changed": false,
           "passed": true,
@@ -1194,8 +1194,8 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 35,
-          "max_difference": 3.444122951950952e-07,
-          "at": "Shumaker2014a.fm_free_lenvatinib_multi at 2880",
+          "max_difference": 3.4441206093138494e-07,
+          "at": "Shumaker2014a.fm_lenvatinib_multi at 2880",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1224,8 +1224,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1234,7 +1234,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -1254,7 +1254,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -1271,7 +1271,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -1411,7 +1411,7 @@
         },
         {
           "name": "GMFE",
-          "value": 1.3351368417459841,
+          "value": 1.3351368417459888,
           "limit": "<= 1.5",
           "met": true
         }
@@ -1429,7 +1429,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -1443,7 +1443,7 @@
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 2.7e-07 of 87 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at PMDA2015.fm_unbound_lenvatinib_mild at 2880, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 2.7e-07 of 87 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at PMDA2015.fm_total_lenvatinib_mild at 2880, acceptance unchanged: passed.",
           "step": null
         },
         {
@@ -1518,7 +1518,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 87,
-          "max_difference": 2.825577683676336e-07,
+          "max_difference": 2.825577789463188e-07,
           "at": "PMDA2015.fm_total_lenvatinib_severe at 30",
           "acceptance_changed": false,
           "passed": true,
@@ -1528,8 +1528,8 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 87,
-          "max_difference": 2.716015025893697e-07,
-          "at": "PMDA2015.fm_unbound_lenvatinib_mild at 2880",
+          "max_difference": 2.716015612304799e-07,
+          "at": "PMDA2015.fm_total_lenvatinib_mild at 2880",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1558,8 +1558,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1568,7 +1568,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -1588,7 +1588,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -1605,7 +1605,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -1771,7 +1771,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -1860,7 +1860,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 32,
-          "max_difference": 4.726161033041001e-08,
+          "max_difference": 4.72575836950465e-08,
           "at": "Finn2021.fm_ANG2_LVN_serum_LVN12 at 20160",
           "acceptance_changed": false,
           "passed": true,
@@ -1870,7 +1870,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 32,
-          "max_difference": 6.419115295341755e-08,
+          "max_difference": 6.418936736672832e-08,
           "at": "Finn2021.fm_ANG2_LVN_serum_LVN12 at 20160",
           "acceptance_changed": false,
           "passed": true,
@@ -1900,8 +1900,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1910,7 +1910,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -1930,7 +1930,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -1947,7 +1947,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -2090,7 +2090,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -2179,7 +2179,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 10,
-          "max_difference": 8.879309120115013e-08,
+          "max_difference": 8.879223407892805e-08,
           "at": "Nakamichi2015.fm_pd_VEGF_plasma at 20160",
           "acceptance_changed": false,
           "passed": true,
@@ -2189,7 +2189,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 10,
-          "max_difference": 1.1380991746229544e-07,
+          "max_difference": 1.138103701266466e-07,
           "at": "Nakamichi2015.fm_pd_VEGF_plasma at 20160",
           "acceptance_changed": false,
           "passed": true,
@@ -2219,8 +2219,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -2229,7 +2229,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -2249,7 +2249,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -2266,7 +2266,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -2412,7 +2412,7 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 2.8e-15 at female Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 3.3e-15 at male Ri_lvn: passed. Non-negativity of 264 cases, largest deviation 1.8e-38 at female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn: passed. Zero dose of 264 cases, largest deviation 0: passed. Steady state of 276 cases, largest deviation 0.0058 at male: PD__Vr_tumor; male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more: failed. Superposition of 8 cases, largest deviation 0.75 at female PODOSE_lvn two doses: GU__Clumen_st_lvn; male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; female PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response; known failure: the Weibull dissolution of the capsule reads the time since the start of the simulation, so two doses 720 min apart give a stomach lumen which differs from the sum of their single doses by 0.362 of the largest response, see TODO.md: failed.",
           "step": null
         },
         {
@@ -2501,7 +2501,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 46,
-          "max_difference": 1.3311973725567347e-05,
+          "max_difference": 1.3311973805773527e-05,
           "at": "Tahara2017.fm_Tg_PBO at 322560",
           "acceptance_changed": false,
           "passed": true,
@@ -2511,7 +2511,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 46,
-          "max_difference": 7.5354981171686484e-06,
+          "max_difference": 7.535498103014751e-06,
           "at": "Tahara2017.fm_Tg_PBO at 322560",
           "acceptance_changed": false,
           "passed": true,
@@ -2541,8 +2541,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "max_difference": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -2551,7 +2551,7 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 264,
-          "max_difference": 1.8077615248820808e-38,
+          "max_difference": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "acceptance_changed": null,
           "passed": true,
@@ -2571,7 +2571,7 @@
           "check": "steady_state",
           "factor": "numerical_code_verification",
           "n_points": 276,
-          "max_difference": 0.005764507216367671,
+          "max_difference": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "acceptance_changed": null,
           "passed": false,
@@ -2588,7 +2588,7 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.7509522371671072,
+          "max_difference": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "acceptance_changed": null,
           "passed": false,
@@ -2684,7 +2684,7 @@
       "limitation_subtracted": 0,
       "metrics": {
         "GMFE": 1.3356143778835756,
-        "AFE": 0.9764804965462838,
+        "AFE": 0.9764804965462841,
         "within_1.25fold": 61.111111111111114,
         "within_1.5fold": 74.74747474747475,
         "within_2fold": 88.38383838383838,
@@ -2704,8 +2704,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.776732125403882,
-        "AFE": 0.660106156719182,
+        "GMFE": 1.7767321253500061,
+        "AFE": 0.6601061567391565,
         "within_1.25fold": 22.58064516129032,
         "within_1.5fold": 38.70967741935484,
         "within_2fold": 69.89247311827957,
@@ -2725,8 +2725,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.8446950769731951,
-        "AFE": 0.8920198941290008,
+        "GMFE": 1.844695076973014,
+        "AFE": 0.8920198941291312,
         "within_1.25fold": 21.052631578947366,
         "within_1.5fold": 44.07894736842105,
         "within_2fold": 68.42105263157895,
@@ -2747,7 +2747,7 @@
       "limitation_subtracted": 0,
       "metrics": {
         "GMFE": 1.230450685067229,
-        "AFE": 1.020563205489195,
+        "AFE": 1.020563205489194,
         "within_1.25fold": 68.57142857142857,
         "within_1.5fold": 88.57142857142857,
         "within_2fold": 97.14285714285714,
@@ -2767,8 +2767,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.3351368417459841,
-        "AFE": 0.9223538353456554,
+        "GMFE": 1.3351368417459888,
+        "AFE": 0.9223538353456512,
         "within_1.25fold": 51.724137931034484,
         "within_1.5fold": 74.71264367816092,
         "within_2fold": 91.95402298850574,
@@ -2788,8 +2788,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.0367326820036842,
-        "AFE": 1.0008833199951863,
+        "GMFE": 1.036732682003697,
+        "AFE": 1.0008833199951845,
         "within_1.25fold": 100.0,
         "within_1.5fold": 100.0,
         "within_2fold": 100.0,
@@ -2809,8 +2809,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.139508781914734,
-        "AFE": 0.9243691443830013,
+        "GMFE": 1.1395087819148286,
+        "AFE": 0.9243691443829231,
         "within_1.25fold": 90.0,
         "within_1.5fold": 90.0,
         "within_2fold": 100.0,
@@ -2830,8 +2830,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.138018125609146,
-        "AFE": 1.0085114062180482,
+        "GMFE": 1.1380181256083661,
+        "AFE": 1.0085114062164868,
         "within_1.25fold": 82.6086956521739,
         "within_1.5fold": 89.13043478260869,
         "within_2fold": 97.82608695652173,
@@ -3103,8 +3103,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.7058337497094316,
-        "AFE": 0.7989150687060902,
+        "GMFE": 1.7058337497094138,
+        "AFE": 0.7989150687060995,
         "within_1.25fold": 33.87096774193548,
         "within_1.5fold": 51.61290322580645,
         "within_2fold": 69.35483870967742,
@@ -3184,8 +3184,8 @@
           "factor": "numerical_code_verification",
           "status": "passed",
           "cases": 10,
-          "largest": 2.8138394392307274e-15,
-          "at": "female Ri_lvn",
+          "largest": 3.2581298770040128e-15,
+          "at": "male Ri_lvn",
           "problems": [],
           "statement": "The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term."
         },
@@ -3195,7 +3195,7 @@
           "factor": "numerical_code_verification",
           "status": "passed",
           "cases": 264,
-          "largest": 1.8077615248820808e-38,
+          "largest": 1.807736939990506e-38,
           "at": "female SOLDOSE_lvn small at 0 and 720 min: GU__Clumen_ile2_lvn",
           "problems": [],
           "statement": "No species becomes negative beyond 1e-06 of its largest value."
@@ -3217,7 +3217,7 @@
           "factor": "numerical_code_verification",
           "status": "failed",
           "cases": 276,
-          "largest": 0.005764507216367671,
+          "largest": 0.005764507216367985,
           "at": "male: PD__Vr_tumor",
           "problems": [
             "male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change",
@@ -3235,7 +3235,7 @@
           "factor": "numerical_code_verification",
           "status": "failed",
           "cases": 8,
-          "largest": 0.7509522371671072,
+          "largest": 0.7509522371658397,
           "at": "female PODOSE_lvn two doses: GU__Clumen_st_lvn",
           "problems": [
             "male PODOSE_lvn: the response of 'GU__Clumen_st_lvn' to two doses differs from the sum of the single responses by 0.75 of its largest response",
@@ -3275,11 +3275,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.008473977583480716,
-              "urine": 0.005428048778177878,
-              "feces": 0.009524858331214938
+              "body": 0.008473977583480778,
+              "urine": 0.00542804877817787,
+              "feces": 0.009524858331214876
             },
-            "imbalance": 4.442904377732748e-16
+            "imbalance": 7.404840629554582e-16
           },
           {
             "build": "male",
@@ -3287,11 +3287,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.008659378655215409,
-              "urine": 0.005422135918614353,
-              "feces": 0.009345370119043798
+              "body": 0.008659378655215346,
+              "urine": 0.005422135918614362,
+              "feces": 0.00934537011904391
             },
-            "imbalance": 7.404840629554574e-16
+            "imbalance": 3.2581298770040128e-15
           },
           {
             "build": "male",
@@ -3299,11 +3299,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.009807902530976183,
-              "urine": 0.005144049064726402,
-              "feces": 0.00847493309717097
+              "body": 0.009807902530976076,
+              "urine": 0.0051440490647264095,
+              "feces": 0.00847493309717109
             },
-            "imbalance": 5.923872503643675e-16
+            "imbalance": 1.332871313319826e-15
           },
           {
             "build": "male",
@@ -3311,11 +3311,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.008231163462770237,
-              "urine": 0.005342940548546224,
-              "feces": 0.009852780681557054
+              "body": 0.008231163462770292,
+              "urine": 0.005342940548546245,
+              "feces": 0.00985278068155703
             },
-            "imbalance": 1.1847745007287348e-15
+            "imbalance": 1.0366776881376427e-15
           },
           {
             "build": "female",
@@ -3324,10 +3324,10 @@
             "amount": 0.023426884692873542,
             "parts": {
               "body": 0.011980778632840704,
-              "urine": 0.005878438046593835,
-              "feces": 0.00556766801343902
+              "urine": 0.005878438046593841,
+              "feces": 0.0055676680134390324
             },
-            "imbalance": 7.404840629554565e-16
+            "imbalance": 1.6290649385020091e-15
           },
           {
             "build": "female",
@@ -3335,11 +3335,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.01214541719506591,
-              "urine": 0.005872213542590878,
-              "feces": 0.00540925395521682
+              "body": 0.012145417195065822,
+              "urine": 0.005872213542590847,
+              "feces": 0.005409253955216829
             },
-            "imbalance": 2.8138394392307274e-15
+            "imbalance": 1.925258563684187e-15
           },
           {
             "build": "female",
@@ -3347,11 +3347,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.012977579529667962,
+              "body": 0.012977579529667977,
               "urine": 0.005631784713701666,
-              "feces": 0.004817520449503943
+              "feces": 0.004817520449503903
             },
-            "imbalance": 1.332871313319826e-15
+            "imbalance": 1.4809681259109195e-16
           },
           {
             "build": "female",
@@ -3359,11 +3359,11 @@
             "substance": "lvn",
             "amount": 0.023426884692873542,
             "parts": {
-              "body": 0.01175350873340814,
-              "urine": 0.005782938666077318,
-              "feces": 0.0058904372933881125
+              "body": 0.011753508733407981,
+              "urine": 0.0057829386660773205,
+              "feces": 0.0058904372933882695
             },
-            "imbalance": 1.3328713133198245e-15
+            "imbalance": 1.3328713133198251e-15
           }
         ]
       },

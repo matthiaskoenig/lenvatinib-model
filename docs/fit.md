@@ -1,5 +1,7 @@
 # Fit
 
+The adopted fits with their parameters and the figures of their reports. Every figure is interactive: a click on a legend entry hides its curves, a click on a curve selects it and the pointer reads out the point under it.
+
 ## PK_20261212_052405__8a168
 
 [Fit report](https://matthiaskoenig.github.io/lenvatinib-model/fit/PK_20261212_052405__8a168/index.html) · [Methods report (PDF)](https://matthiaskoenig.github.io/lenvatinib-model/fit/PK_20261212_052405__8a168/report.pdf)
@@ -20,6 +22,22 @@
 | `shape_dis_lvn` | 0.8611 | dimensionless | 0.7298 - 1.028 | identifiable |
 | `t50_dis_lvn` | 91.22 | min | 70.96 - 114.4 | identifiable |
 
+### Goodness of fit
+
+<figure class="release-figure" data-figure="fit/PK_20261212_052405__8a168/plots/goodness_of_fit" data-figure-spec-src="fit/PK_20261212_052405__8a168/plots/goodness_of_fit.spec.js"><img src="fit/PK_20261212_052405__8a168/plots/goodness_of_fit.svg" alt="Goodness of fit" loading="lazy"><figcaption>Prediction against the measured data points, per kind of fit mapping, with the agreement of the training data, the lines of twofold and the metrics of the panel.</figcaption></figure>
+
+### Bland-Altman
+
+<figure class="release-figure" data-figure="fit/PK_20261212_052405__8a168/plots/bland_altman" data-figure-spec-src="fit/PK_20261212_052405__8a168/plots/bland_altman.spec.js"><img src="fit/PK_20261212_052405__8a168/plots/bland_altman.svg" alt="Bland-Altman" loading="lazy"><figcaption>Agreement of prediction and measurement as a ratio, per kind of fit mapping, with the agreement of the training data and the agreement of the panel.</figcaption></figure>
+
+### Profile likelihood, page 1 of 2
+
+<figure class="release-figure" data-figure="fit/PK_20261212_052405__8a168/plots/profiles" data-figure-spec-src="fit/PK_20261212_052405__8a168/plots/profiles.spec.js"><img src="fit/PK_20261212_052405__8a168/plots/profiles.svg" alt="Profile likelihood, page 1 of 2" loading="lazy"><figcaption>Profile likelihood of every parameter: the cost with the parameter fixed and the other parameters optimized, the threshold of the confidence level and the confidence interval.</figcaption></figure>
+
+### Profile likelihood, page 2 of 2
+
+<figure class="release-figure" data-figure="fit/PK_20261212_052405__8a168/plots/profiles_2" data-figure-spec-src="fit/PK_20261212_052405__8a168/plots/profiles_2.spec.js"><img src="fit/PK_20261212_052405__8a168/plots/profiles_2.svg" alt="Profile likelihood, page 2 of 2" loading="lazy"><figcaption>Profile likelihood of every parameter: the cost with the parameter fixed and the other parameters optimized, the threshold of the confidence level and the confidence interval.</figcaption></figure>
+
 ## PD_20261212_160353__c7ab1
 
 [Fit report](https://matthiaskoenig.github.io/lenvatinib-model/fit/PD_20261212_160353__c7ab1/index.html) · [Methods report (PDF)](https://matthiaskoenig.github.io/lenvatinib-model/fit/PD_20261212_160353__c7ab1/report.pdf)
@@ -33,6 +51,18 @@
 | `PD__kout_FGF19` | 2.823e-05 | 1/min | open - open | structural |
 | `PD__kout_FGF23` | 3.489e-05 | 1/min | open - open | structural |
 
+### Goodness of fit
+
+<figure class="release-figure" data-figure="fit/PD_20261212_160353__c7ab1/plots/goodness_of_fit" data-figure-spec-src="fit/PD_20261212_160353__c7ab1/plots/goodness_of_fit.spec.js"><img src="fit/PD_20261212_160353__c7ab1/plots/goodness_of_fit.svg" alt="Goodness of fit" loading="lazy"><figcaption>Prediction against the measured data points, per kind of fit mapping, with the agreement of the training data, the lines of twofold and the metrics of the panel.</figcaption></figure>
+
+### Bland-Altman
+
+<figure class="release-figure" data-figure="fit/PD_20261212_160353__c7ab1/plots/bland_altman" data-figure-spec-src="fit/PD_20261212_160353__c7ab1/plots/bland_altman.spec.js"><img src="fit/PD_20261212_160353__c7ab1/plots/bland_altman.svg" alt="Bland-Altman" loading="lazy"><figcaption>Agreement of prediction and measurement as a ratio, per kind of fit mapping, with the agreement of the training data and the agreement of the panel.</figcaption></figure>
+
+### Profile likelihood
+
+<figure class="release-figure" data-figure="fit/PD_20261212_160353__c7ab1/plots/profiles" data-figure-spec-src="fit/PD_20261212_160353__c7ab1/plots/profiles.spec.js"><img src="fit/PD_20261212_160353__c7ab1/plots/profiles.svg" alt="Profile likelihood" loading="lazy"><figcaption>Profile likelihood of every parameter: the cost with the parameter fixed and the other parameters optimized, the threshold of the confidence level and the confidence interval.</figcaption></figure>
+
 ## TUMOR_20261212_054625__c7ce7
 
 [Fit report](https://matthiaskoenig.github.io/lenvatinib-model/fit/TUMOR_20261212_054625__c7ce7/index.html) · [Methods report (PDF)](https://matthiaskoenig.github.io/lenvatinib-model/fit/TUMOR_20261212_054625__c7ce7/report.pdf)
@@ -45,3 +75,20 @@
 | `PD__kd_tumor` | 0.0002865 | 1/min | 0.0001212 - open | non_identifiable_upper |
 | `PD__kg_tumor` | 1.996e-06 | 1/min | 1.048e-06 - 2.942e-06 | identifiable |
 
+### Waterfall
+
+<figure class="release-figure" data-figure="fit/TUMOR_20261212_054625__c7ce7/plots/waterfall" data-figure-spec-src="fit/TUMOR_20261212_054625__c7ce7/plots/waterfall.spec.js"><img src="fit/TUMOR_20261212_054625__c7ce7/plots/waterfall.svg" alt="Waterfall" loading="lazy"><figcaption>Cost of the optimization runs, ordered.</figcaption></figure>
+
+### Goodness of fit
+
+<figure class="release-figure" data-figure="fit/TUMOR_20261212_054625__c7ce7/plots/goodness_of_fit" data-figure-spec-src="fit/TUMOR_20261212_054625__c7ce7/plots/goodness_of_fit.spec.js"><img src="fit/TUMOR_20261212_054625__c7ce7/plots/goodness_of_fit.svg" alt="Goodness of fit" loading="lazy"><figcaption>Prediction against the measured data points, per kind of fit mapping, with the agreement of the training data, the lines of twofold and the metrics of the panel.</figcaption></figure>
+
+### Bland-Altman
+
+<figure class="release-figure" data-figure="fit/TUMOR_20261212_054625__c7ce7/plots/bland_altman" data-figure-spec-src="fit/TUMOR_20261212_054625__c7ce7/plots/bland_altman.spec.js"><img src="fit/TUMOR_20261212_054625__c7ce7/plots/bland_altman.svg" alt="Bland-Altman" loading="lazy"><figcaption>Agreement of prediction and measurement as a ratio, per kind of fit mapping, with the agreement of the training data and the agreement of the panel.</figcaption></figure>
+
+### Profile likelihood
+
+<figure class="release-figure" data-figure="fit/TUMOR_20261212_054625__c7ce7/plots/profiles" data-figure-spec-src="fit/TUMOR_20261212_054625__c7ce7/plots/profiles.spec.js"><img src="fit/TUMOR_20261212_054625__c7ce7/plots/profiles.svg" alt="Profile likelihood" loading="lazy"><figcaption>Profile likelihood of every parameter: the cost with the parameter fixed and the other parameters optimized, the threshold of the confidence level and the confidence interval.</figcaption></figure>
+
+<script src="figures.js" defer></script>

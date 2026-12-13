@@ -16,7 +16,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -180,15 +180,15 @@ class Shumaker2014a(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)),
+            xaxis=self.axis(self.label_time, self.unit_time),
             legend=True,
         )
         # Fig1b total lenvatinib, Fig1a free lenvatinib
         for kp, (sid, name) in enumerate(self.info_pk.items()):
             plots[kp].set_xaxis(
-                self.axis_text(self.label_time, self.unit_time), min=-1, max=73
+                self.axis(self.label_time, self.unit_time, min=-1, max=73)
             )
-            plots[kp].set_yaxis(self.axis_text(self.labels[sid], self.units[sid]))
+            plots[kp].set_yaxis(self.axis(self.labels[sid], self.units[sid]))
             for group in self.groups:
                 dataset = f"{self.interventions[group]}_{group}"
                 if "free" in name:

@@ -85,7 +85,7 @@ The residuals of the likelihood are in units of the noise, so the covariance is 
 
 == Provenance
 
-The fit TUMOR\_20261211\_095440\_\_b71f6 was run on 2026-12-11 08:55:10 UTC with sbmlsim 0.73.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.80.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("db4508290b33c638605c9ee69102e13420f5301d") of #raw("/datam2/worktrees/pkdb-lvn-thyroid"); their SHA-256 checksums are listed in #ref(<tab:checksums:TUMOR_20261211_095440__b71f6>). The fit kept the values #raw("lag_ref_lvn") \= 17.1322, #raw("t50_dis_lvn") \= 95.2469, #raw("shape_dis_lvn") \= 0.865615, #raw("f_lag_fed_lvn") \= 3.20141, #raw("LI__LVN2MX_k") \= 2.14195, #raw("LI__LVN2M2_k") \= 0.171614, #raw("ftissue_lvn") \= 10689.8, #raw("Kp_lvn") \= 0.302068, #raw("f_reabsorbed_lvn") \= 0.585268, #raw("f_reabsorbed_lvn_m2") \= 0.115144, #raw("f_reabsorbed_lvn_mx") \= 0.832262, #raw("LI__M2EXBI_k") \= 1.71129, #raw("LI__MXEXBI_k") \= 0.0239492, #raw("PD__Emax_VEGF") \= 0.636829, #raw("PD__Emax_ANG2") \= 0.689029, #raw("PD__Emax_FGF19") \= 4.12031, #raw("PD__Emax_FGF23") \= 4.40391, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
+The fit TUMOR\_20261211\_095440\_\_b71f6 was run on 2026-12-11 08:55:10 UTC with sbmlsim 0.73.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.80.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("db4508290b33c638605c9ee69102e13420f5301d") of #raw("https://github.com/matthiaskoenig/pkdb_models"); their SHA-256 checksums are listed in #ref(<tab:checksums:TUMOR_20261211_095440__b71f6>). The fit kept the values #raw("lag_ref_lvn") \= 17.1322, #raw("t50_dis_lvn") \= 95.2469, #raw("shape_dis_lvn") \= 0.865615, #raw("f_lag_fed_lvn") \= 3.20141, #raw("LI__LVN2MX_k") \= 2.14195, #raw("LI__LVN2M2_k") \= 0.171614, #raw("ftissue_lvn") \= 10689.8, #raw("Kp_lvn") \= 0.302068, #raw("f_reabsorbed_lvn") \= 0.585268, #raw("f_reabsorbed_lvn_m2") \= 0.115144, #raw("f_reabsorbed_lvn_mx") \= 0.832262, #raw("LI__M2EXBI_k") \= 1.71129, #raw("LI__MXEXBI_k") \= 0.0239492, #raw("PD__Emax_VEGF") \= 0.636829, #raw("PD__Emax_ANG2") \= 0.689029, #raw("PD__Emax_FGF19") \= 4.12031, #raw("PD__Emax_FGF23") \= 4.40391, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
 
 #figure(
   table(
@@ -504,7 +504,7 @@ The fit TUMOR\_20261211\_095440\_\_b71f6 was run on 2026-12-11 08:55:10 UTC with
   [NumPy],
   [2.5.5],
   [Repository],
-  raw("/datam2/worktrees/pkdb-lvn-thyroid"),
+  raw("https://github.com/matthiaskoenig/pkdb_models"),
   [Commit],
   raw("db4508290b33c638605c9ee69102e13420f5301d"),
   [Uncommitted changes],

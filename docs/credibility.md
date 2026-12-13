@@ -389,7 +389,7 @@ The variants of the model are checked without data, the same for every context o
 | Check | Factor | Cases | Largest deviation | Result |
 | --- | --- | --- | --- | --- |
 | dose states of the model | `use_error` | 2 |  | passed |
-| mass balance | `numerical_code_verification` | 10 | 2.8e-15 | passed |
+| mass balance | `numerical_code_verification` | 10 | 3.3e-15 | passed |
 | non-negativity | `numerical_code_verification` | 264 | 1.8e-38 | passed |
 | zero dose | `numerical_code_verification` | 264 | 0 | passed |
 | steady state | `numerical_code_verification` | 276 | 0.0058 | failed: male: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; male: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; male: 'PD__Tg_ratio' changes by 0.00125 from 1 without a change; female: 'PD__Vs_tumor' changes by 0.00373 from 0.647 without a change; female: 'PD__Vr_tumor' changes by 0.00204 from 0.353 without a change; and 1 more |

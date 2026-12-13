@@ -17,7 +17,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -241,13 +241,11 @@ class Finn2021(LenvatinibSimulationExperiment):
             height=self.panel_height * 2,
             width=self.panel_width * 2,
         )
-        plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, "day")), legend=True
-        )
+        plots = fig.create_plots(xaxis=self.axis(self.label_time, "day"), legend=True)
         for plot, sid in zip(plots, self.infos_pd, strict=True):
             # the label of the axis names the biomarker, the figure has the
             # one title of the renderer
-            plot.set_yaxis(self.axis_text(self.labels[sid], self.unit_relchange))
+            plot.set_yaxis(self.axis(self.labels[sid], self.unit_relchange))
             marker = self.infos_pd[sid]
             plot.add_data(
                 dataset=self.to_sid(f"{marker}_LVN_serum"),

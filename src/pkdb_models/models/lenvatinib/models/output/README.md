@@ -1,3 +1,4 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137712.svg)](https://doi.org/10.5281/zenodo.25137712)
 [![GitHub Action](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/python.yml/badge.svg)](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/python.yml)
 [![GitHub Action](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/docker.yml/badge.svg)](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/docker.yml)
 
@@ -27,7 +28,7 @@ and the intestine; the PBPK library draws it from the definition.
 
 > Bedón, S., Myshkina, M. & König, M. (2026).
 > *Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib.*   
-> Zenodo. The DOI of the model repository is created with its first release.
+> Zenodo. [https://doi.org/10.5281/zenodo.25137712](https://doi.org/10.5281/zenodo.25137712)
 
 ## License
 

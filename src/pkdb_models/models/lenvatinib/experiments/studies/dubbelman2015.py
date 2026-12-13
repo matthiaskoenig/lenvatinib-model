@@ -15,7 +15,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -173,7 +173,7 @@ class Dubbelman2015(LenvatinibSimulationExperiment):
             width=self.panel_width * 3,
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)),
+            xaxis=self.axis(self.label_time, self.unit_time),
             legend=True,
         )
         for name, info in self.infos_pk.items():
@@ -183,18 +183,16 @@ class Dubbelman2015(LenvatinibSimulationExperiment):
             if info.tissue == Tissue.PLASMA:
                 # log scale: the terminal phase
                 plot.set_xaxis(
-                    self.axis_text(self.label_time, self.unit_time), min=-2, max=170
+                    self.axis(self.label_time, self.unit_time, min=-2, max=170)
                 )
                 plot.set_yaxis(
-                    self.axis_text(self.labels[sid], self.units[sid]),
-                    scale="log",
-                    min=ymin,
+                    self.axis(self.labels[sid], self.units[sid], scale="log", min=ymin)
                 )
             else:
                 plot.set_xaxis(
-                    self.axis_text(self.label_time, self.unit_time), min=-2, max=250
+                    self.axis(self.label_time, self.unit_time, min=-2, max=250)
                 )
-                plot.set_yaxis(self.axis_text(self.labels[sid], self.units[sid]))
+                plot.set_yaxis(self.axis(self.labels[sid], self.units[sid]))
 
             plot.add_data(
                 task="task_control",

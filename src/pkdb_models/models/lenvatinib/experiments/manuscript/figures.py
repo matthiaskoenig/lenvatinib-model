@@ -2,7 +2,7 @@
 
 `run_simulation pkdb_models.models.lenvatinib --action manuscript` runs the
 experiments of the figures (`EXPERIMENTS["manuscript"]` of `simulations.py`)
-into `manuscript/run/` of the results of the model (`-r` moves them) and
+into `manuscript_run/` of the results of the model (`-r` moves them) and
 writes every figure into `manuscript/` under the name of its module, e.g.
 `Fig2_dose_dependency`: the SVG, the PNG and the spec of its chart (JSON),
 and the page `Fig2_dose_dependency.html`, which draws the figure from its
@@ -75,12 +75,19 @@ def create_figures(
     )
     from pkdb_models.models.lenvatinib.simulations import EXPERIMENTS
 
+    # the output of a run of the run layer is relative to the working directory
+    # (`--out results/...`), while `run_experiments` places a relative folder
+    # below the simulations of the model: both are taken absolute
+    results_dir = Path(results_dir).resolve()
     output_dir = results_dir / "manuscript"
-    run_dir = output_dir / "run"
-    # the folder is written by this action alone: the figures of an earlier
+    # the runs of the experiments beside the figures, so the folder of the
+    # figures holds only what its pages show (a release copies it into its site)
+    run_dir = results_dir / "manuscript_run"
+    # the folders are written by this action alone: the figures of an earlier
     # run (a figure renamed or renumbered since) go
-    if output_dir.exists():
-        shutil.rmtree(output_dir)
+    for folder in (output_dir, run_dir):
+        if folder.exists():
+            shutil.rmtree(folder)
     model.run_experiments(
         EXPERIMENTS["manuscript"],
         output_dir=run_dir,
@@ -89,6 +96,7 @@ def create_figures(
         n_workers=options.n_workers,
         uncertainty=options.uncertainty,
     )
+    output_dir.mkdir(parents=True)
     write_figure_script(output_dir)
     sections: list[str] = []
     links: list[str] = []

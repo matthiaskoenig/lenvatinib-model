@@ -54,6 +54,9 @@ PLACEBO_COLOR = "tab:gray"
 FINN_LINES: dict[str, LineType] = {"LVN8": "dashed", "LVN12": "solid"}
 #: the objective response of RECIST: a maximal change of at most -30 %
 RESPONSE = -30.0
+#: the range of the change of the SLD and of its maximal change [%], one for
+#: all panels of figures 7 and 8, with room for the legends above the data
+SLD_RANGE: tuple[float, float] = (-100.0, 70.0)
 #: the readouts of the criteria: RECIST 1.1 measures the whole lesions,
 #: mRECIST their viable (arterially enhancing) tumour; the waterfalls of
 #: HCC are mRECIST, the one of DTC RECIST 1.1
@@ -135,8 +138,8 @@ SELECT_PATIENTS = Tahara2017.data_counts["LEN_blood"]
 #: mRECIST), and Study 202, the TTP by the independent review (Ikeda2017,
 #: mRECIST)
 SURVIVAL_CURVES: tuple[tuple[str, str, str, FillStyle, str], ...] = (
-    ("Yamashita2020", "Fig1B", "LVN_PFS", "right", "Yamashita2020, PFS"),
-    ("Ikeda2017", "Fig1A", "LVN12_TTP", "full", "Ikeda2017, TTP"),
+    ("Yamashita2020", "Fig1B", "LVN_PFS", "right", "Yamashita2020 PFS"),
+    ("Ikeda2017", "Fig1A", "LVN12_TTP", "full", "Ikeda2017 TTP"),
 )
 #: the observed objective response at the dose the patients took, the mean
 #: or median dose intensity [mg/day]: the disease, the dose intensity, the
@@ -435,25 +438,23 @@ class DoseResponseFigure(ManuscriptFigure):
     ) -> ChartPlot:
         """Draw the SLD of the median patient of a disease over the treatment per dose.
 
-        DTC with the tumour fitted to the median SLD of SELECT (dashed,
-        sensitivity 1) and that median (Robinson2016 Figure 2A, with its
+        DTC with the median SLD of SELECT (Robinson2016 Figure 2A, with its
         interquartile range): the patients of SELECT still on treatment, fewer
         and more and more the responders over the weeks, which the median of
-        the predicted patients still on treatment (dash-dotted,
+        the predicted patients still on treatment at 24 mg (dash-dotted,
         `select_on_treatment`) matches.
         """
-        label, color, dose, weeks, _ = DISEASES[disease]
+        label, color, _, weeks, _ = DISEASES[disease]
         plot = chart.plot(
             row,
             column,
             title=f"median patient, {label}",
             x=self.time_axis(weeks, 24, unit="week"),
-            # the colorbar above the curves
-            y=ChartAxis(label="SLD change [%]", min=-100.0, max=60.0),
-            # the legend of DTC in the empty cell right of the panel
+            y=ChartAxis(label="SLD change [%]", min=SLD_RANGE[0], max=SLD_RANGE[1]),
+            # the legend of DTC below the curves, the colorbar above them
             legend=disease == "thyroid",
-            legend_loc="center left",
-            legend_anchor=(1.0, 0.5),
+            legend_loc="lower left",
+            legend_tuples=["select"],
         )
         plot.rule(0.0, color="grey", line="dotted", width=1.0)
         scan = f"dose_{disease}"
@@ -472,15 +473,8 @@ class DoseResponseFigure(ManuscriptFigure):
                 width=1.5,
             )
         if disease == "thyroid":
-            k = sensitivity.FACTORS.index(1.0)
-            plot.curve(
-                t,
-                self.dose_grid(disease, dose, WHOLE)[k],
-                color="black",
-                width=1.5,
-                line="dashed",
-                label="fitted to SELECT (sensitivity 1)",
-            )
+            # the median of the predicted patients still on treatment at 24
+            # mg, one entry with the medians of SELECT
             weeks, medians, _ = self.select_on_treatment()
             plot.curve(
                 weeks,
@@ -488,7 +482,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 color="black",
                 width=2.0,
                 line="dashdot",
-                label="24 mg, patients on treatment (median)",
+                legend="select",
             )
             df = self.with_quartiles(self.load_dataframe("Fig2A", study="Robinson2016"))
             df = df[df["measurement_type"] == "tumor size change"]
@@ -507,11 +501,13 @@ class DoseResponseFigure(ManuscriptFigure):
                 marker="square",
                 color=color,
                 marker_edge="black",
-                label=self.with_n("SELECT, median (IQR)", df["count"]),
+                label=self.with_n("on treatment, SELECT", df["count"]),
+                legend="select",
             )
-        self.scan_colorbar(
-            plot, scan, loc="upper right" if disease == "thyroid" else "lower left"
-        )
+        if disease == "thyroid":
+            self.scan_colorbar(plot, scan, loc="upper left", length=0.5)
+        else:
+            self.scan_colorbar(plot, scan, loc="lower left")
         self.letter(plot, "A")
         return plot
 
@@ -525,7 +521,7 @@ class DoseResponseFigure(ManuscriptFigure):
             column,
             title=f"all patients, {label}, {dose:g} mg",
             x=self.time_axis(weeks, 24, unit="week"),
-            y=ChartAxis(label="SLD change [%]", min=-100.0, max=100.0),
+            y=ChartAxis(label="SLD change [%]", min=SLD_RANGE[0], max=SLD_RANGE[1]),
             legend=True,
             legend_loc="upper left",
         )
@@ -535,7 +531,7 @@ class DoseResponseFigure(ManuscriptFigure):
             self.dose_weeks(disease),
             self.dose_patients(disease, self.dose_grid(disease, dose, WHOLE)),
             color=color,
-            label=f"{label}, {dose:g} mg, median",
+            label="median patient",
         )
         self.letter(plot, "A")
         return plot
@@ -553,7 +549,9 @@ class DoseResponseFigure(ManuscriptFigure):
             column,
             title=f"maximal change, {label}, {'mRECIST' if hcc else 'RECIST 1.1'}",
             x=DOSE_AXIS,
-            y=ChartAxis(label="maximal change [%]", min=-100.0, max=40.0),
+            y=ChartAxis(
+                label="maximal SLD change [%]", min=SLD_RANGE[0], max=SLD_RANGE[1]
+            ),
             legend=True,
             legend_loc="upper right",
         )
@@ -678,10 +676,13 @@ class DoseResponseFigure(ManuscriptFigure):
         week 24 (dashed) with Study 211 (18 against 24 mg); HCC by mRECIST
         (solid, the viable tumour, the criterion of its waterfalls) and by
         RECIST 1.1 (dashed, the whole lesions). Dotted to the small open
-        squares: the observed response at the dose intensity of the trial.
-        The legend is in the empty cell right of the panel.
+        squares: the observed response at the dose intensity of the trial
+        (no entry of the legend).
+        The predictions and the data have a legend each, in the room of the
+        panel which their curves and markers leave free.
         """
         label, color, _, _, _ = DISEASES[disease]
+        hcc = disease == "hcc"
         plot = chart.plot(
             row,
             column,
@@ -689,13 +690,15 @@ class DoseResponseFigure(ManuscriptFigure):
             x=DOSE_AXIS,
             y=ChartAxis(label="patients with a response [%]", min=0.0, max=100.0),
             legend=True,
-            legend_loc="center left",
-            legend_anchor=(1.0, 0.5),
+            # the data above the curves, left (DTC) or right (HCC) of the
+            # markers, the predictions below the curves
+            legend_loc="upper right" if hcc else "upper left",
+            legends=[{"groups": ["predicted_0", "predicted_1"], "loc": "lower right"}],
         )
         lines: tuple[tuple[str, LineType, float | None, str], ...] = (
             (
-                (WHOLE, "solid", None, "RECIST 1.1"),
-                (WHOLE, "dashed", float(WEEK_211), "RECIST 1.1, week 24"),
+                (WHOLE, "solid", None, "to the end"),
+                (WHOLE, "dashed", float(WEEK_211), "as of week 24"),
             )
             if disease == "thyroid"
             else (
@@ -703,7 +706,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 (WHOLE, "dashed", None, "RECIST 1.1"),
             )
         )
-        for sid, line, week, name in lines:
+        for k, (sid, line, week, name) in enumerate(lines):
             plot.curve(
                 list(TUMOUR_DOSES),
                 [self.dose_rate(disease, d, sid, week=week) for d in TUMOUR_DOSES],
@@ -711,6 +714,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 width=2.0,
                 line=line,
                 label=f"predicted, {name}",
+                legend=f"predicted_{k}",
             )
         observed: list[tuple[float, float, FillStyle, str, float]] = []
         if disease == "thyroid":
@@ -793,12 +797,10 @@ class DoseResponseFigure(ManuscriptFigure):
                     color="white",
                     marker_edge=color,
                     marker_edge_width=2.0,
-                    label=self.with_n("Study 211, week 24 (95 % CI)", counts)
-                    if k == 0
-                    else None,
+                    label=self.with_n("Study 211, 95 % CI", counts) if k == 0 else None,
                 )
         intensities = [row for row in DOSE_INTENSITY if row[0] == disease]
-        for k, (_, intensity, rate, labelled, _) in enumerate(intensities):
+        for _, intensity, rate, labelled, _ in intensities:
             plot.curve(
                 [labelled, intensity],
                 [rate, rate],
@@ -815,11 +817,8 @@ class DoseResponseFigure(ManuscriptFigure):
                 color="white",
                 marker_edge=color,
                 marker_edge_width=1.5,
-                label=self.with_n(
-                    "at the dose intensity", [row[4] for row in intensities]
-                )
-                if k == 0
-                else None,
+                # the patients of the trials of the legend, no entry of their
+                # own (no room above the data, the caption names them)
             )
         self.letter(plot, "A")
         return plot
@@ -907,7 +906,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 (
                     SELECT_PFS,
                     "full",
-                    self.with_n("SELECT, median", SELECT_PATIENTS),
+                    self.with_n("SELECT", SELECT_PATIENTS),
                     True,
                 )
             )
@@ -927,23 +926,35 @@ class DoseResponseFigure(ManuscriptFigure):
                 count = self.reported_value(
                     study, fig_id, measurement, group, method, column="count"
                 )
-                medians.append(
-                    (median, fill, self.with_n(f"{name}, median", count), False)
-                )
+                medians.append((median, fill, self.with_n(name, count), False))
             hazard = sensitivity.hazard_of_median(months, free[dose], SELECT_PFS)
 
         plot = chart.plot(
             row,
             column,
             title=f"progression-free, {label}",
-            x=ChartAxis(label="time [month]", min=0.0, max=36.0, ticks=[0, 12, 24, 36]),
+            # beyond the curves of DTC (96 weeks) and the data of HCC (36
+            # months), the room of the legend
+            x=ChartAxis(
+                label="time [month]",
+                min=0.0,
+                max=60.0,
+                ticks=[0, 12, 24, 36, 48, 60],
+            ),
             y=ChartAxis(label="progression-free [%]", min=0.0, max=105.0),
             legend=True,
             # the fitted hazard of the other events
-            legend_title=f"other events: {hazard:.3f} / month",
-            # "beside": in the empty cell right of the panel
-            legend_loc="center left" if legend_loc == "beside" else legend_loc,
-            legend_anchor=(1.0, 0.5) if legend_loc == "beside" else None,
+            legend_title=f"hazard {hazard:.3f} / month",
+            legend_loc=legend_loc,
+            # the medians of DTC in a legend of their own below the curves
+            legends=[
+                {
+                    "groups": [f"median_{k}" for k in range(len(medians))],
+                    "loc": "lower left",
+                }
+            ]
+            if medians
+            else None,
         )
         plot.curve(
             months,
@@ -951,7 +962,7 @@ class DoseResponseFigure(ManuscriptFigure):
             color=color,
             line="dotted",
             width=1.5,
-            label=f"target lesions only, {dose:g} mg",
+            label=f"target lesions, {dose:g} mg",
         )
         for d, line in doses:
             plot.curve(
@@ -977,7 +988,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 label=name,
             )
             self._mark_kind(plot, element, fitted=fitted)
-        for median, fill_style, name, fitted in medians:
+        for k, (median, fill_style, name, fitted) in enumerate(medians):
             element = plot.curve(
                 [median],
                 [50.0],
@@ -988,6 +999,7 @@ class DoseResponseFigure(ManuscriptFigure):
                 marker_fill_alt="white",
                 marker_edge="black",
                 label=name,
+                legend=f"median_{k}",
             )
             self._mark_kind(plot, element, fitted=fitted)
         self.letter(plot, "A")

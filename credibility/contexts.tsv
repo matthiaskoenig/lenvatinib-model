@@ -1,9 +1,9 @@
 id	title	level	influence	consequence	risk	verdict	n_decisive	n_evaluable	minimum_points	uncovered_quantities	verified	within_2fold	within_2fold_limit	GMFE	GMFE_limit
 describe	Describe the data of the fit	C1	low	low	low	not_verified	198	198	5		False	88.38383838383838	>= 70		
 dose	The dose levels and repeated oral doses in cancer patients	C2	medium	low	low	not_verified	186	186	5		False	69.89247311827957	>= 70		
-population	Cancer patients of other studies and healthy Chinese subjects	C3	medium	medium	medium	not_verified	159	152	10		False	68.42105263157895	>= 80	1.8446950769731951	<= 1.5
+population	Cancer patients of other studies and healthy Chinese subjects	C3	medium	medium	medium	not_verified	159	152	10		False	68.42105263157895	>= 80	1.844695076973014	<= 1.5
 interaction	Inhibition and induction of CYP3A4	C3	medium	medium	medium	not_verified	35	35	10		False	97.14285714285714	>= 80	1.230450685067229	<= 1.5
-renal	Renal impairment	C3	medium	medium	medium	not_verified	87	87	10		False	91.95402298850574	>= 80	1.3351368417459841	<= 1.5
+renal	Renal impairment	C3	medium	medium	medium	not_verified	87	87	10		False	91.95402298850574	>= 80	1.3351368417459888	<= 1.5
 pd_describe	Describe the serum biomarkers of the fit PD	C1	low	low	low	not_verified	32	32	5		False	100.0	>= 70		
 pd	Serum biomarkers of the VEGFR and FGFR inhibition	C2	medium	low	low	not_verified	10	10	5		False	100.0	>= 70		
 thyroid	Describe the thyroid tumour and thyroglobulin of the fit TUMOR	C1	low	low	low	not_verified	46	46	5		False	97.82608695652173	>= 70		

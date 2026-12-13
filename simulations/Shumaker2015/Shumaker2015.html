@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -273,10 +280,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">
 <a href="Shumaker2015_Fig1.svg">svg</a><a href="Shumaker2015_Fig1.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig1" data-figure-spec-src="Shumaker2015_Fig1.spec.js">
+<figure data-figure="Fig1" data-figure-spec-src="Shumaker2015_Fig1.spec.js">
   <img loading="lazy" src="Shumaker2015_Fig1.svg" alt="Fig1" width="1109" height="410">
-</figure>
-  </div>
+<figcaption>Plasma lenvatinib [nM] and unbound lenvatinib [nM] over time [h] in 2 panels. Lines are the simulations of the model and markers the measured data.</figcaption></figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
@@ -301,7 +307,7 @@ from pkpdsim.metadata import (
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -490,15 +496,15 @@ class Shumaker2015(LenvatinibSimulationExperiment):
             settings={&#34;legend_scope&#34;: &#34;row&#34;},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)),
+            xaxis=self.axis(self.label_time, self.unit_time),
             legend=True,
         )
         # Fig1: total and free lenvatinib, means without SD
         for kp, (sid, name) in enumerate(self.info_pk.items()):
             plots[kp].set_xaxis(
-                self.axis_text(self.label_time, self.unit_time), min=-2, max=100
+                self.axis(self.label_time, self.unit_time, min=-2, max=100)
             )
-            plots[kp].set_yaxis(self.axis_text(self.labels[sid], self.units[sid]))
+            plots[kp].set_yaxis(self.axis(self.labels[sid], self.units[sid]))
             for group in self.groups:
                 dataset = f&#34;LVN{self.dose[group]}_{group}&#34;
                 if &#34;free&#34; in name:

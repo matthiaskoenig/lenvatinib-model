@@ -18,7 +18,7 @@ from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -236,18 +236,21 @@ class PMDA2015(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
         for kp, plot in enumerate(plots):
             if kp == 0:
                 plot.set_yaxis(
-                    self.axis_text(self.labels["Carm_lvn"], self.units["Carm_lvn"])
+                    self.axis(self.labels["Carm_lvn"], self.units["Carm_lvn"])
                 )
             else:
                 plot.set_yaxis(
-                    self.axis_text(self.labels["Carm_lvn"], self.units["Carm_lvn"]),
-                    scale="log",
-                    min=1,
+                    self.axis(
+                        self.labels["Carm_lvn"],
+                        self.units["Carm_lvn"],
+                        scale="log",
+                        min=1,
+                    )
                 )
             plot.add_data(
                 task=f"task_{self.qt}",
@@ -280,10 +283,10 @@ class PMDA2015(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
         for plot, (sid, name) in zip(plots, self.info_pk.items(), strict=True):
-            plot.set_yaxis(self.axis_text(self.labels[sid], self.units[sid]))
+            plot.set_yaxis(self.axis(self.labels[sid], self.units[sid]))
             for group in self.groups:
                 plot.add_data(
                     task=f"task_{group}",

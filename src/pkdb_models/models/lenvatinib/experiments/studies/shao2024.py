@@ -16,7 +16,7 @@ from pkpdsim.sex import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -186,7 +186,7 @@ class Shao2024(LenvatinibSimulationExperiment):
             settings={"legend_scope": "row"},
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)),
+            xaxis=self.axis(self.label_time, self.unit_time),
             legend=True,
         )
         sid = "Carm_lvn"
@@ -194,14 +194,12 @@ class Shao2024(LenvatinibSimulationExperiment):
         for kp, plot in enumerate(plots):
             if kp % 2 == 0:
                 plot.set_xaxis(
-                    self.axis_text(self.label_time, self.unit_time), min=-1, max=25
+                    self.axis(self.label_time, self.unit_time, min=-1, max=25)
                 )
-                plot.set_yaxis(self.axis_text(self.labels[sid], self.units[sid]))
+                plot.set_yaxis(self.axis(self.labels[sid], self.units[sid]))
             else:
                 plot.set_yaxis(
-                    self.axis_text(self.labels[sid], self.units[sid]),
-                    scale="log",
-                    min=0.2,
+                    self.axis(self.labels[sid], self.units[sid], scale="log", min=0.2)
                 )
             plot.title = "fasted" if kp < 2 else "fed"
 

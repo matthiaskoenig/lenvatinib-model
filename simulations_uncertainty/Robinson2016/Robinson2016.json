@@ -1,9 +1,9 @@
 {
   "experiment_id": "Robinson2016",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -7441,6 +7441,7 @@
       "width": 15.4,
       "height": 5.7,
       "settings": {},
+      "caption": "SLD change [%] and Tg change [%] over time [week] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -7451,8 +7452,8 @@
             "xaxis": {
               "sid": "FigTumor__plot0_xaxis",
               "name": "time [week]",
-              "label": "time [week]",
-              "unit": null,
+              "label": "time",
+              "unit": "week",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -7463,8 +7464,8 @@
             "yaxis": {
               "sid": "FigTumor__plot0_yaxis",
               "name": "SLD change [%]",
-              "label": "SLD change [%]",
-              "unit": null,
+              "label": "SLD change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -7551,8 +7552,8 @@
             "xaxis": {
               "sid": "FigTumor__plot1_xaxis",
               "name": "time [week]",
-              "label": "time [week]",
-              "unit": null,
+              "label": "time",
+              "unit": "week",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -7563,8 +7564,8 @@
             "yaxis": {
               "sid": "FigTumor__plot1_yaxis",
               "name": "Tg change [%]",
-              "label": "Tg change [%]",
-              "unit": null,
+              "label": "Tg change",
+              "unit": "percent",
               "scale": "LINEAR",
               "min": null,
               "max": null,

@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -261,40 +268,36 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">
 <a href="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.svg">svg</a><a href="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig_dose_dependency_pk_IV_single" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.spec.js">
+<figure data-figure="Fig_dose_dependency_pk_IV_single" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.svg" alt="Fig_dose_dependency_pk_IV_single" width="2016" height="1080">
-</figure>
-  </div>
+<figcaption>Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [h] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">Fig_dose_dependency_pk_IV_multiple</span>
       <span class="exp">
 <a href="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.svg">svg</a><a href="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig_dose_dependency_pk_IV_multiple" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.spec.js">
+<figure data-figure="Fig_dose_dependency_pk_IV_multiple" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.svg" alt="Fig_dose_dependency_pk_IV_multiple" width="2016" height="1080">
-</figure>
-  </div>
+<figcaption>Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [day] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">Fig_dose_dependency_pk_PO_single</span>
       <span class="exp">
 <a href="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.svg">svg</a><a href="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig_dose_dependency_pk_PO_single" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.spec.js">
+<figure data-figure="Fig_dose_dependency_pk_PO_single" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.svg" alt="Fig_dose_dependency_pk_PO_single" width="2016" height="1080">
-</figure>
-  </div>
+<figcaption>Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [h] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).</figcaption></figure>  </div>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name mono">Fig_dose_dependency_pk_PO_multiple</span>
       <span class="exp">
 <a href="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.svg">svg</a><a href="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig_dose_dependency_pk_PO_multiple" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.spec.js">
+<figure data-figure="Fig_dose_dependency_pk_PO_multiple" data-figure-spec-src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.svg" alt="Fig_dose_dependency_pk_PO_multiple" width="2016" height="1080">
-</figure>
-  </div>
+<figcaption>Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [day] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).</figcaption></figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
@@ -307,7 +310,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 from typing import ClassVar, override
 
 from sbmlsim import Q
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -400,9 +403,7 @@ class DoseDependencyExperiment(LenvatinibSimulationExperiment):
                 )
 
                 plots = fig.create_plots(
-                    xaxis=Axis(
-                        self.axis_text(&#34;time&#34;, &#34;hr&#34; if dosing == &#34;single&#34; else &#34;day&#34;)
-                    ),
+                    xaxis=self.axis(&#34;time&#34;, &#34;hr&#34; if dosing == &#34;single&#34; else &#34;day&#34;),
                     legend=True,
                 )
                 infos = [
@@ -425,7 +426,7 @@ class DoseDependencyExperiment(LenvatinibSimulationExperiment):
                 for sid, ksid in infos:
                     if sid:
                         plots[ksid].set_yaxis(
-                            self.axis_text(self.labels[sid], self.units[sid])
+                            self.axis(self.labels[sid], self.units[sid])
                         )
 
                 for sid, ksid in infos:

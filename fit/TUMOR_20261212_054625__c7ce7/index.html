@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -335,7 +342,7 @@ figcaption .files a + a { margin-left: 4px; }
 </section>
 <section>
 <h3>Provenance</h3>
-<p>The fit TUMOR_20261212_054625__c7ce7 was run on 2026-12-12 04:46:49 UTC with sbmlsim 0.74.0 [<a href="#ref-Koenig2026_sbmlsim">1</a>], sbmlsim-core 0.82.0, SciPy 1.18.1 [<a href="#ref-Virtanen2020">3</a>], NumPy 2.5.5 [<a href="#ref-Harris2020">12</a>] and Python 3.14.10 (seed 1). The models and data were those of commit <code>61e9f841d71d69005773c55e296d27b61a94d6da</code> of <code>/datam2/worktrees/pkdb-lvn-thyroid</code> with uncommitted changes; their SHA-256 checksums are listed in <a href="#tab:checksums:TUMOR_20261212_054625__c7ce7">Table 1</a>. The fit kept the values <code>lag_ref_lvn</code> = 17.1016, <code>t50_dis_lvn</code> = 91.2179, <code>shape_dis_lvn</code> = 0.861059, <code>f_lag_fed_lvn</code> = 3.20452, <code>LI__LVN2MX_k</code> = 2.05821, <code>LI__LVN2M2_k</code> = 0.232224, <code>ftissue_lvn</code> = 13295.5, <code>Kp_lvn</code> = 0.317441, <code>f_reabsorbed_lvn</code> = 0.615933, <code>f_reabsorbed_lvn_m2</code> = 0.101084, <code>f_reabsorbed_lvn_mx</code> = 0.854947, <code>LI__M2EXBI_k</code> = 1.77999, <code>LI__MXEXBI_k</code> = 0.0208451, <code>PD__Emax_VEGF</code> = 0.732302, <code>PD__Emax_ANG2</code> = 0.802811, <code>PD__Emax_FGF19</code> = 4.9537, <code>PD__Emax_FGF23</code> = 5.15907, <code>PD__kout_FGF19</code> = <math display="inline"><mrow><mn>2.84</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> and <code>PD__kout_FGF23</code> = <math display="inline"><mrow><mn>3.51</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> of the model fixed.</p>
+<p>The fit TUMOR_20261212_054625__c7ce7 was run on 2026-12-12 04:46:49 UTC with sbmlsim 0.74.0 [<a href="#ref-Koenig2026_sbmlsim">1</a>], sbmlsim-core 0.82.0, SciPy 1.18.1 [<a href="#ref-Virtanen2020">3</a>], NumPy 2.5.5 [<a href="#ref-Harris2020">12</a>] and Python 3.14.10 (seed 1). The models and data were those of commit <code>61e9f841d71d69005773c55e296d27b61a94d6da</code> of <code>https://github.com/matthiaskoenig/pkdb_models</code> with uncommitted changes; their SHA-256 checksums are listed in <a href="#tab:checksums:TUMOR_20261212_054625__c7ce7">Table 1</a>. The fit kept the values <code>lag_ref_lvn</code> = 17.1016, <code>t50_dis_lvn</code> = 91.2179, <code>shape_dis_lvn</code> = 0.861059, <code>f_lag_fed_lvn</code> = 3.20452, <code>LI__LVN2MX_k</code> = 2.05821, <code>LI__LVN2M2_k</code> = 0.232224, <code>ftissue_lvn</code> = 13295.5, <code>Kp_lvn</code> = 0.317441, <code>f_reabsorbed_lvn</code> = 0.615933, <code>f_reabsorbed_lvn_m2</code> = 0.101084, <code>f_reabsorbed_lvn_mx</code> = 0.854947, <code>LI__M2EXBI_k</code> = 1.77999, <code>LI__MXEXBI_k</code> = 0.0208451, <code>PD__Emax_VEGF</code> = 0.732302, <code>PD__Emax_ANG2</code> = 0.802811, <code>PD__Emax_FGF19</code> = 4.9537, <code>PD__Emax_FGF23</code> = 5.15907, <code>PD__kout_FGF19</code> = <math display="inline"><mrow><mn>2.84</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> and <code>PD__kout_FGF23</code> = <math display="inline"><mrow><mn>3.51</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> of the model fixed.</p>
 <table id="tab:checksums:TUMOR_20261212_054625__c7ce7">
 <caption>Table 1. SHA-256 checksums of the models and data of the fit TUMOR_20261212_054625__c7ce7, their first 12 characters; the full checksums are in the provenance of the result (optimization_result.json).</caption>
 <thead><tr><th style="text-align: left">File</th><th style="text-align: left">SHA-256</th></tr></thead>
@@ -603,7 +610,7 @@ figcaption .files a + a { margin-left: 4px; }
 <tr><td style="text-align: left">sbmlsim-core</td><td style="text-align: left">0.82.0</td></tr>
 <tr><td style="text-align: left">SciPy</td><td style="text-align: left">1.18.1</td></tr>
 <tr><td style="text-align: left">NumPy</td><td style="text-align: left">2.5.5</td></tr>
-<tr><td style="text-align: left">Repository</td><td style="text-align: left"><code>/datam2/worktrees/pkdb-lvn-thyroid</code></td></tr>
+<tr><td style="text-align: left">Repository</td><td style="text-align: left"><code>https://github.com/matthiaskoenig/pkdb_models</code></td></tr>
 <tr><td style="text-align: left">Commit</td><td style="text-align: left"><code>61e9f841d71d69005773c55e296d27b61a94d6da</code></td></tr>
 <tr><td style="text-align: left">Uncommitted changes</td><td style="text-align: left">yes</td></tr>
 </tbody>
@@ -640,8 +647,8 @@ figcaption .files a + a { margin-left: 4px; }
       <dt>parameter sets</dt><dd class="mono">TUMOR_20261212_054625__c7ce7_0</dd>
       <dt>fit mappings</dt><dd class="mono">4 training</dd>
       <dt>experiments</dt><dd class="mono">Robinson2016, Tahara2017</dd>
-      <dt>base path</dt><dd class="mono">/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib</dd>
-      <dt>data path</dt><dd class="mono">/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib</dd>
+      <dt>base path</dt><dd class="mono">../../../src/pkdb_models/models/lenvatinib</dd>
+      <dt>data path</dt><dd class="mono">../../../src/pkdb_models/models/lenvatinib/data/lenvatinib</dd>
       <dt>optimization</dt><dd class="mono">12 runs, the optimizer in the engine</dd>
     </dl>
   </div>
@@ -869,18 +876,20 @@ figcaption .files a + a { margin-left: 4px; }
 
   <div class="card">
     <h3>Correlation<span class="hint" tabindex="0" data-tip="Correlation of the parameters from the covariance. A pair at plus or minus one is a pair the data only determines together, i.e. the fit trades one against the other.">?</span></h3>
-    <table>
-      <thead><tr><th></th><th class="num">PD__kg_tumor</th><th class="num">PD__kd_tumor</th><th class="num">PD__f_res_tumor</th><th class="num">PD__Emax_growth_tumor</th><th class="num">PD__k_clear_tumor</th><th class="num">sigma_s__PD__SLD_ratio</th><th class="num">sigma_s__PD__Tg_ratio</th></tr></thead>
-      <tbody>
-      <tr><td>PD__kg_tumor</td><td class="num mono">1.000</td><td class="num mono">0.004</td><td class="num mono">-0.016</td><td class="num mono">-0.984</td><td class="num mono">0.011</td><td class="num mono">-0.000</td><td class="num mono">-0.001</td></tr>
-      <tr><td>PD__kd_tumor</td><td class="num mono">0.004</td><td class="num mono">1.000</td><td class="num mono">0.105</td><td class="num mono">0.015</td><td class="num mono">-0.420</td><td class="num mono">-0.091</td><td class="num mono">0.057</td></tr>
-      <tr><td>PD__f_res_tumor</td><td class="num mono">-0.016</td><td class="num mono">0.105</td><td class="num mono">1.000</td><td class="num mono">0.184</td><td class="num mono">0.501</td><td class="num mono">-0.326</td><td class="num mono">0.202</td></tr>
-      <tr><td>PD__Emax_growth_tumor</td><td class="num mono">-0.984</td><td class="num mono">0.015</td><td class="num mono">0.184</td><td class="num mono">1.000</td><td class="num mono">0.069</td><td class="num mono">-0.059</td><td class="num mono">0.038</td></tr>
-      <tr><td>PD__k_clear_tumor</td><td class="num mono">0.011</td><td class="num mono">-0.420</td><td class="num mono">0.501</td><td class="num mono">0.069</td><td class="num mono">1.000</td><td class="num mono">-0.133</td><td class="num mono">0.081</td></tr>
-      <tr><td>sigma_s__PD__SLD_ratio</td><td class="num mono">-0.000</td><td class="num mono">-0.091</td><td class="num mono">-0.326</td><td class="num mono">-0.059</td><td class="num mono">-0.133</td><td class="num mono">1.000</td><td class="num mono">-0.071</td></tr>
-      <tr><td>sigma_s__PD__Tg_ratio</td><td class="num mono">-0.001</td><td class="num mono">0.057</td><td class="num mono">0.202</td><td class="num mono">0.038</td><td class="num mono">0.081</td><td class="num mono">-0.071</td><td class="num mono">1.000</td></tr>
-      </tbody>
-    </table>
+    <div class="matrix">
+      <table>
+        <thead><tr><th></th><th class="num">PD__kg_tumor</th><th class="num">PD__kd_tumor</th><th class="num">PD__f_res_tumor</th><th class="num">PD__Emax_growth_tumor</th><th class="num">PD__k_clear_tumor</th><th class="num">sigma_s__PD__SLD_ratio</th><th class="num">sigma_s__PD__Tg_ratio</th></tr></thead>
+        <tbody>
+        <tr><td>PD__kg_tumor</td><td class="num mono">1.000</td><td class="num mono">0.004</td><td class="num mono">-0.016</td><td class="num mono">-0.984</td><td class="num mono">0.011</td><td class="num mono">-0.000</td><td class="num mono">-0.001</td></tr>
+        <tr><td>PD__kd_tumor</td><td class="num mono">0.004</td><td class="num mono">1.000</td><td class="num mono">0.105</td><td class="num mono">0.015</td><td class="num mono">-0.420</td><td class="num mono">-0.091</td><td class="num mono">0.057</td></tr>
+        <tr><td>PD__f_res_tumor</td><td class="num mono">-0.016</td><td class="num mono">0.105</td><td class="num mono">1.000</td><td class="num mono">0.184</td><td class="num mono">0.501</td><td class="num mono">-0.326</td><td class="num mono">0.202</td></tr>
+        <tr><td>PD__Emax_growth_tumor</td><td class="num mono">-0.984</td><td class="num mono">0.015</td><td class="num mono">0.184</td><td class="num mono">1.000</td><td class="num mono">0.069</td><td class="num mono">-0.059</td><td class="num mono">0.038</td></tr>
+        <tr><td>PD__k_clear_tumor</td><td class="num mono">0.011</td><td class="num mono">-0.420</td><td class="num mono">0.501</td><td class="num mono">0.069</td><td class="num mono">1.000</td><td class="num mono">-0.133</td><td class="num mono">0.081</td></tr>
+        <tr><td>sigma_s__PD__SLD_ratio</td><td class="num mono">-0.000</td><td class="num mono">-0.091</td><td class="num mono">-0.326</td><td class="num mono">-0.059</td><td class="num mono">-0.133</td><td class="num mono">1.000</td><td class="num mono">-0.071</td></tr>
+        <tr><td>sigma_s__PD__Tg_ratio</td><td class="num mono">-0.001</td><td class="num mono">0.057</td><td class="num mono">0.202</td><td class="num mono">0.038</td><td class="num mono">0.081</td><td class="num mono">-0.071</td><td class="num mono">1.000</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <style>
@@ -1185,7 +1194,7 @@ figcaption .files a + a { margin-left: 4px; }
 </main>
 
 <footer>
-<a href="report.txt">report.txt</a> · <a href="parameters.json">parameters.json</a> · <a href="metrics.tsv">metrics.tsv</a> · <a href="metrics_mappings.tsv">metrics_mappings.tsv</a> · <a href="metrics_observables.tsv">metrics_observables.tsv</a> · <a href="datapoints.tsv">datapoints.tsv</a> · <a href="optimization_result.json">optimization_result.json</a> · <a href="fisher.tsv">fisher.tsv</a> · <a href="identifiability.json">identifiability.json</a> · <a href="identifiability.tsv">identifiability.tsv</a><br>created by sbmlsim 0.75.2 on 2026-12-12 23:04</footer>
+<a href="report.txt">report.txt</a> · <a href="parameters.json">parameters.json</a> · <a href="metrics.tsv">metrics.tsv</a> · <a href="metrics_mappings.tsv">metrics_mappings.tsv</a> · <a href="metrics_observables.tsv">metrics_observables.tsv</a> · <a href="datapoints.tsv">datapoints.tsv</a> · <a href="optimization_result.json">optimization_result.json</a> · <a href="fisher.tsv">fisher.tsv</a> · <a href="identifiability.json">identifiability.json</a> · <a href="identifiability.tsv">identifiability.tsv</a><br>created by sbmlsim 0.79.2 on 2026-12-13 17:22</footer>
 
 <div id="lightbox"></div>
 <script src="figures.js" defer></script>

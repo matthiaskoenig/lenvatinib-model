@@ -85,7 +85,7 @@ The residuals of the likelihood are in units of the noise, so the covariance is 
 
 == Provenance
 
-The fit PK\_20261211\_095325\_\_9cbe1 was run on 2026-12-11 08:53:32 UTC with sbmlsim 0.73.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.80.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("7372470dcc88cb0a78cb7c849fabcf94b8354866") of #raw("/datam2/worktrees/pkdb-lvn-thyroid") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261211_095325__9cbe1>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.636829, #raw("PD__Emax_ANG2") \= 0.689029, #raw("PD__Emax_FGF19") \= 4.12031, #raw("PD__Emax_FGF23") \= 4.40391, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
+The fit PK\_20261211\_095325\_\_9cbe1 was run on 2026-12-11 08:53:32 UTC with sbmlsim 0.73.0 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.80.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1). The models and data were those of commit #raw("7372470dcc88cb0a78cb7c849fabcf94b8354866") of #raw("https://github.com/matthiaskoenig/pkdb_models") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261211_095325__9cbe1>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.636829, #raw("PD__Emax_ANG2") \= 0.689029, #raw("PD__Emax_FGF19") \= 4.12031, #raw("PD__Emax_FGF23") \= 4.40391, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
 
 #figure(
   table(
@@ -667,7 +667,7 @@ The fit PK\_20261211\_095325\_\_9cbe1 was run on 2026-12-11 08:53:32 UTC with sb
   [NumPy],
   [2.5.5],
   [Repository],
-  raw("/datam2/worktrees/pkdb-lvn-thyroid"),
+  raw("https://github.com/matthiaskoenig/pkdb_models"),
   [Commit],
   raw("7372470dcc88cb0a78cb7c849fabcf94b8354866"),
   [Uncommitted changes],

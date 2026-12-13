@@ -1,9 +1,9 @@
 {
   "experiment_id": "DoseDependencyExperiment",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -13348,6 +13348,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [\u03bcmol] and 7 other quantities over time [h] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).",
       "subplots": [
         {
           "sid": null,
@@ -13358,8 +13359,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -13370,8 +13371,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -13574,8 +13575,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -13586,8 +13587,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot1_yaxis",
               "name": "plasma M2 [nM]",
-              "label": "plasma M2 [nM]",
-              "unit": null,
+              "label": "plasma M2",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -13790,8 +13791,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot2_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -13802,8 +13803,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot2_yaxis",
               "name": "plasma other metabolites [nM]",
-              "label": "plasma other metabolites [nM]",
-              "unit": null,
+              "label": "plasma other metabolites",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14006,8 +14007,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot3_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14018,8 +14019,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot3_yaxis",
               "name": "plasma radioactivity [nM]",
-              "label": "plasma radioactivity [nM]",
-              "unit": null,
+              "label": "plasma radioactivity",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14222,8 +14223,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot4_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14234,8 +14235,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot4_yaxis",
               "name": "lenvatinib in urine [\u03bcmol]",
-              "label": "lenvatinib in urine [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14438,8 +14439,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot5_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14450,8 +14451,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot5_yaxis",
               "name": "M2 in urine [\u03bcmol]",
-              "label": "M2 in urine [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14654,8 +14655,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot6_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14666,8 +14667,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot6_yaxis",
               "name": "other metabolites in urine [\u03bcmol]",
-              "label": "other metabolites in urine [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14870,8 +14871,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot7_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -14882,8 +14883,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot7_yaxis",
               "name": "radioactivity in urine [\u03bcmol]",
-              "label": "radioactivity in urine [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15086,8 +15087,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot8_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15098,8 +15099,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot8_yaxis",
               "name": "lenvatinib in feces [\u03bcmol]",
-              "label": "lenvatinib in feces [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15302,8 +15303,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot9_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15314,8 +15315,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot9_yaxis",
               "name": "M2 in feces [\u03bcmol]",
-              "label": "M2 in feces [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15518,8 +15519,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot10_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15530,8 +15531,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot10_yaxis",
               "name": "other metabolites in feces [\u03bcmol]",
-              "label": "other metabolites in feces [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15734,8 +15735,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot11_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15746,8 +15747,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_single__plot11_yaxis",
               "name": "radioactivity in feces [\u03bcmol]",
-              "label": "radioactivity in feces [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15954,6 +15955,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [\u03bcmol] and 7 other quantities over time [day] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).",
       "subplots": [
         {
           "sid": null,
@@ -15964,8 +15966,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot0_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -15976,8 +15978,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16180,8 +16182,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot1_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16192,8 +16194,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot1_yaxis",
               "name": "plasma M2 [nM]",
-              "label": "plasma M2 [nM]",
-              "unit": null,
+              "label": "plasma M2",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16396,8 +16398,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot2_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16408,8 +16410,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot2_yaxis",
               "name": "plasma other metabolites [nM]",
-              "label": "plasma other metabolites [nM]",
-              "unit": null,
+              "label": "plasma other metabolites",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16612,8 +16614,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot3_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16624,8 +16626,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot3_yaxis",
               "name": "plasma radioactivity [nM]",
-              "label": "plasma radioactivity [nM]",
-              "unit": null,
+              "label": "plasma radioactivity",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16828,8 +16830,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot4_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -16840,8 +16842,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot4_yaxis",
               "name": "lenvatinib in urine [\u03bcmol]",
-              "label": "lenvatinib in urine [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17044,8 +17046,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot5_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17056,8 +17058,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot5_yaxis",
               "name": "M2 in urine [\u03bcmol]",
-              "label": "M2 in urine [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17260,8 +17262,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot6_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17272,8 +17274,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot6_yaxis",
               "name": "other metabolites in urine [\u03bcmol]",
-              "label": "other metabolites in urine [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17476,8 +17478,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot7_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17488,8 +17490,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot7_yaxis",
               "name": "radioactivity in urine [\u03bcmol]",
-              "label": "radioactivity in urine [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17692,8 +17694,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot8_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17704,8 +17706,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot8_yaxis",
               "name": "lenvatinib in feces [\u03bcmol]",
-              "label": "lenvatinib in feces [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17908,8 +17910,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot9_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -17920,8 +17922,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot9_yaxis",
               "name": "M2 in feces [\u03bcmol]",
-              "label": "M2 in feces [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18124,8 +18126,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot10_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18136,8 +18138,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot10_yaxis",
               "name": "other metabolites in feces [\u03bcmol]",
-              "label": "other metabolites in feces [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18340,8 +18342,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot11_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18352,8 +18354,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_IV_multiple__plot11_yaxis",
               "name": "radioactivity in feces [\u03bcmol]",
-              "label": "radioactivity in feces [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18560,6 +18562,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [\u03bcmol] and 7 other quantities over time [h] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).",
       "subplots": [
         {
           "sid": null,
@@ -18570,8 +18573,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18582,8 +18585,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18786,8 +18789,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -18798,8 +18801,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot1_yaxis",
               "name": "plasma M2 [nM]",
-              "label": "plasma M2 [nM]",
-              "unit": null,
+              "label": "plasma M2",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19002,8 +19005,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot2_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19014,8 +19017,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot2_yaxis",
               "name": "plasma other metabolites [nM]",
-              "label": "plasma other metabolites [nM]",
-              "unit": null,
+              "label": "plasma other metabolites",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19218,8 +19221,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot3_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19230,8 +19233,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot3_yaxis",
               "name": "plasma radioactivity [nM]",
-              "label": "plasma radioactivity [nM]",
-              "unit": null,
+              "label": "plasma radioactivity",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19434,8 +19437,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot4_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19446,8 +19449,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot4_yaxis",
               "name": "lenvatinib in urine [\u03bcmol]",
-              "label": "lenvatinib in urine [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19650,8 +19653,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot5_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19662,8 +19665,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot5_yaxis",
               "name": "M2 in urine [\u03bcmol]",
-              "label": "M2 in urine [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19866,8 +19869,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot6_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -19878,8 +19881,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot6_yaxis",
               "name": "other metabolites in urine [\u03bcmol]",
-              "label": "other metabolites in urine [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20082,8 +20085,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot7_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20094,8 +20097,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot7_yaxis",
               "name": "radioactivity in urine [\u03bcmol]",
-              "label": "radioactivity in urine [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20298,8 +20301,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot8_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20310,8 +20313,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot8_yaxis",
               "name": "lenvatinib in feces [\u03bcmol]",
-              "label": "lenvatinib in feces [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20514,8 +20517,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot9_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20526,8 +20529,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot9_yaxis",
               "name": "M2 in feces [\u03bcmol]",
-              "label": "M2 in feces [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20730,8 +20733,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot10_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20742,8 +20745,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot10_yaxis",
               "name": "other metabolites in feces [\u03bcmol]",
-              "label": "other metabolites in feces [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20946,8 +20949,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot11_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -20958,8 +20961,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_single__plot11_yaxis",
               "name": "radioactivity in feces [\u03bcmol]",
-              "label": "radioactivity in feces [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21166,6 +21169,7 @@
       "settings": {
         "legend_scope": "row"
       },
+      "caption": "Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [\u03bcmol] and 7 other quantities over time [day] in 12 panels. Lines are the simulations of the model (0 mg, 5 mg, 10 mg, 25 mg and 50 mg).",
       "subplots": [
         {
           "sid": null,
@@ -21176,8 +21180,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot0_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21188,8 +21192,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21392,8 +21396,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot1_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21404,8 +21408,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot1_yaxis",
               "name": "plasma M2 [nM]",
-              "label": "plasma M2 [nM]",
-              "unit": null,
+              "label": "plasma M2",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21608,8 +21612,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot2_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21620,8 +21624,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot2_yaxis",
               "name": "plasma other metabolites [nM]",
-              "label": "plasma other metabolites [nM]",
-              "unit": null,
+              "label": "plasma other metabolites",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21824,8 +21828,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot3_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -21836,8 +21840,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot3_yaxis",
               "name": "plasma radioactivity [nM]",
-              "label": "plasma radioactivity [nM]",
-              "unit": null,
+              "label": "plasma radioactivity",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22040,8 +22044,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot4_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22052,8 +22056,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot4_yaxis",
               "name": "lenvatinib in urine [\u03bcmol]",
-              "label": "lenvatinib in urine [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22256,8 +22260,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot5_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22268,8 +22272,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot5_yaxis",
               "name": "M2 in urine [\u03bcmol]",
-              "label": "M2 in urine [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22472,8 +22476,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot6_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22484,8 +22488,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot6_yaxis",
               "name": "other metabolites in urine [\u03bcmol]",
-              "label": "other metabolites in urine [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22688,8 +22692,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot7_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22700,8 +22704,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot7_yaxis",
               "name": "radioactivity in urine [\u03bcmol]",
-              "label": "radioactivity in urine [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in urine",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22904,8 +22908,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot8_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -22916,8 +22920,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot8_yaxis",
               "name": "lenvatinib in feces [\u03bcmol]",
-              "label": "lenvatinib in feces [\u03bcmol]",
-              "unit": null,
+              "label": "lenvatinib in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23120,8 +23124,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot9_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23132,8 +23136,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot9_yaxis",
               "name": "M2 in feces [\u03bcmol]",
-              "label": "M2 in feces [\u03bcmol]",
-              "unit": null,
+              "label": "M2 in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23336,8 +23340,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot10_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23348,8 +23352,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot10_yaxis",
               "name": "other metabolites in feces [\u03bcmol]",
-              "label": "other metabolites in feces [\u03bcmol]",
-              "unit": null,
+              "label": "other metabolites in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23552,8 +23556,8 @@
             "xaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot11_xaxis",
               "name": "time [day]",
-              "label": "time [day]",
-              "unit": null,
+              "label": "time",
+              "unit": "day",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -23564,8 +23568,8 @@
             "yaxis": {
               "sid": "Fig_dose_dependency_pk_PO_multiple__plot11_yaxis",
               "name": "radioactivity in feces [\u03bcmol]",
-              "label": "radioactivity in feces [\u03bcmol]",
-              "unit": null,
+              "label": "radioactivity in feces",
+              "unit": "\u00b5mol",
               "scale": "LINEAR",
               "min": null,
               "max": null,

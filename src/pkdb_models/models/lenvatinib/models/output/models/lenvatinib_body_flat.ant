@@ -7372,8 +7372,8 @@ model *lenvatinib_body()
   model hasTaxon "https://identifiers.org/taxonomy:9606"
   model hasProperty "https://identifiers.org/mamo:MAMO_0000046",
                     "https://identifiers.org/ncit:C15299"
-  model created "2026-12-12T21:25:48Z"
-  model modified "2026-12-12T21:25:48Z"
+  model created "2026-12-13T14:34:53Z"
+  model modified "2026-12-13T14:34:53Z"
   model creator1.givenName "Shelee"
   model creator1.familyName "Bedón"
   model creator1.organization "Freie Universität Berlin"

@@ -1,3 +1,4 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137712.svg)](https://doi.org/10.5281/zenodo.25137712)
 [![Release](https://img.shields.io/github/v/release/matthiaskoenig/lenvatinib-model)](https://github.com/matthiaskoenig/lenvatinib-model/releases)
 [![Documentation](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/docs.yml/badge.svg)](https://matthiaskoenig.github.io/lenvatinib-model/)
 [![CI](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/ci.yml/badge.svg)](https://github.com/matthiaskoenig/lenvatinib-model/actions/workflows/ci.yml)
@@ -38,9 +39,7 @@ uv run --group simrun simrun submit specs/analysis.yaml --source model=. --local
 
 ## How to cite
 
-> Bedón, S., Myshkina, M. & König, M. (2026). *Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib*. Zenodo.
-
-The DOI follows with the Zenodo record of this first release.
+> Bedón, S., Myshkina, M. & König, M. (2026). *Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model of lenvatinib*. Zenodo. https://doi.org/10.5281/zenodo.25137712
 
 ## License
 

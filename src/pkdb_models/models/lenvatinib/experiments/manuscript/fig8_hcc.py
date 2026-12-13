@@ -1,49 +1,50 @@
 """Figure 8 of the manuscript: hepatocellular carcinoma (HCC).
 
-Child-Pugh A on the REFLECT dose rule (12 mg from 60 kg, solid; 8 mg below,
-dashed). The biomarkers are fitted (Finn2021); the tumour is the DTC tumour
-of figure 7 with a distribution of the drug sensitivity of HCC.
+Child-Pugh A on the dose rule of REFLECT (12 mg from 60 kg, solid; 8 mg
+below, dashed). The biomarkers are fitted to Finn2021; the tumour is the
+tumour of figure 7 with a distribution of the drug sensitivity of HCC.
 mRECIST reads the viable (enhancing) tumour, RECIST 1.1 the whole lesions:
-the waterfalls by mRECIST are compared with the viable diameters of the
-model (`PD__SLDv_relchange`), the one by RECIST 1.1 with the SLD. Biomarkers
-are drawn at the daily trough (pre-dose).
+the waterfalls by mRECIST are compared with the viable tumour of the model,
+the one by RECIST 1.1 with the whole lesions. Orange: the predicted patients
+of HCC; black: the typical patient (12 mg). Biomarkers are drawn at the
+daily trough.
 
-A-D: VEGF, ANG2, FGF19 and FGF23 in REFLECT: the lenvatinib arm (black) and
-the patients with (CR/PR, green) and without (grey) an objective response.
-E-I: the waterfalls of the maximal change: Study 202 (E, mRECIST), the
-Japanese REFLECT patients by the investigators (F) and the masked review
-(G, mRECIST), and the REFLECT responders by RECIST 1.1 (H, 90 of 478) and
-mRECIST (I, 194 of 478); orange: the predicted patients; black: the typical
-patient (12 mg); the bars in the colors of their maximal change, one
-definition for all trials on the target lesions alone (dark green: -100 %,
-green: at most -30 %, grey: stable, red: at least +20 %). The distribution
-is fitted to E, G and I. J: the maximal change over the sensitivity, whole
-lesions (solid) and viable tumour (dashed); orange: the sensitivities of 5
-to 95 % of the patients of HCC (shaded) and the median patient on the viable
-tumour (circle). K: the sensitivities of the patients and the pooled
-distribution. L, M: the SLD of
-the REFLECT responders (grey; squares: mean and SD per 8 weeks) and of the
-predicted responders (orange). N: the SLD of the typical patient (black;
-dashed: viable tumour) and of 0.1- to 10-fold sensitivity.
+A-D: VEGF, ANG2, FGF19 and FGF23 in REFLECT: all patients of the lenvatinib
+arm (black) and the patients with (CR/PR, green) and without (grey) an
+objective response (median, SD). E-I: the waterfalls of the maximal change
+of Study 202 (E, mRECIST), of the Japanese REFLECT patients by the
+investigators (F) and by the masked review (G, mRECIST), and of the REFLECT
+responders by RECIST 1.1 (H, 90 of 478) and mRECIST (I, 194 of 478), with
+the predicted patients and the typical patient; the bars are colored by
+their maximal change, one definition for all trials on the target lesions
+alone (dark green: -100 %, green: at most -30 %, grey: stable, red: at
+least +20 %). The distribution of the sensitivity is fitted to E, G and I.
+J: the maximal change over the sensitivity, whole lesions (solid) and
+viable tumour (dashed), the sensitivities of 5-95 % of the patients
+(shaded) and the median patient (circle); the colored circles are the
+sensitivities of N (colorbar). K: the sensitivities of the patients of the
+waterfalls and the fitted distribution, 0.27 [0.016, 4.4] (median, 90 %
+range). L, M: the SLD of the REFLECT responders (grey; squares: mean and SD
+every 8 weeks) and of the predicted responders (mean and SD). N: the SLD of
+the typical patient (black; dashed: viable tumour) and of 0.1- to 10-fold
+its sensitivity.
 
-O-T: the dose dependency of the patients of HCC (Child-Pugh A, advanced
-cancer, 75 kg), 4 to 24 mg once daily (colors), with the pooled distribution
-of the sensitivity of K. O: the SLD of the median patient per dose; no trial
-reports the SLD of all its patients over the time (REFLECT draws only its
-responders, L and M). P: the SLD of all patients at 12 mg (median, 25-75 %
-and 5-95 % bands). Q: the maximal change of the viable tumour (mRECIST) over
-the dose, median patient and 25 to 75 % of the patients. R: the exposure,
-the kinase inhibition, VEGF, the shrinkage of the median patient and the
-response over the dose, relative to 24 mg. S: the objective response rate
-over the dose by mRECIST (solid) and RECIST 1.1 (dashed) with REFLECT, Study
-202 (Ikeda2017) and the Japanese REFLECT patients (Yamashita2020); dotted to
-the small open square: the response at the dose intensity of REFLECT. T: the
-patients without a progression at 12 mg: the progression of the viable
-target lesions (20 % above the nadir; dotted) and an empirical constant
+O-T: the dose, 4 to 24 mg once daily (colors), in the patients of HCC
+(Child-Pugh A, advanced cancer, 75 kg) with the distribution of K. O: the
+SLD of the median patient per dose; no trial reports the SLD of all its
+patients over the time (REFLECT draws its responders, L and M). P: the SLD
+of all patients at 12 mg (median, bands of 25-75 % and 5-95 %). Q: the
+maximal change of the viable tumour (mRECIST) of the median patient and of
+25-75 % of the patients. R: the exposure, the kinase inhibition, VEGF, the
+shrinkage of the median patient and the response, relative to 24 mg. S: the
+objective response by mRECIST (solid) and RECIST 1.1 (dashed) with REFLECT,
+Study 202 (Ikeda2017) and the Japanese REFLECT patients (Yamashita2020);
+dotted to the small open square: the response at the dose intensity of
+REFLECT. T: the patients without a progression at 12 mg: the progression of
+the viable target lesions (20 % above the nadir, dotted) with a constant
 hazard of the events the model does not describe (new lesions, non-target
-progression, deaths), fitted to the Kaplan-Meier curve of the PFS of the
-Japanese REFLECT patients (Yamashita2020) and validated by the TTP of Study
-202 (Ikeda2017, small squares).
+progression, deaths), fitted to the PFS of the Japanese REFLECT patients
+(Yamashita2020) and validated by the TTP of Study 202 (Ikeda2017).
 """
 
 import dataclasses
@@ -62,6 +63,7 @@ from pkdb_models.models.lenvatinib.experiments.manuscript.base import (
 )
 from pkdb_models.models.lenvatinib.experiments.manuscript.dose_response import (
     FINN_LINES,
+    SLD_RANGE,
     TUMOUR_SCANS,
     DoseResponseFigure,
 )
@@ -132,8 +134,12 @@ POPULATIONS: dict[str, tuple[str, str, float]] = {
     "LVN_CRPR": (tumor_charts.RESPONSE_DARK, "square", -1.0),
     "LVN_other": (tumor_charts.STABLE, "square", 1.0),
 }
-#: the short labels of the patients by response of Finn2021 in the legends
-RESPONSE_LABELS: dict[str, str] = {"LVN_CRPR": "CR/PR", "LVN_other": "non-CR/PR"}
+#: the short labels of the patients of Finn2021 in the legends
+RESPONSE_LABELS: dict[str, str] = {
+    "LVN_serum": "all patients",
+    "LVN_CRPR": "CR/PR",
+    "LVN_other": "non-CR/PR",
+}
 #: the range of the change of VEGF over time [%], with room for the legend
 #: above the data
 VEGF_RANGE: tuple[float, float] = (-60.0, 300.0)
@@ -299,14 +305,13 @@ class Fig8Hcc(DoseResponseFigure):
             color=color,
             fill_opacity=0.2,
             line="none",
-            label="predicted responders, SD" if label else None,
         )
         plot.curve(
             weeks,
             mean,
             color=color,
             width=2.5,
-            label="predicted responders, mean" if label else None,
+            label="predicted, mean, SD" if label else None,
         )
 
     def _finn_curves(self, plot: ChartPlot, sid: str, *, label: bool) -> None:
@@ -333,7 +338,7 @@ class Fig8Hcc(DoseResponseFigure):
             self._study(Finn2021, self.to_sid(f"{marker}_{group}")),
             color=color,
             marker=symbol,
-            label=f"{RESPONSE_LABELS.get(group, Finn2021.population_labels[group])} (median, SD)"
+            label=RESPONSE_LABELS.get(group, Finn2021.population_labels[group])
             if label
             else None,
             unit="percent",
@@ -351,19 +356,34 @@ class Fig8Hcc(DoseResponseFigure):
 
     @override
     def chart(self) -> Chart:
-        chart = self.new_chart(6, 4)
-        letters = iter("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+        chart = self.new_chart(5, 4)
+        # the panels in the order of reading (lettered by `lettered`): the
+        # biomarkers (A to D), the waterfalls (E to I), the sensitivity (J,
+        # K), the responders (L, M), the scan of the sensitivity (N) and the
+        # dose dependency (O to T); every legend inside its panel
 
         def letter(plot: ChartPlot) -> None:
-            self.letter(plot, next(letters))
+            self.letter(plot, "A")
 
-        maximal = ChartAxis(label="maximal SLD change [%]", min=-100.0, max=60.0)
+        maximal = ChartAxis(
+            label="maximal SLD change [%]", min=SLD_RANGE[0], max=SLD_RANGE[1]
+        )
+        change = ChartAxis(label="SLD change [%]", min=SLD_RANGE[0], max=SLD_RANGE[1])
         patients = ChartAxis(label="patients", min=0.0)
+        sensitivity_axis = ChartAxis(
+            label="drug sensitivity of the tumour (fold)",
+            scale="log",
+            min=0.01,
+            max=100.0,
+        )
         # the typical patient: the fitted tumour at 12 mg and 75 kg
         typical = self._study(Finn2024, "LVN12")
 
-        # C to F: the serum biomarkers of REFLECT (Finn2021): the lenvatinib
-        # arm and its patients with and without an objective response
+        # A to D: the serum biomarkers of REFLECT (Finn2021): the lenvatinib
+        # arm and its patients with and without an objective response (the
+        # legend of the data in A), the doses by the body weight (the legend
+        # of the lines in D)
+        last = len(self.markers) - 1
         for column, sid in enumerate(self.markers):
             marker = sid.removeprefix("PD__").removesuffix("_relchange")
             plot = chart.plot(
@@ -372,16 +392,16 @@ class Fig8Hcc(DoseResponseFigure):
                 title=f"{marker}, HCC, Finn2021",
                 x=self.time_axis(Finn2021.days, 14, unit="day"),
                 y=self._time_change_axis(marker),
-                legend=column == 0,
-                legend_loc="upper left",
+                legend=column in (0, last),
+                legend_loc="upper right" if column == 0 else "upper left",
             )
             plot.rule(0.0, color="grey", line="dotted", width=1.0)
-            self._finn_curves(plot, sid, label=column == 0)
+            self._finn_curves(plot, sid, label=column == last)
             for group in POPULATIONS:
                 self._finn_data(plot, marker, group, label=column == 0)
             letter(plot)
 
-        # G to K: the waterfalls of all patients and of the responders
+        # E to I: the waterfalls of all patients and of the responders
         waterfalls = (
             ("Ikeda2017", "HCC, Ikeda2017, mRECIST"),
             ("Yamashita2020 investigator", "HCC, Yamashita2020, inv."),
@@ -396,7 +416,8 @@ class Fig8Hcc(DoseResponseFigure):
                 title=title,
                 x=patients,
                 y=maximal,
-                # the colors of the bars above the responders of I
+                # the simulations in E below the bars, the colors of the bars
+                # in I above them
                 legend=k in (0, 4),
                 legend_loc="lower left" if k == 0 else "upper left",
             )
@@ -414,50 +435,14 @@ class Fig8Hcc(DoseResponseFigure):
             )
             letter(plot)
 
-        # K: the one distribution of the drug sensitivity of all waterfalls,
-        # its legend in the empty column right of the panel
-        plot = chart.plot(
-            2,
-            2,
-            title="sensitivity of the patients, HCC",
-            x=ChartAxis(
-                label="drug sensitivity of the tumour (fold)",
-                scale="log",
-                min=0.01,
-                max=100.0,
-            ),
-            y=ChartAxis(label="fraction of patients", min=0.0, max=1.0),
-            legend=True,
-            legend_loc="center left",
-            legend_anchor=(1.0, 0.5),
-        )
-        plot.rule(1.0, orientation="vertical", color="grey", line="dotted", width=1.0)
-        for k, (key, (_, _, _, fill_style)) in enumerate(WATERFALLS.items()):
-            self.distribution_points(
-                plot,
-                self._grid(key)[1],
-                self._values(key),
-                self._distribution(key),
-                color=HCC_COLOR,
-                fill_style=fill_style,
-                label="HCC" if k == 0 else None,
-                line=k == 0,
-                points_label=SHORT[key],
-            )
-        letter(plot)
-
-        # J: the maximal change over the drug sensitivity
+        # J: the maximal change over the drug sensitivity, the colorbar of the
+        # scan of N
         plot = chart.plot(
             2,
             1,
             title="maximal change by sensitivity, HCC",
-            x=ChartAxis(
-                label="drug sensitivity of the tumour (fold)",
-                scale="log",
-                min=0.01,
-                max=100.0,
-            ),
-            y=ChartAxis(label="maximal SLD change [%]", min=-100.0, max=60.0),
+            x=sensitivity_axis,
+            y=maximal,
             legend=True,
             # above the curves of the sensitive tumours
             legend_loc="upper right",
@@ -483,14 +468,27 @@ class Fig8Hcc(DoseResponseFigure):
         low, median, high = self._pooled.factors([0.05, 0.5, 0.95])
         plot.band(
             [low, high],
-            [-100.0, -100.0],
-            [60.0, 60.0],
+            [SLD_RANGE[0], SLD_RANGE[0]],
+            [SLD_RANGE[1], SLD_RANGE[1]],
             color=HCC_COLOR,
             fill_opacity=0.15,
             line="none",
-            label="HCC patients, 5 to 95 %",
+            label="HCC patients, 5-95 %",
         )
         factors = np.log(np.asarray(sensitivity.FACTORS))
+        # the factors of the scan of N on the whole lesions, in its colors
+        colors = self.scan_colors("kd_scan", KD_FACTORS)
+        for factor, color in zip(KD_FACTORS, colors, strict=True):
+            plot.curve(
+                [factor],
+                [float(np.interp(np.log(factor), factors, self._grids[WHOLE][1]))],
+                line="none",
+                marker="circle",
+                size=7.0,
+                color="black" if factor == 1.0 else color,
+                marker_edge="black",
+                marker_edge_width=0.5,
+            )
         self.prediction_point(
             plot,
             median,
@@ -498,36 +496,67 @@ class Fig8Hcc(DoseResponseFigure):
             color=HCC_COLOR,
             label=f"HCC median patient ({median:.2g})",
         )
+        # left of the steep part of the curves
+        self.scan_colorbar(
+            plot, "kd_scan", loc="lower left", label="sensitivity (fold)", length=0.4
+        )
         letter(plot)
 
-        # N, O: the SLD of the responders of Finn2024
-        for column, (title, (spider, _)) in enumerate(Finn2024.assessments.items()):
+        # K: the one distribution of the drug sensitivity of all waterfalls
+        plot = chart.plot(
+            2,
+            2,
+            title="sensitivity of the patients, HCC",
+            x=sensitivity_axis,
+            y=ChartAxis(label="fraction of patients", min=0.0, max=1.0),
+            legend=True,
+            # right of the patients, below the distribution
+            legend_loc="lower right",
+        )
+        plot.rule(1.0, orientation="vertical", color="grey", line="dotted", width=1.0)
+        for k, (key, (_, _, _, fill_style)) in enumerate(WATERFALLS.items()):
+            self.distribution_points(
+                plot,
+                self._grid(key)[1],
+                self._values(key),
+                self._distribution(key),
+                color=HCC_COLOR,
+                fill_style=fill_style,
+                # the distribution is described by J (its median) and the
+                # caption, the legend names the patients
+                label=None,
+                line=k == 0,
+                points_label=SHORT[key],
+            )
+        letter(plot)
+
+        # L, M: the SLD of the responders of Finn2024
+        for k, (title, (spider, _)) in enumerate(Finn2024.assessments.items()):
             plot = chart.plot(
-                3,
-                column,
+                2 + (k + 3) // 4,
+                (k + 3) % 4,
                 title=f"responders, HCC, {title}",
                 x=self.time_axis(Finn2024.weeks, 24, unit="week"),
-                y=ChartAxis(label="SLD change [%]", min=-100.0, max=60.0),
-                legend=column == 0,
+                y=change,
+                legend=True,
                 legend_loc="upper right",
+                legend_tuples=["finn"],
             )
-            Finn2024.draw_spider(self, plot, spider)
-            self._responders(plot, f"Finn2024 {title}", label=column == 0)
+            Finn2024.draw_spider(self, plot, spider, legend="finn")
+            self._responders(plot, f"Finn2024 {title}", label=True)
             letter(plot)
 
-        # P: the SLD over the drug sensitivity
+        # N: the SLD over the drug sensitivity, the colors of the colorbar of J
         plot = chart.plot(
             3,
-            2,
-            title="tumour size by sensitivity, HCC",
+            1,
+            title="SLD by sensitivity, HCC, 12 mg",
             x=self.time_axis(Finn2024.weeks, 24, unit="week"),
-            # the axis of the responders (L, M)
-            y=ChartAxis(label="SLD change [%]", min=-100.0, max=60.0),
+            y=change,
             legend=True,
             legend_loc="upper left",
         )
         plot.rule(0.0, color="grey", line="dotted", width=1.0)
-        colors = self.scan_colors("kd_scan", KD_FACTORS)
         for factor, color in zip(KD_FACTORS, colors, strict=True):
             self.band_curve(
                 plot,
@@ -550,16 +579,15 @@ class Fig8Hcc(DoseResponseFigure):
             bands=False,
             label="typical patient, viable tumour",
         )
-        self.scan_colorbar(plot, "kd_scan", placement="right")
         letter(plot)
 
         # O to T: the dose dependency of the tumour of the patients
-        self.add_median_patient(chart, 4, 0, "hcc")
-        self.add_all_patients(chart, 4, 1, "hcc")
-        self.add_maximal_change(chart, 4, 2, "hcc")
-        self.add_dose_response(chart, 4, 3, "hcc")
-        self.add_response_rate(chart, 5, 0, "hcc")
-        self.add_progression(chart, 5, 2, "hcc", legend_loc="beside")
+        self.add_median_patient(chart, 3, 2, "hcc")
+        self.add_all_patients(chart, 3, 3, "hcc")
+        self.add_maximal_change(chart, 4, 0, "hcc")
+        self.add_dose_response(chart, 4, 1, "hcc")
+        self.add_response_rate(chart, 4, 2, "hcc")
+        self.add_progression(chart, 4, 3, "hcc", legend_loc="upper right")
         return chart
 
 

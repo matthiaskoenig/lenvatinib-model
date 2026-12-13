@@ -251,9 +251,9 @@
       "numpy": "2.5.5"
     },
     "git": {
-      "root": "/datam2/worktrees/pkdb-lvn-thyroid",
       "sha": "61e9f841d71d69005773c55e296d27b61a94d6da",
-      "dirty": true
+      "dirty": true,
+      "repository": "https://github.com/matthiaskoenig/pkdb_models"
     },
     "files": {
       "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_FigS1.tsv": "9a34ea198812259c3aeed4a7e05503fba1034a5c80fb54ef5bcdf624c9b10a3e",

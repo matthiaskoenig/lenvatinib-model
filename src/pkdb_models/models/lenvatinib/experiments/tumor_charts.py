@@ -151,8 +151,18 @@ def change_waterfall(plot: ChartPlot, values: np.ndarray, *, labels: bool) -> fl
     return waterfall(plot, values, change_colors(values))
 
 
-def spider(plot: ChartPlot, df: pd.DataFrame, *, label: str | None = None) -> None:
-    """Draw the change of the tumour of every patient over the weeks."""
+def spider(
+    plot: ChartPlot,
+    df: pd.DataFrame,
+    *,
+    label: str | None = None,
+    legend: str | None = None,
+) -> None:
+    """Draw the change of the tumour of every patient over the weeks.
+
+    The first patient carries the `label` and the legend group `legend`, the
+    one entry of all.
+    """
     for k, (_, rows) in enumerate(df.groupby("individual")):
         rows = rows.sort_values("time")
         plot.curve(
@@ -162,6 +172,7 @@ def spider(plot: ChartPlot, df: pd.DataFrame, *, label: str | None = None) -> No
             width=0.6,
             opacity=0.6,
             label=label if k == 0 else None,
+            legend=legend if k == 0 else None,
         )
     plot.rule(0.0, color="grey", line="dotted", width=1.0)
 
@@ -188,9 +199,13 @@ def binned_mean_sd(
 
 
 def mean_sd(
-    plot: ChartPlot, summary: pd.DataFrame, *, label: str | None = None
+    plot: ChartPlot,
+    summary: pd.DataFrame,
+    *,
+    label: str | None = None,
+    legend: str | None = None,
 ) -> None:
-    """Draw the means of the patients with their SD as white squares."""
+    """Draw the means of the patients with their SD as white squares (legend group `legend`)."""
     sd = summary["sd"].to_numpy(dtype=float)
     plot.curve(
         summary["time"].to_numpy(dtype=float),
@@ -205,6 +220,7 @@ def mean_sd(
         marker_fill="white",
         marker_edge="black",
         label=label,
+        legend=legend,
     )
 
 

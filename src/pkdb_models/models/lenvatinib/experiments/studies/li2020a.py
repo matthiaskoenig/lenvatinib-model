@@ -19,7 +19,7 @@ from pkpdsim.pbpk import Sex
 from sbmlsim import Q
 from sbmlsim.data import DataSet
 from sbmlsim.fit import FitData, FitMapping
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -160,9 +160,9 @@ class Li2020a(LenvatinibSimulationExperiment):
             name=f"{self.__class__.__name__}",
         )
         plots = fig.create_plots(
-            xaxis=Axis(self.axis_text(self.label_time, self.unit_time)), legend=True
+            xaxis=self.axis(self.label_time, self.unit_time), legend=True
         )
-        plots[0].set_yaxis(self.axis_text(self.label_lvn_plasma, self.unit_lvn))
+        plots[0].set_yaxis(self.axis(self.label_lvn_plasma, self.unit_lvn))
         for ks, (sid, name) in enumerate(self.infos_pk.items()):
             for group in self.groups:
                 # simulation

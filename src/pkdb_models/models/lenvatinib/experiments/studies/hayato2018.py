@@ -2,7 +2,7 @@
 
 from typing import ClassVar, override
 
-from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, LineType
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -56,6 +56,11 @@ class Hayato2018(LenvatinibSimulationExperiment):
         plot: ChartPlot,
         arm: str,
         simulation: str,
+        *,
+        color: str | None = None,
+        line: LineType = "solid",
+        fill: str | None = None,
+        legend: str | None = None,
     ) -> None:
         """Draw the largest and the smallest SLD of an arm with their simulations.
 
@@ -71,32 +76,51 @@ class Hayato2018(LenvatinibSimulationExperiment):
             plot: the panel.
             arm: the arm of the data.
             simulation: the key of the simulation in `experiment`.
+            color: one color of both patients of the arm and their
+                simulations, which are then one entry of the legend (the
+                legend group `legend`, the arm, a tuple of the plot), the
+                colors of `extremes` without.
+            line: the line of the simulations.
+            fill: the fill of the markers, their color without.
+            legend: the legend group of one color, the arm without.
         """
         df = experiment.load_dataframe(cls.sources[arm], study=cls.__name__)
         df = df[df["time"].notna()].sort_values("time")
         weeks = df["time"].to_numpy(dtype=float)
-        for name, (column, color, marker) in cls.extremes.items():
+        group = (legend or arm) if color is not None else None
+        for k, (name, (column, own_color, marker)) in enumerate(cls.extremes.items()):
             values = df[column].to_numpy(dtype=float)
+            baseline = float(values[0])
+            drawn = color or own_color
+            experiment.band_curve(
+                plot,
+                simulation,
+                "PD__SLD_ratio",
+                unit="dimensionless",
+                color=drawn,
+                line=line,
+                end=cls.weeks,
+                transform=lambda y, b=baseline: b * y,
+                label=None if group else f"simulation, {baseline:g} mm at baseline",
+                legend=group,
+            )
             plot.curve(
                 weeks,
                 values,
                 line="none",
                 marker=marker,
                 size=7.0,
-                color=color,
-                marker_edge="black",
-                label=experiment.with_n(f"{name} patient", 1),
-            )
-            baseline = float(values[0])
-            experiment.band_curve(
-                plot,
-                simulation,
-                "PD__SLD_ratio",
-                unit="dimensionless",
-                color=color,
-                end=cls.weeks,
-                transform=lambda y, b=baseline: b * y,
-                label=f"simulation, {baseline:g} mm at baseline",
+                color=drawn,
+                marker_fill=fill or drawn,
+                marker_edge=drawn if fill == "white" else "black",
+                label=(
+                    experiment.with_n(cls.titles[arm], len(cls.extremes))
+                    if k == 0
+                    else None
+                )
+                if group
+                else experiment.with_n(f"{name} patient", 1),
+                legend=group,
             )
 
     @override

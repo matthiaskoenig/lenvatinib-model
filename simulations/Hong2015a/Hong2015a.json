@@ -1,9 +1,9 @@
 {
   "experiment_id": "Hong2015a",
   "engine": "core",
-  "base_path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib",
+  "base_path": "../../../src/pkdb_models/models/lenvatinib",
   "data_path": [
-    "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/data/lenvatinib"
+    "../../../src/pkdb_models/models/lenvatinib/data/lenvatinib"
   ],
   "models": {
     "model": {
@@ -12,8 +12,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
-        "path": "/datam2/builds/lenvatinib-model-release-0.1.0-b/repository/src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/lenvatinib/models/output/models/lenvatinib_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -3441,6 +3441,7 @@
       "width": null,
       "height": null,
       "settings": {},
+      "caption": "Plasma lenvatinib [nM] over time [h] in 2 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -3451,8 +3452,8 @@
             "xaxis": {
               "sid": "Fig2__plot0_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -3463,8 +3464,8 @@
             "yaxis": {
               "sid": "Fig2__plot0_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,
@@ -3701,8 +3702,8 @@
             "xaxis": {
               "sid": "Fig2__plot1_xaxis",
               "name": "time [h]",
-              "label": "time [h]",
-              "unit": null,
+              "label": "time",
+              "unit": "hr",
               "scale": "LINEAR",
               "min": 670,
               "max": 698,
@@ -3713,8 +3714,8 @@
             "yaxis": {
               "sid": "Fig2__plot1_yaxis",
               "name": "plasma lenvatinib [nM]",
-              "label": "plasma lenvatinib [nM]",
-              "unit": null,
+              "label": "plasma lenvatinib",
+              "unit": "nM",
               "scale": "LINEAR",
               "min": null,
               "max": null,

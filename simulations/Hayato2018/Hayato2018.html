@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -261,10 +268,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">
 <a href="Hayato2018_FigTumor.svg">svg</a><a href="Hayato2018_FigTumor.json">spec</a>      </span>
     </header>
-    <figure data-figure="FigTumor" data-figure-spec-src="Hayato2018_FigTumor.spec.js">
+<figure data-figure="FigTumor" data-figure-spec-src="Hayato2018_FigTumor.spec.js">
   <img loading="lazy" src="Hayato2018_FigTumor.svg" alt="FigTumor" width="660" height="270">
-</figure>
-  </div>
+</figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
@@ -276,7 +282,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 
 from typing import ClassVar, override
 
-from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot
+from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, LineType
 from sbmlsim.simulation import Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -330,6 +336,11 @@ class Hayato2018(LenvatinibSimulationExperiment):
         plot: ChartPlot,
         arm: str,
         simulation: str,
+        *,
+        color: str | None = None,
+        line: LineType = &#34;solid&#34;,
+        fill: str | None = None,
+        legend: str | None = None,
     ) -&gt; None:
         &#34;&#34;&#34;Draw the largest and the smallest SLD of an arm with their simulations.
 
@@ -345,32 +356,51 @@ class Hayato2018(LenvatinibSimulationExperiment):
             plot: the panel.
             arm: the arm of the data.
             simulation: the key of the simulation in `experiment`.
+            color: one color of both patients of the arm and their
+                simulations, which are then one entry of the legend (the
+                legend group `legend`, the arm, a tuple of the plot), the
+                colors of `extremes` without.
+            line: the line of the simulations.
+            fill: the fill of the markers, their color without.
+            legend: the legend group of one color, the arm without.
         &#34;&#34;&#34;
         df = experiment.load_dataframe(cls.sources[arm], study=cls.__name__)
         df = df[df[&#34;time&#34;].notna()].sort_values(&#34;time&#34;)
         weeks = df[&#34;time&#34;].to_numpy(dtype=float)
-        for name, (column, color, marker) in cls.extremes.items():
+        group = (legend or arm) if color is not None else None
+        for k, (name, (column, own_color, marker)) in enumerate(cls.extremes.items()):
             values = df[column].to_numpy(dtype=float)
+            baseline = float(values[0])
+            drawn = color or own_color
+            experiment.band_curve(
+                plot,
+                simulation,
+                &#34;PD__SLD_ratio&#34;,
+                unit=&#34;dimensionless&#34;,
+                color=drawn,
+                line=line,
+                end=cls.weeks,
+                transform=lambda y, b=baseline: b * y,
+                label=None if group else f&#34;simulation, {baseline:g} mm at baseline&#34;,
+                legend=group,
+            )
             plot.curve(
                 weeks,
                 values,
                 line=&#34;none&#34;,
                 marker=marker,
                 size=7.0,
-                color=color,
-                marker_edge=&#34;black&#34;,
-                label=experiment.with_n(f&#34;{name} patient&#34;, 1),
-            )
-            baseline = float(values[0])
-            experiment.band_curve(
-                plot,
-                simulation,
-                &#34;PD__SLD_ratio&#34;,
-                unit=&#34;dimensionless&#34;,
-                color=color,
-                end=cls.weeks,
-                transform=lambda y, b=baseline: b * y,
-                label=f&#34;simulation, {baseline:g} mm at baseline&#34;,
+                color=drawn,
+                marker_fill=fill or drawn,
+                marker_edge=drawn if fill == &#34;white&#34; else &#34;black&#34;,
+                label=(
+                    experiment.with_n(cls.titles[arm], len(cls.extremes))
+                    if k == 0
+                    else None
+                )
+                if group
+                else experiment.with_n(f&#34;{name} patient&#34;, 1),
+                legend=group,
             )
 
     @override

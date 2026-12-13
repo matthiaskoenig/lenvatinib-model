@@ -233,7 +233,7 @@
       "optimizer": {
         "sampling": "SamplingType.START"
       },
-      "start": "/datam2/worktrees/pkdb-lvn-thyroid/pkdb_models/models/lenvatinib/fitting/start_PD.json",
+      "start": "start_PD.json",
       "fixed_fits": [
         "PK_20261212_052405__8a168",
         "TUMOR_20261212_054625__c7ce7"
@@ -251,9 +251,9 @@
       "numpy": "2.5.5"
     },
     "git": {
-      "root": "/datam2/worktrees/pkdb-lvn-thyroid",
       "sha": "2926466b0ac108b5e62ff7577c9313be5fd17a4f",
-      "dirty": true
+      "dirty": true,
+      "repository": "https://github.com/matthiaskoenig/pkdb_models"
     },
     "files": {
       "pkdb_models/models/lenvatinib/data/lenvatinib/Backes2021/.Backes2021_FigS1.tsv": "9a34ea198812259c3aeed4a7e05503fba1034a5c80fb54ef5bcdf624c9b10a3e",

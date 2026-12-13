@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lenvatinib-model"
-version = "0.1.0"
+version = "0.1.1"
 description = "This repository provides the lenvatinib physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model: its oral absorption and the effect of food, its distribution into the tissues, its hepatic metabolism by CYP3A4, aldehyde oxidase and non-enzymatic pathways, the biliary and renal excretion of lenvatinib and its metabolites, the changes of the exposure in patients with cancer, the circulating biomarkers VEGF, ANG2, FGF19 and FGF23, and the tumour response, thyroglobulin and progression-free survival in differentiated thyroid cancer and hepatocellular carcinoma."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -34,10 +34,10 @@ classifiers = [
 dependencies = [
     "pymetadata>=0.10.0",
     "sbmlutils>=0.23.0",
-    "sbmlsim-core>=0.86.0",
-    "sbmlsim>=0.75.2",
+    "sbmlsim-core>=0.87.0",
+    "sbmlsim>=0.79.2",
     "pkpdutils>=2.0.2",
-    "pkpdsim>=0.66.0",
+    "pkpdsim>=0.67.0",
     "python-libsbml>=5.22.0",
     "numpy>=2.5.4",
     "pandas>=3.1.0",
@@ -123,7 +123,7 @@ constraint-dependencies = [
     "pillow==13.0.0",
     "pint==0.26.2",
     "pkdb==0.12.20",
-    "pkpdsim==0.66.0",
+    "pkpdsim==0.67.0",
     "pkpdutils==2.0.2",
     "pkpdutils-core==0.8.0",
     "platformdirs==4.14.8",
@@ -156,8 +156,8 @@ constraint-dependencies = [
     "rpds-py==2026.9.1",
     "ruff==0.17.6",
     "sbmlmath==0.6.0",
-    "sbmlsim==0.75.2",
-    "sbmlsim-core==0.86.0",
+    "sbmlsim==0.79.2",
+    "sbmlsim-core==0.87.0",
     "sbmlutils==0.23.0",
     "scikit-learn==1.9.1",
     "scipy==1.18.1",

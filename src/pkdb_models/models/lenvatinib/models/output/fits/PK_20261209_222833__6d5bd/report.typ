@@ -87,7 +87,7 @@ with the number $n$ of data points of the training data and the number $n_p$ of 
 
 == Provenance
 
-The fit PK\_20261209\_222833\_\_6d5bd was run on 2026-12-09 21:28:37 UTC with sbmlsim 0.72.1 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.75.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1234). The models and data were those of commit #raw("ecbab526d9b64e06b206434f11eab30329a7c2d2") of #raw("/datam2/worktrees/pkdb-lvn-figures") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261209_222833__6d5bd>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.636907, #raw("PD__Emax_ANG2") \= 0.689126, #raw("PD__Emax_FGF19") \= 4.12109, #raw("PD__Emax_FGF23") \= 4.40436, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
+The fit PK\_20261209\_222833\_\_6d5bd was run on 2026-12-09 21:28:37 UTC with sbmlsim 0.72.1 #cite(<Koenig2026_sbmlsim>), sbmlsim-core 0.75.0, SciPy 1.18.1 #cite(<Virtanen2020>), NumPy 2.5.5 #cite(<Harris2020>) and Python 3.14.10 (seed 1234). The models and data were those of commit #raw("ecbab526d9b64e06b206434f11eab30329a7c2d2") of #raw("https://github.com/matthiaskoenig/pkdb_models") with uncommitted changes; their SHA-256 checksums are listed in #ref(<tab:checksums:PK_20261209_222833__6d5bd>). The fit kept the values #raw("PD__Emax_VEGF") \= 0.636907, #raw("PD__Emax_ANG2") \= 0.689126, #raw("PD__Emax_FGF19") \= 4.12109, #raw("PD__Emax_FGF23") \= 4.40436, #raw("PD__kout_FGF19") \= $3.19 dot 10^(-5)$ and #raw("PD__kout_FGF23") \= $3.24 dot 10^(-5)$ of the model fixed.
 
 #figure(
   table(
@@ -581,7 +581,7 @@ The fit PK\_20261209\_222833\_\_6d5bd was run on 2026-12-09 21:28:37 UTC with sb
   [NumPy],
   [2.5.5],
   [Repository],
-  raw("/datam2/worktrees/pkdb-lvn-figures"),
+  raw("https://github.com/matthiaskoenig/pkdb_models"),
   [Commit],
   raw("ecbab526d9b64e06b206434f11eab30329a7c2d2"),
   [Uncommitted changes],

@@ -390,6 +390,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
         end: float | None = None,
         line: LineType = "solid",
         width: float = 2.0,
+        legend: str | None = None,
     ) -> np.ndarray:
         """Draw the timecourse of a variable of a simulation, with its band in a run over draws.
 
@@ -407,6 +408,8 @@ class ManuscriptFigure(LenvatinibParameterScan):
             end: the last time drawn, in `time_unit` after the offset.
             line: the line style.
             width: the width of the line.
+            legend: the legend group of the line, e.g. one entry with its data
+                (`legend_tuples` of the plot).
 
         Returns:
             The values drawn (the median in a run over draws).
@@ -445,7 +448,9 @@ class ManuscriptFigure(LenvatinibParameterScan):
                 fill_opacity=self.band_alpha,
                 line="none",
             )
-        plot.curve(t, y, color=color, width=width, line=line, label=label)
+        plot.curve(
+            t, y, color=color, width=width, line=line, label=label, legend=legend
+        )
         return y
 
     def mixture_curve(
@@ -564,6 +569,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
         time_unit: str = "hr",
         offset: float = 0.0,
         log: bool = False,
+        legend: str | None = None,
     ) -> None:
         """Draw the central values of a dataset with their SD as the error bars.
 
@@ -589,6 +595,8 @@ class ManuscriptFigure(LenvatinibParameterScan):
             offset: the time subtracted from the time of the data.
             log: whether the axis is logarithmic: the error bars end above 0.
                 A change in percent ends at -100 %.
+            legend: the legend group of the data, e.g. one entry with their
+                simulation (`legend_tuples` of the plot).
         """
         dset = self._datasets[dataset]
         x = dset.get_quantity("time").to(time_unit).magnitude - offset
@@ -658,6 +666,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
             marker_edge=color if fill == "white" else "black",
             marker_edge_width=self.data_edge_width,
             label=label,
+            legend=legend,
         )
         self.mark_data(plot, study, key, element)
 
@@ -810,7 +819,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
                 fill_opacity=0.15 + 0.1 * k,
                 line="none",
                 label=(
-                    f"{round(100 * low)} to {round(100 * high)} % of patients"
+                    f"{round(100 * low)}-{round(100 * high)} % of patients"
                     if label and band_labels
                     else None
                 ),
@@ -1264,8 +1273,16 @@ class ManuscriptFigure(LenvatinibParameterScan):
         *,
         loc: str = "upper right",
         placement: Literal["inset", "right"] = "inset",
+        label: str | None = None,
+        length: float | None = None,
     ) -> None:
-        """Draw the colorbar of a scan inside a panel (at `loc`) or right of it, the default marked."""
+        """Draw the colorbar of a scan inside a panel (at `loc`) or right of it, the default marked.
+
+        `label` is the label of the bar, the one of the scan without (a short
+        one where the axis of the panel names the quantity); `length` is its
+        length as a share of the panel, 0.55 inside and 0.9 right of it
+        without.
+        """
         spec = self.scan_map[scan_key]
         rmin, rmax = float(spec["range"][0]), float(spec["range"][-1])
         colormap, start = self._scale(spec)
@@ -1277,7 +1294,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
             colormap,
             rmin,
             rmax,
-            label=spec["label"],
+            label=spec["label"] if label is None else label,
             log=spec["scale"] == "log",
             start=start,
             ticks=list(ticks),
@@ -1286,7 +1303,7 @@ class ManuscriptFigure(LenvatinibParameterScan):
             marks=[spec["default"]],
             placement=placement,
             loc=loc if placement == "inset" else None,
-            length=0.55 if placement == "inset" else 0.9,
+            length=length or (0.55 if placement == "inset" else 0.9),
         )
 
     def scan_parameter(

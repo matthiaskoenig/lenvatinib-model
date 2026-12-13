@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -275,10 +282,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">
 <a href="Fig7Thyroid_Fig7.svg">svg</a><a href="Fig7Thyroid_Fig7.json">spec</a>      </span>
     </header>
-    <figure data-figure="Fig7" data-figure-spec-src="Fig7Thyroid_Fig7.spec.js">
-  <img loading="lazy" src="Fig7Thyroid_Fig7.svg" alt="Fig7" width="1320" height="1890">
-</figure>
-  </div>
+<figure data-figure="Fig7" data-figure-spec-src="Fig7Thyroid_Fig7.spec.js">
+  <img loading="lazy" src="Fig7Thyroid_Fig7.svg" alt="Fig7" width="1320" height="1620">
+</figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
@@ -288,59 +294,59 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <p><a href="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig7_thyroid.py" title="../../../src/pkdb_models/models/lenvatinib/experiments/manuscript/fig7_thyroid.py">fig7_thyroid.py</a></p>
     <pre class="code"><code>&#34;&#34;&#34;Figure 7 of the manuscript: differentiated thyroid cancer (DTC).
 
-The PD component of the model (`models/model_pd.py`) gives the tumour in
-three pools relative to its baseline volume: the viable tumour sensitive to
-lenvatinib, the viable resistant tumour and the dead tissue. The inhibition
-of VEGFR2 kills the sensitive tumour and slows the growth of the resistant
-one; the dead tissue clears slowly. The SLD (RECIST 1.1) reads the whole
-lesions, thyroglobulin (Tg) the viable tumour. The tumour is fitted to
-SELECT (24 mg and placebo: the SLD and Tg medians of Robinson2016, the Tg
-means of Tahara2017); all other data validate. Colors: the drug sensitivity
-of the tumour, 0.1- to 10-fold of the fitted value (colorbar in L); black:
-the fitted tumour. Biomarkers are drawn at the daily trough (pre-dose).
+The tumour of the model has three pools relative to its baseline volume: the
+viable tumour sensitive to lenvatinib, the viable resistant tumour and the
+dead tissue. The inhibition of VEGFR2 kills the sensitive tumour and slows
+the growth of the resistant one, the dead tissue clears slowly. The sum of
+the longest diameters (SLD, RECIST 1.1) reads the whole lesions,
+thyroglobulin (Tg) the viable tumour. The tumour is fitted to SELECT (24 mg
+and placebo: the medians of the SLD and of Tg of Robinson2016, the means of
+Tg of Tahara2017), all other data validate it. Lines: simulations; squares:
+data (mean or median with SD); pink to purple: 0.1- to 10-fold the fitted
+drug sensitivity of the tumour (colorbar in L), black: the fitted tumour.
+Biomarkers are drawn at the daily trough.
 
-A: AUC at steady state, Studies 201 (24 mg) and 211 (18 mg). B, C: VEGF and
-FGF23, lenvatinib and placebo (Tahara2017). D-F: Tg in SELECT (D), Study 201
-(E) and in the SELECT patients with and without an objective response (F).
-G: Tg against the viable tumour, the whole tumour and the SLD. H: the tumour
-pools. I: SLD in SELECT. J: SLD over the sensitivity with the median maximal
-change of the patients by the duration of their response (dashed). K: the
-maximal change by the response (squares: patients, bars: medians) with the
-predicted maximal change over the sensitivity (dashed). L: the maximal
-change over the sensitivity; dashed: response (-30 %); circle and bar: the
-median and 90 % range of the patients. M: the maximal change over the
-duration of the treatment. N: the change at week 8 over the AUC; black: 4 to
-24 mg. O, P: the largest and smallest tumours under lenvatinib and placebo
-(Hayato2018). Q-T: the patients: every SELECT patient (n = 235) is mapped to
-the sensitivity of its maximal change and a log-normal distribution is
-fitted; the waterfall (Q, the bars in the colors of the maximal change as in
-figure 8), the distribution (R), and the SLD (S) and Tg (T)
-of the patients (median dashed; 25-75 % and 5-95 % bands). The SELECT
-medians include only the patients still on treatment and lean to the
-responders; dash-dotted (S): the median of the patients of the waterfall
-still on treatment, each at the sensitivity of its own maximal change and
-treated as long as in Robinson2016.
+A: AUC at steady state of Studies 201 (24 mg) and 211 (18 mg). B-D: VEGF,
+FGF23 and Tg of the lenvatinib and placebo arms of SELECT (Tahara2017). E: Tg
+of Study 201. F: Tg of the SELECT patients with and without an objective
+response. G: Tg against the viable tumour, the whole tumour and the SLD. H:
+the pools of the tumour. I: SLD of SELECT. J: SLD over the sensitivity with
+the median maximal change of the patients by the duration of their response
+(dashed). K: the maximal change of the patients by the duration of their
+response (squares) and its median (bars), the predicted maximal change of
+each sensitivity (dashed). L: the maximal change over the sensitivity, the
+response at -30 % (dashed) and the median and 90 % range of the
+sensitivity of the patients (circle and bar). M: the maximal change over the
+duration of the treatment. N: the change at week 8 over the AUC, 4 to 24 mg
+(black). O: the largest and the smallest tumour under lenvatinib (black,
+solid) and placebo (grey, dashed, open squares), each simulated from its SLD
+at baseline (Hayato2018).
 
-U-Y: the dose dependency of the patients of SELECT (advanced cancer, 75 kg), 4
-to 24 mg once daily (colors), with the distribution of the sensitivity of R.
-U: the SLD of the median patient per dose; dashed: the tumour fitted to the
-median SLD of SELECT (squares, Robinson2016 with the interquartile range),
-sensitivity 1; the median patient (sensitivity 0.63) shrinks less, as the
-medians of SELECT are of the patients still on treatment (n falls from 261 to
-25), which the median of the predicted patients still on treatment
-(dash-dotted, as in S) matches. V: the maximal change over the dose, median
-patient and 25 to 75 % of the patients. W: the exposure, the kinase
-inhibition, VEGF, the shrinkage of the median patient and the response over
-the dose, relative to 24 mg: the exposure grows with the dose, the effects
-saturate. X: the objective response rate over the dose by RECIST 1.1, until
-the end of the treatment and as of week 24 (dashed), with SELECT, Robinson2016
-and Study 211 (18 against 24 mg, open squares, 95 % CI); dotted to the small
-open squares: the observed response at the dose intensity of the trial. Y: the
-patients without a progression at 24 and 18 mg (dashed): the progression of
-the target lesions (20 % above the nadir; dotted, 24 mg) and an empirical
-constant hazard of the events the model does not describe (new lesions,
-non-target progression, deaths), fitted to the median PFS of SELECT (square at
-50 %) and validated by the median of Study 211 (18 mg).
+P-S: the patients. Every SELECT patient (n = 235) gets the sensitivity of
+its maximal change, and a log-normal distribution is fitted: the waterfall
+of the patients with the predicted one (P; the bars colored by the maximal
+change, as in figure 8), the distribution (Q), the SLD (R) and Tg (S) of
+the predicted patients (median dashed, bands of 25-75 % and 5-95 %). The
+medians of SELECT are of the patients still on treatment (n falls from 261
+to 25) and lean to the responders: the median of the predicted patients
+still on treatment (dash-dotted) matches them.
+
+T-X: the dose, 4 to 24 mg once daily (colors), in the patients of SELECT
+(advanced cancer, 75 kg) with the distribution of Q. T: SLD of the median
+patient per dose with the medians of SELECT (interquartile range) and the
+predicted patients still on treatment at 24 mg (dash-dotted). U: the maximal
+change of the median patient and of 25-75 % of the patients. V: the
+exposure, the kinase inhibition, VEGF, the shrinkage of the median patient
+and the response, relative to 24 mg: the exposure grows with the dose, the
+effects saturate. W: the objective response by RECIST 1.1 until the end of
+the treatment (solid) and as of week 24 (dashed), with SELECT, Robinson2016
+and Study 211 (18 and 24 mg, 95 % CI); dotted to the small open squares: the
+observed response at the dose intensity of the trial. X: the patients
+without a progression at 24 mg (solid) and 18 mg (dashed): the progression
+of the target lesions (20 % above the nadir, dotted) with a constant hazard
+of the events the model does not describe (new lesions, non-target
+progression, deaths), fitted to the median PFS of SELECT and validated by
+the median of Study 211.
 &#34;&#34;&#34;
 
 from collections.abc import Mapping
@@ -355,6 +361,7 @@ from pkdb_models.models.lenvatinib import MODEL
 from pkdb_models.models.lenvatinib.experiments import sensitivity, tumor_charts
 from pkdb_models.models.lenvatinib.experiments.manuscript.base import SEPARATOR
 from pkdb_models.models.lenvatinib.experiments.manuscript.dose_response import (
+    SLD_RANGE,
     TUMOUR_SCANS,
     DoseResponseFigure,
 )
@@ -396,6 +403,9 @@ LENVATINIB_COLOR = &#34;black&#34;
 PLACEBO_COLOR = &#34;tab:gray&#34;
 #: the color of the patients of the distribution of the drug sensitivity
 POPULATION_COLOR = &#34;tab:blue&#34;
+#: the height of the sensitivities of the patients in the panel of the maximal
+#: change over the sensitivity [%], above the curve and below the legend
+PATIENTS_Y = 30.0
 #: the colors of the pools of the tumour
 POOL_COLORS: dict[str, str] = {
     &#34;PD__Vs_tumor&#34;: &#34;tab:red&#34;,
@@ -405,14 +415,23 @@ POOL_COLORS: dict[str, str] = {
 }
 #: the groups of Robinson2016 Figure 1, their positions, labels and colors
 RESPONSE_GROUPS: dict[str, tuple[float, str, str]] = {
-    &#34;LVN_R24&#34;: (1.0, &#34;response &gt;= 24 weeks&#34;, tumor_charts.RESPONSE_DARK),
-    &#34;LVN_Rlt24&#34;: (2.0, &#34;response &lt; 24 weeks&#34;, tumor_charts.RESPONSE_LIGHT),
-    &#34;LVN_nonR_eval&#34;: (3.0, &#34;no response&#34;, tumor_charts.PROGRESSION),
+    &#34;LVN_R24&#34;: (1.0, &#34;&gt;= 24 wk&#34;, tumor_charts.RESPONSE_DARK),
+    &#34;LVN_Rlt24&#34;: (2.0, &#34;&lt; 24 wk&#34;, tumor_charts.RESPONSE_LIGHT),
+    &#34;LVN_nonR_eval&#34;: (3.0, &#34;none&#34;, tumor_charts.PROGRESSION),
 }
 
 
 #: the short labels of the response groups of Tahara2017 in a legend
 RESPONSE_SHORT = {&#34;CRPR&#34;: &#34;CR/PR&#34;, &#34;other&#34;: &#34;no CR/PR&#34;}
+#: the short labels of the response groups of Robinson2016 (Figure 1 and the
+#: medians of their maximal change)
+RESPONSE_TICKS: dict[str, str] = {
+    &#34;R24&#34;: &#34;&gt;= 24 weeks&#34;,
+    &#34;Rlt24&#34;: &#34;&lt; 24 weeks&#34;,
+    &#34;nonR&#34;: &#34;none&#34;,
+}
+#: the range of the change of thyroglobulin [%], one for all panels
+TG_RANGE: tuple[float, float] = (-100.0, 200.0)
 
 
 class Fig7Thyroid(DoseResponseFigure):
@@ -428,6 +447,27 @@ class Fig7Thyroid(DoseResponseFigure):
         &#34;dose_thyroid&#34;: TUMOUR_SCANS[&#34;dose_thyroid&#34;],
     }
     dose_diseases = (&#34;thyroid&#34;,)
+    #: the readouts of the figure: the grids of the sensitivity and of the
+    #: dose have many points, which all readouts of the model would make a
+    #: run of the manuscript peak at 45 GB
+    selections = (
+        &#34;time&#34;,
+        &#34;Carm_lvn&#34;,
+        &#34;PD__I_lvn&#34;,
+        &#34;PD__VEGF_ratio&#34;,
+        &#34;PD__VEGF_relchange&#34;,
+        &#34;PD__FGF23_relchange&#34;,
+        &#34;PD__Vs_tumor&#34;,
+        &#34;PD__Vr_tumor&#34;,
+        &#34;PD__D_tumor&#34;,
+        &#34;PD__V_viable_tumor&#34;,
+        &#34;PD__V_tumor&#34;,
+        &#34;PD__SLD_ratio&#34;,
+        &#34;PD__SLD_relchange&#34;,
+        &#34;PD__SLDv_relchange&#34;,
+        &#34;PD__Tg_ratio&#34;,
+        &#34;PD__Tg_relchange&#34;,
+    )
 
     @override
     def simulations(self) -&gt; Mapping[str, Scan | Simulation]:
@@ -489,7 +529,7 @@ class Fig7Thyroid(DoseResponseFigure):
         return np.linspace(0.0, WEEKS, 4 * WEEKS + 1)
 
     def _population_waterfall(self, plot: ChartPlot) -&gt; None:
-        &#34;&#34;&#34;Q: the maximal change of the patients with the predicted waterfall.&#34;&#34;&#34;
+        &#34;&#34;&#34;P: the maximal change of the patients with the predicted waterfall.&#34;&#34;&#34;
         changes, values, distribution = self._population()
         patients = tumor_charts.change_waterfall(plot, values, labels=True)
         self.mark_data(plot, &#34;Robinson2016&#34;, &#34;Fig3B&#34;)
@@ -499,7 +539,7 @@ class Fig7Thyroid(DoseResponseFigure):
         self.minimum_rule(plot, self.to_sid(&#34;kd_1&#34;), xmax=patients)
 
     def _population_distribution(self, plot: ChartPlot) -&gt; None:
-        &#34;&#34;&#34;R: the sensitivity of the patients and its distribution.&#34;&#34;&#34;
+        &#34;&#34;&#34;Q: the sensitivity of the patients and its distribution.&#34;&#34;&#34;
         changes, values, distribution = self._population()
         self.distribution_points(
             plot,
@@ -507,13 +547,14 @@ class Fig7Thyroid(DoseResponseFigure):
             values,
             distribution,
             color=POPULATION_COLOR,
-            label=&#34;Robinson2016&#34;,
+            label=&#34;fitted,&#34;,
+            points_label=&#34;Robinson2016&#34;,
         )
 
     def _population_readout(
         self, plot: ChartPlot, sid: str, *, label: bool = False
     ) -&gt; None:
-        &#34;&#34;&#34;S, T: a readout of the patients of the distribution over the time.&#34;&#34;&#34;
+        &#34;&#34;&#34;R, S: a readout of the patients of the distribution over the time.&#34;&#34;&#34;
         _, _, distribution = self._population()
         t = self._population_weeks()
         patients = sensitivity.population(
@@ -524,16 +565,7 @@ class Fig7Thyroid(DoseResponseFigure):
             t,
             patients,
             color=POPULATION_COLOR,
-            label=&#34;patients (median)&#34; if label else None,
-        )
-        self.simulation_curve(
-            plot,
-            self.to_sid(&#34;kd_1&#34;),
-            sid,
-            color=LENVATINIB_COLOR,
-            unit=&#34;percent&#34;,
-            time_unit=&#34;week&#34;,
-            label=&#34;typical patient&#34; if label else None,
+            label=&#34;median patient&#34; if label else None,
         )
 
     def _sld_change(self, simulation: str) -&gt; tuple[np.ndarray, np.ndarray]:
@@ -608,9 +640,32 @@ class Fig7Thyroid(DoseResponseFigure):
             tick_labels=labels,
         )
 
-    def _change_axis(self, label: str) -&gt; ChartAxis:
-        &#34;&#34;&#34;Get the axis of a change from baseline in percent.&#34;&#34;&#34;
-        return ChartAxis(label=f&#34;{label} change [%]&#34;)
+    @staticmethod
+    def _sld_axis(label: str) -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the axis of a change of the SLD or of its maximal change [%].&#34;&#34;&#34;
+        low, high = SLD_RANGE
+        return ChartAxis(label=label, min=low, max=high)
+
+    @staticmethod
+    def _tg_axis() -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the axis of the change of thyroglobulin [%].&#34;&#34;&#34;
+        low, high = TG_RANGE
+        return ChartAxis(label=&#34;Tg change [%]&#34;, min=low, max=high)
+
+    def _response_axis(self) -&gt; ChartAxis:
+        &#34;&#34;&#34;Get the axis of the response groups of Robinson2016 Figure 1 with their patients.&#34;&#34;&#34;
+        df = self._table(&#34;Fig1&#34;, &#34;Robinson2016&#34;)
+        labels = []
+        for group, (_, label, _) in RESPONSE_GROUPS.items():
+            rows = df[df[&#34;group&#34;] == group]
+            labels.append(f&#34;{label}\nn={int((rows[&#39;count&#39;] == 1).sum())}&#34;)
+        return ChartAxis(
+            label=&#34;response&#34;,
+            min=0.4,
+            max=3.6,
+            ticks=[1.0, 2.0, 3.0],
+            tick_labels=labels,
+        )
 
     def _weeks(self) -&gt; ChartAxis:
         return self.time_axis(WEEKS, 16, unit=&#34;week&#34;)
@@ -618,8 +673,8 @@ class Fig7Thyroid(DoseResponseFigure):
     def _study(self, study: type, key: str) -&gt; str:
         return f&#34;{study.__name__}{SEPARATOR}{self.to_sid(key)}&#34;
 
-    def _sld(self, plot: ChartPlot, *, label: bool) -&gt; None:
-        &#34;&#34;&#34;I: the SLD of Robinson2016.&#34;&#34;&#34;
+    def _sld(self, plot: ChartPlot) -&gt; None:
+        &#34;&#34;&#34;I: the SLD of Robinson2016, the simulation and the data one entry.&#34;&#34;&#34;
         self.simulation_curve(
             plot,
             self._study(Robinson2016, &#34;LEN24&#34;),
@@ -627,57 +682,38 @@ class Fig7Thyroid(DoseResponseFigure):
             color=LENVATINIB_COLOR,
             unit=&#34;percent&#34;,
             time_unit=&#34;week&#34;,
-            label=&#34;24 mg/day&#34; if label else None,
+            legend=&#34;LEN24&#34;,
         )
         self.data_points(
             plot,
             self._study(Robinson2016, &#34;SLD_LEN24&#34;),
             color=LENVATINIB_COLOR,
             marker=&#34;square&#34;,
-            label=&#34;Robinson2016 (median)&#34; if label else None,
+            label=&#34;24 mg, Robinson2016&#34;,
             unit=&#34;percent&#34;,
             time_unit=&#34;week&#34;,
+            legend=&#34;LEN24&#34;,
         )
 
-    def _tg(self, plot: ChartPlot, *, label: bool) -&gt; None:
-        &#34;&#34;&#34;D: Tg of both arms.
-
-        Lenvatinib is the simulation of Robinson2016, whose data reach week 96,
-        the same 24 mg daily as the arm of Tahara2017 (to week 32).
-        &#34;&#34;&#34;
-        simulations = {
-            &#34;LEN24&#34;: self._study(Robinson2016, &#34;LEN24&#34;),
-            &#34;PBO&#34;: self._study(Tahara2017, &#34;PBO&#34;),
-        }
+    def _tg(self, plot: ChartPlot) -&gt; None:
+        &#34;&#34;&#34;D: Tg of both arms of Tahara2017, in the colors of B and C.&#34;&#34;&#34;
         for arm, color in ((&#34;LEN24&#34;, LENVATINIB_COLOR), (&#34;PBO&#34;, PLACEBO_COLOR)):
             self.simulation_curve(
                 plot,
-                simulations[arm],
+                self._study(Tahara2017, arm),
                 &#34;PD__Tg_relchange&#34;,
                 color=color,
                 unit=&#34;percent&#34;,
                 time_unit=&#34;week&#34;,
-                label=SHORT[arm] if label else None,
             )
             self.data_points(
                 plot,
                 self._study(Tahara2017, f&#34;Tg_{arm}&#34;),
                 color=color,
                 marker=&#34;square&#34;,
-                label=f&#34;Tahara2017 {SHORT[arm]}&#34; if label else None,
                 unit=&#34;percent&#34;,
                 time_unit=&#34;week&#34;,
             )
-        self.data_points(
-            plot,
-            self._study(Robinson2016, &#34;Tg_LEN24&#34;),
-            color=LENVATINIB_COLOR,
-            marker=&#34;square&#34;,
-            fill=&#34;white&#34;,
-            label=&#34;Robinson2016 lenvatinib&#34; if label else None,
-            unit=&#34;percent&#34;,
-            time_unit=&#34;week&#34;,
-        )
 
     def _pools(self, plot: ChartPlot, *, label: bool) -&gt; None:
         &#34;&#34;&#34;H: the pools of the tumour under lenvatinib.&#34;&#34;&#34;
@@ -746,7 +782,7 @@ class Fig7Thyroid(DoseResponseFigure):
         df = self._table(&#34;Fig1&#34;, &#34;Robinson2016&#34;)
         self.mark_data(plot, &#34;Robinson2016&#34;, &#34;Fig1&#34;)
         rng = np.random.default_rng(1)
-        for group, (x, label, color) in RESPONSE_GROUPS.items():
+        for group, (x, _, color) in RESPONSE_GROUPS.items():
             rows = df[df[&#34;group&#34;] == group]
             single = rows[rows[&#34;count&#34;] == 1][&#34;mean&#34;].to_numpy(dtype=float)
             plot.curve(
@@ -758,7 +794,7 @@ class Fig7Thyroid(DoseResponseFigure):
                 color=color,
                 marker_edge=&#34;black&#34;,
                 marker_edge_width=0.5,
-                label=self.with_n(label, single.size),
+                # the groups and their patients are the ticks of the axis
             )
             median = rows[&#34;median&#34;].dropna().to_numpy(dtype=float)
             if median.size:
@@ -767,7 +803,7 @@ class Fig7Thyroid(DoseResponseFigure):
                     [median[0], median[0]],
                     color=&#34;black&#34;,
                     width=3.0,
-                    label=&#34;median&#34; if x == 1.0 else None,
+                    label=&#34;median, Robinson2016&#34; if x == 1.0 else None,
                 )
         for factor, simulation, color in self._scan():
             self.minimum_rule(
@@ -777,7 +813,7 @@ class Fig7Thyroid(DoseResponseFigure):
                 color=color,
                 line=&#34;dashed&#34;,
                 bands=factor == 1.0,
-                label=&#34;model, by sensitivity&#34; if factor == 1.0 else None,
+                label=&#34;model by sensitivity&#34; if factor == 1.0 else None,
             )
 
     def _by_sensitivity(self, plot: ChartPlot) -&gt; None:
@@ -814,13 +850,13 @@ class Fig7Thyroid(DoseResponseFigure):
         low, median, high = (distribution.factor(q) for q in (0.05, 0.5, 0.95))
         plot.curve(
             [low, high],
-            [35.0, 35.0],
+            [PATIENTS_Y, PATIENTS_Y],
             color=POPULATION_COLOR,
             width=2.0,
         )
         plot.curve(
             [median],
-            [35.0],
+            [PATIENTS_Y],
             line=&#34;none&#34;,
             marker=&#34;circle&#34;,
             size=7.0,
@@ -829,7 +865,9 @@ class Fig7Thyroid(DoseResponseFigure):
             marker_edge_width=0.5,
             label=f&#34;patients {distribution.describe()}&#34;,
         )
-        self.scan_colorbar(plot, &#34;kd_scan&#34;, loc=&#34;lower left&#34;)
+        self.scan_colorbar(
+            plot, &#34;kd_scan&#34;, loc=&#34;lower left&#34;, label=&#34;sensitivity (fold)&#34;
+        )
 
     def _auc(self, plot: ChartPlot) -&gt; None:
         &#34;&#34;&#34;N: the change at week 8 against the AUC.&#34;&#34;&#34;
@@ -891,14 +929,14 @@ class Fig7Thyroid(DoseResponseFigure):
 
     @override
     def chart(self) -&gt; Chart:
-        chart = self.new_chart(7, 4)
-        # the panels: the PK (A), the biomarkers of the PD (B, C), thyroglobulin
-        # (D to G), the tumour (H to P), the patients of the distribution of
-        # the drug sensitivity (Q to T) and the dose dependency (U to Y)
-        letters = iter(&#34;ABCDEFGHIJKLMNOPQRST&#34;)
+        chart = self.new_chart(6, 4)
+        # the panels in the order of reading (lettered by `lettered`): the PK
+        # (A), the biomarkers (B, C), thyroglobulin (D to G), the tumour (H to
+        # O), the patients of the distribution of the drug sensitivity (P to
+        # S) and the dose dependency (T to X); every legend inside its panel
 
         def letter(plot: ChartPlot) -&gt; None:
-            self.letter(plot, next(letters))
+            self.letter(plot, &#34;A&#34;)
 
         # A: the AUC at steady state
         plot = chart.plot(
@@ -913,16 +951,17 @@ class Fig7Thyroid(DoseResponseFigure):
         self._auc_steady_state(plot)
         letter(plot)
 
-        # B, C: the biomarkers of Tahara2017
+        # B, C: the biomarkers of Tahara2017, the legend of the arms in B
         for column, marker in ((1, &#34;VEGF&#34;), (2, &#34;FGF23&#34;)):
             plot = chart.plot(
                 0,
                 column,
                 title=f&#34;{marker}, DTC, Tahara2017&#34;,
                 x=self.time_axis(32, 8, unit=&#34;week&#34;),
-                y=ChartAxis(label=f&#34;{marker} change [%]&#34;, min=-50.0, max=200.0),
+                y=ChartAxis(label=f&#34;{marker} change [%]&#34;, min=-50.0, max=250.0),
                 legend=column == 1,
                 legend_loc=&#34;upper right&#34;,
+                legend_tuples=list(SHORT),
             )
             plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
             for arm, color in ((&#34;LEN24&#34;, LENVATINIB_COLOR), (&#34;PBO&#34;, PLACEBO_COLOR)):
@@ -933,40 +972,41 @@ class Fig7Thyroid(DoseResponseFigure):
                     color=color,
                     unit=&#34;percent&#34;,
                     time_unit=&#34;week&#34;,
-                    label=SHORT[arm] if column == 1 else None,
+                    legend=arm,
                 )
                 self.data_points(
                     plot,
                     self._study(Tahara2017, f&#34;{marker}_{arm}&#34;),
                     color=color,
                     marker=&#34;square&#34;,
-                    label=f&#34;Tahara2017 {SHORT[arm]}&#34; if column == 1 else None,
+                    label=SHORT[arm] if column == 1 else None,
                     unit=&#34;percent&#34;,
                     time_unit=&#34;week&#34;,
+                    legend=arm,
                 )
             letter(plot)
 
-        # D: thyroglobulin of SELECT
+        # D: thyroglobulin of Tahara2017, the arms of B and C (the medians of
+        # Robinson2016 are in S)
         plot = chart.plot(
             0,
             3,
-            title=&#34;thyroglobulin, DTC, SELECT&#34;,
-            x=self._weeks(),
-            y=ChartAxis(label=&#34;Tg change [%]&#34;, min=-100.0, max=300.0),
-            legend=True,
-            legend_loc=&#34;upper right&#34;,
+            title=&#34;Tg, DTC, Tahara2017&#34;,
+            x=self.time_axis(32, 8, unit=&#34;week&#34;),
+            y=self._tg_axis(),
+            legend=False,
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
-        self._tg(plot, label=True)
+        self._tg(plot)
         letter(plot)
 
         # E: thyroglobulin of Study 201
         plot = chart.plot(
             1,
             0,
-            title=&#34;thyroglobulin, DTC, Study 201&#34;,
+            title=&#34;Tg, DTC, Study 201&#34;,
             x=self.time_axis(NCT00784303.weeks, 12, unit=&#34;week&#34;),
-            y=ChartAxis(label=&#34;Tg change [%]&#34;, min=-100.0, max=150.0),
+            y=self._tg_axis(),
             legend=True,
             legend_loc=&#34;upper right&#34;,
         )
@@ -980,9 +1020,10 @@ class Fig7Thyroid(DoseResponseFigure):
             1,
             title=&#34;Tg by sensitivity, DTC&#34;,
             x=self._weeks(),
-            y=ChartAxis(label=&#34;Tg change [%]&#34;, min=-100.0, max=100.0),
+            y=self._tg_axis(),
             legend=True,
             legend_loc=&#34;upper right&#34;,
+            legend_title=&#34;Tahara2017&#34;,
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
         self._kd_scan(plot, &#34;PD__Tg_relchange&#34;)
@@ -992,7 +1033,7 @@ class Fig7Thyroid(DoseResponseFigure):
                 self._study(Tahara2017, f&#34;Tg_{group}&#34;),
                 color=color,
                 marker=symbol,
-                label=f&#34;Tahara2017, {RESPONSE_SHORT[group]}&#34;,
+                label=RESPONSE_SHORT[group],
                 unit=&#34;percent&#34;,
                 time_unit=&#34;week&#34;,
             )
@@ -1002,7 +1043,7 @@ class Fig7Thyroid(DoseResponseFigure):
         plot = chart.plot(
             1,
             2,
-            title=&#34;thyroglobulin and tumour, DTC&#34;,
+            title=&#34;Tg and tumour, DTC&#34;,
             x=ChartAxis(label=&#34;tumour / baseline&#34;, min=0.0, max=1.0),
             y=ChartAxis(label=&#34;Tg / baseline&#34;, min=0.0, max=1.0),
             legend=True,
@@ -1017,7 +1058,7 @@ class Fig7Thyroid(DoseResponseFigure):
             3,
             title=&#34;tumour pools, DTC, 24 mg/day&#34;,
             x=self._weeks(),
-            y=ChartAxis(label=&#34;volume / baseline&#34;, min=0.0),
+            y=ChartAxis(label=&#34;volume / baseline&#34;, min=0.0, max=1.0),
             legend=True,
             legend_loc=&#34;upper right&#34;,
         )
@@ -1028,25 +1069,27 @@ class Fig7Thyroid(DoseResponseFigure):
         plot = chart.plot(
             2,
             0,
-            title=&#34;tumour size, DTC, Robinson2016&#34;,
+            title=&#34;SLD, DTC, SELECT&#34;,
             x=self._weeks(),
-            y=self._change_axis(&#34;SLD&#34;),
+            y=self._sld_axis(&#34;SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper right&#34;,
+            legend_tuples=[&#34;LEN24&#34;],
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
-        self._sld(plot, label=True)
+        self._sld(plot)
         letter(plot)
 
         # J: the tumour size by the drug sensitivity
         plot = chart.plot(
             2,
             1,
-            title=&#34;tumour size by sensitivity, DTC&#34;,
+            title=&#34;SLD by sensitivity, DTC&#34;,
             x=self._weeks(),
-            y=ChartAxis(label=&#34;SLD change [%]&#34;, min=-100.0, max=50.0),
+            y=self._sld_axis(&#34;SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper left&#34;,
+            legend_title=&#34;Robinson2016, median&#34;,
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
         self._kd_scan(plot, &#34;PD__SLD_relchange&#34;)
@@ -1056,7 +1099,7 @@ class Fig7Thyroid(DoseResponseFigure):
                 color=color,
                 line=&#34;dashed&#34;,
                 width=1.5,
-                label=f&#34;median, {Robinson2016.response_labels[group]}&#34;,
+                label=RESPONSE_TICKS[group],
             )
         letter(plot)
 
@@ -1064,15 +1107,9 @@ class Fig7Thyroid(DoseResponseFigure):
         plot = chart.plot(
             2,
             2,
-            title=&#34;best change by response, DTC&#34;,
-            x=ChartAxis(
-                label=&#34;response&#34;,
-                min=0.4,
-                max=3.6,
-                ticks=[1.0, 2.0, 3.0],
-                tick_labels=[&#34;&gt;= 24 wk&#34;, &#34;&lt; 24 wk&#34;, &#34;none&#34;],
-            ),
-            y=ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=70.0),
+            title=&#34;maximal change by response, DTC&#34;,
+            x=self._response_axis(),
+            y=self._sld_axis(&#34;maximal SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper left&#34;,
         )
@@ -1080,8 +1117,8 @@ class Fig7Thyroid(DoseResponseFigure):
         self._maximal_change(plot)
         letter(plot)
 
-        # L: the maximal change over the drug sensitivity, the colors of the
-        # scan of F, J, K and M
+        # L: the maximal change over the drug sensitivity, the colorbar of the
+        # scan of F, J, K, M and N
         plot = chart.plot(
             2,
             3,
@@ -1092,7 +1129,7 @@ class Fig7Thyroid(DoseResponseFigure):
                 min=0.01,
                 max=10.0,
             ),
-            y=ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=70.0),
+            y=self._sld_axis(&#34;maximal SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper right&#34;,
         )
@@ -1105,7 +1142,7 @@ class Fig7Thyroid(DoseResponseFigure):
             0,
             title=&#34;maximal change by duration, DTC&#34;,
             x=ChartAxis(label=&#34;duration of treatment [month]&#34;, min=0.0, max=24.0),
-            y=ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=70.0),
+            y=self._sld_axis(&#34;maximal SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper right&#34;,
         )
@@ -1117,8 +1154,8 @@ class Fig7Thyroid(DoseResponseFigure):
         plot = chart.plot(
             3,
             1,
-            title=&#34;AUC and response, DTC, week 8&#34;,
-            x=ChartAxis(label=&#34;AUC lenvatinib [nM·h]&#34;, min=0.0),
+            title=&#34;AUC and SLD, DTC, week 8&#34;,
+            x=ChartAxis(label=&#34;AUC lenvatinib [nM·h]&#34;, min=0.0, max=22000.0),
             y=ChartAxis(label=&#34;SLD change at week 8 [%]&#34;, min=-80.0, max=40.0),
             legend=True,
             legend_loc=&#34;upper right&#34;,
@@ -1127,28 +1164,40 @@ class Fig7Thyroid(DoseResponseFigure):
         self._auc(plot)
         letter(plot)
 
-        # O, P: the largest and the smallest tumour of Hayato2018
-        for column, arm in ((2, &#34;LEN24&#34;), (3, &#34;PBO&#34;)):
-            plot = chart.plot(
-                3,
-                column,
-                title=f&#34;Hayato2018, DTC, {Hayato2018.titles[arm]}&#34;,
-                x=self.time_axis(Hayato2018.weeks, 8, unit=&#34;week&#34;),
-                y=ChartAxis(label=&#34;SLD [mm]&#34;, scale=&#34;log&#34;, min=0.1, max=1000.0),
-                legend=True,
-                legend_loc=&#34;lower left&#34;,
-            )
-            Hayato2018.draw(self, plot, arm, self._study(Hayato2018, arm))
-            self.mark_validation(plot)
-            letter(plot)
-
-        # Q: the maximal change of the patients and the predicted waterfall
+        # O: the largest and the smallest tumour of both arms of Hayato2018
         plot = chart.plot(
-            4,
-            0,
+            3,
+            2,
+            title=&#34;largest and smallest SLD, DTC&#34;,
+            x=self.time_axis(Hayato2018.weeks, 8, unit=&#34;week&#34;),
+            y=ChartAxis(label=&#34;SLD [mm]&#34;, scale=&#34;log&#34;, min=0.1, max=1000.0),
+            legend=True,
+            legend_loc=&#34;lower left&#34;,
+            legend_tuples=list(SHORT),
+        )
+        for arm, color, line, fill in (
+            (&#34;LEN24&#34;, LENVATINIB_COLOR, &#34;solid&#34;, None),
+            (&#34;PBO&#34;, PLACEBO_COLOR, &#34;dashed&#34;, &#34;white&#34;),
+        ):
+            Hayato2018.draw(
+                self,
+                plot,
+                arm,
+                self._study(Hayato2018, arm),
+                color=color,
+                line=line,
+                fill=fill,
+            )
+        self.mark_validation(plot)
+        letter(plot)
+
+        # P: the maximal change of the patients and the predicted waterfall
+        plot = chart.plot(
+            3,
+            3,
             title=&#34;maximal change, DTC, Robinson2016&#34;,
             x=ChartAxis(label=&#34;patients&#34;, min=0.0),
-            y=ChartAxis(label=&#34;maximal SLD change [%]&#34;, min=-100.0, max=70.0),
+            y=self._sld_axis(&#34;maximal SLD change [%]&#34;),
             legend=True,
             legend_loc=&#34;upper right&#34;,
         )
@@ -1164,10 +1213,10 @@ class Fig7Thyroid(DoseResponseFigure):
         )
         letter(plot)
 
-        # R: the distribution of the drug sensitivity
+        # Q: the distribution of the drug sensitivity
         plot = chart.plot(
             4,
-            1,
+            0,
             title=&#34;sensitivity of the patients, DTC&#34;,
             x=ChartAxis(
                 label=&#34;drug sensitivity of the tumour (fold)&#34;,
@@ -1177,21 +1226,22 @@ class Fig7Thyroid(DoseResponseFigure):
             ),
             y=ChartAxis(label=&#34;fraction of patients&#34;, min=0.0, max=1.0),
             legend=True,
-            legend_loc=&#34;upper left&#34;,
+            legend_loc=&#34;lower right&#34;,
         )
         plot.rule(1.0, orientation=&#34;vertical&#34;, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
         self._population_distribution(plot)
         letter(plot)
 
-        # S: the SLD of the patients
+        # R: the SLD of the patients
         plot = chart.plot(
             4,
-            2,
+            1,
             title=&#34;SLD of the patients, DTC&#34;,
             x=self._weeks(),
-            y=ChartAxis(label=&#34;SLD change [%]&#34;, min=-100.0, max=80.0),
+            y=self._sld_axis(&#34;SLD change [%]&#34;),
             legend=True,
-            legend_loc=&#34;upper right&#34;,
+            legend_loc=&#34;upper left&#34;,
+            legend_tuples=[&#34;LEN24&#34;],
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
         self._population_readout(plot, &#34;PD__SLD_relchange&#34;, label=True)
@@ -1203,28 +1253,29 @@ class Fig7Thyroid(DoseResponseFigure):
             color=LENVATINIB_COLOR,
             width=2.0,
             line=&#34;dashdot&#34;,
-            label=&#34;patients on treatment (median)&#34;,
+            legend=&#34;LEN24&#34;,
         )
         self.data_points(
             plot,
             self._study(Robinson2016, &#34;SLD_LEN24&#34;),
             color=LENVATINIB_COLOR,
             marker=&#34;square&#34;,
-            label=&#34;Robinson2016 (median)&#34;,
+            label=&#34;on treatment, SELECT&#34;,
             unit=&#34;percent&#34;,
             time_unit=&#34;week&#34;,
+            legend=&#34;LEN24&#34;,
         )
         letter(plot)
 
-        # T: thyroglobulin of the patients
+        # S: thyroglobulin of the patients
         plot = chart.plot(
             4,
-            3,
+            2,
             title=&#34;Tg of the patients, DTC&#34;,
             x=self._weeks(),
-            y=ChartAxis(label=&#34;Tg change [%]&#34;, min=-100.0, max=150.0),
+            y=self._tg_axis(),
             legend=True,
-            legend_loc=&#34;upper right&#34;,
+            legend_loc=&#34;upper left&#34;,
         )
         plot.rule(0.0, color=&#34;grey&#34;, line=&#34;dotted&#34;, width=1.0)
         self._population_readout(plot, &#34;PD__Tg_relchange&#34;)
@@ -1234,7 +1285,7 @@ class Fig7Thyroid(DoseResponseFigure):
             color=LENVATINIB_COLOR,
             marker=&#34;square&#34;,
             fill=&#34;white&#34;,
-            label=&#34;Robinson2016 (median)&#34;,
+            label=&#34;Robinson2016&#34;,
             unit=&#34;percent&#34;,
             time_unit=&#34;week&#34;,
         )
@@ -1243,19 +1294,18 @@ class Fig7Thyroid(DoseResponseFigure):
             self._study(Tahara2017, &#34;Tg_LEN24&#34;),
             color=LENVATINIB_COLOR,
             marker=&#34;square&#34;,
-            label=&#34;Tahara2017 (mean)&#34;,
+            label=&#34;Tahara2017&#34;,
             unit=&#34;percent&#34;,
             time_unit=&#34;week&#34;,
         )
         letter(plot)
 
-        # U to Y: the dose dependency of the tumour of the patients
-        # (the legends of U, X and Y in the cells right of them)
-        self.add_median_patient(chart, 5, 0, &#34;thyroid&#34;)
-        self.add_maximal_change(chart, 5, 2, &#34;thyroid&#34;)
-        self.add_dose_response(chart, 5, 3, &#34;thyroid&#34;)
-        self.add_response_rate(chart, 6, 0, &#34;thyroid&#34;)
-        self.add_progression(chart, 6, 2, &#34;thyroid&#34;, legend_loc=&#34;beside&#34;)
+        # T to X: the dose dependency of the tumour of the patients
+        self.add_median_patient(chart, 4, 3, &#34;thyroid&#34;)
+        self.add_maximal_change(chart, 5, 0, &#34;thyroid&#34;)
+        self.add_dose_response(chart, 5, 1, &#34;thyroid&#34;)
+        self.add_response_rate(chart, 5, 2, &#34;thyroid&#34;)
+        self.add_progression(chart, 5, 3, &#34;thyroid&#34;, legend_loc=&#34;upper right&#34;)
         return chart
 
 

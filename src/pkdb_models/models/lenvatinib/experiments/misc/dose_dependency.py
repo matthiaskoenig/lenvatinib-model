@@ -3,7 +3,7 @@
 from typing import ClassVar, override
 
 from sbmlsim import Q
-from sbmlsim.plot import Axis, Figure
+from sbmlsim.plot import Figure
 from sbmlsim.simulation import Change, Simulation
 
 from pkdb_models.models.lenvatinib import MODEL
@@ -96,9 +96,7 @@ class DoseDependencyExperiment(LenvatinibSimulationExperiment):
                 )
 
                 plots = fig.create_plots(
-                    xaxis=Axis(
-                        self.axis_text("time", "hr" if dosing == "single" else "day")
-                    ),
+                    xaxis=self.axis("time", "hr" if dosing == "single" else "day"),
                     legend=True,
                 )
                 infos = [
@@ -121,7 +119,7 @@ class DoseDependencyExperiment(LenvatinibSimulationExperiment):
                 for sid, ksid in infos:
                     if sid:
                         plots[ksid].set_yaxis(
-                            self.axis_text(self.labels[sid], self.units[sid])
+                            self.axis(self.labels[sid], self.units[sid])
                         )
 
                 for sid, ksid in infos:

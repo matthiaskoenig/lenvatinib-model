@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 from numpy.typing import ArrayLike
 from pkpdsim.pbpk import PBPKSimulationExperiment, molecular_weights
+from sbmlsim.plot import Axis
 from sbmlsim.plot.chart import Chart, ChartAxis, ChartPlot, LineType
 from sbmlsim.plot.plotting import short_unit
 from sbmlsim.result.scan import point_timecourse
@@ -516,6 +517,29 @@ class LenvatinibSimulationExperiment(PBPKSimulationExperiment):
         text = self.unit_text(unit)
         return f"{label} [{text}]" if text else label
 
+    def axis(
+        self,
+        label: str,
+        unit: str | None,
+        scale: str = "linear",
+        min: float | None = None,
+        max: float | None = None,
+    ) -> Axis:
+        """Get an axis of a figure of sbmlsim in `unit`, labelled with `axis_text`.
+
+        The unit converts the simulations and the data of the axis, so a label
+        alone, which converts nothing, must not stand for it; the name is the
+        label with the short form of the unit (`plasma lenvatinib [nM]`).
+        """
+        return Axis(
+            label=label,
+            unit=unit,
+            name=self.axis_text(label, unit),
+            scale=scale,
+            min=min,
+            max=max,
+        )
+
     # --- Daily doses and the tumour ---
     def Q_(self, value: float | np.ndarray, unit: str) -> Quantity:
         """Get a quantity in the registry of the experiment."""
@@ -731,6 +755,7 @@ class LenvatinibSimulationExperiment(PBPKSimulationExperiment):
         end: float | None = None,
         transform: Callable[[np.ndarray], np.ndarray] | None = None,
         bands: bool = True,
+        legend: str | None = None,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Draw the median of a readout over the draws with its bands.
 
@@ -738,8 +763,8 @@ class LenvatinibSimulationExperiment(PBPKSimulationExperiment):
         band of the draws, the lighter one the predictive band, which adds the
         noise of the error model of the readout (`predictive`). `transform` is
         applied to the values of every draw before the bands (e.g. the SLD in
-        mm of a baseline), `end` is the last time drawn and `bands=False` draws
-        the median only.
+        mm of a baseline), `end` is the last time drawn, `bands=False` draws
+        the median only and `legend` is the legend group of the median.
 
         Returns:
             The time points and the median drawn.
@@ -764,7 +789,9 @@ class LenvatinibSimulationExperiment(PBPKSimulationExperiment):
             plot.band(
                 t, *self.quantiles(y), color=color, fill_opacity=BAND_ALPHA, line="none"
             )
-        plot.curve(t, median, color=color, line=line, width=width, label=label)
+        plot.curve(
+            t, median, color=color, line=line, width=width, label=label, legend=legend
+        )
         return t, median
 
     def minimum_rule(

@@ -130,10 +130,12 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
 /* a table wider than its card, e.g. the metrics with a column per criterion,
    scrolls inside the card and not out of it; the tooltips of its header open
    downwards, into the table, since the card clips what leaves it */
@@ -150,6 +152,11 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
     var(--bg-card);
 }
 .card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -204,12 +211,13 @@ pre.code {
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* the figures of an experiment are thumbnails of one height, which the
-     legend entries of an interactive figure are read and hit at; a click
-     opens a figure in full size, a double click one which figures.js made
-     interactive */
-  #experiments figure img { height: 380px; object-fit: contain; }
-  #experiments figure svg { height: 380px; }
+  /* the figures of an experiment one below the other in their own size, at
+     most the width of the page, so the legend entries and the points of an
+     interactive figure are read and hit as on the page of the experiment */
+  #experiments .grid { grid-template-columns: minmax(0, 1fr); }
+  #experiments figure img, #experiments figure svg {
+    width: auto; max-width: 100%; height: auto; display: block; margin: 0 auto;
+  }
   .chip[data-kind="passed"][aria-pressed="true"] { background: var(--training); }
   .chip[data-kind="failed"][aria-pressed="true"] { background: var(--outlier); }
 </style>
@@ -245,7 +253,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigS1" data-figure-spec-src="Backes2021/Backes2021_FigS1.spec.js">
   <img loading="lazy" src="Backes2021/Backes2021_FigS1.svg" alt="FigS1">
-        <figcaption>FigS1</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigS1</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -255,7 +263,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="PK" data-figure-spec-src="Dubbelman2015/Dubbelman2015_PK.spec.js">
   <img loading="lazy" src="Dubbelman2015/Dubbelman2015_PK.svg" alt="PK">
-        <figcaption>PK</figcaption></figure>    </div>
+        <figcaption><span class="mono">PK</span>: Plasma lenvatinib [nM], plasma M2 [nM], plasma radioactivity [nM], lenvatinib in urine [μmol], M2 in urine [μmol] and 4 other quantities over time [h] in 9 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -265,7 +273,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigPD" data-figure-spec-src="Finn2021/Finn2021_FigPD.spec.js">
   <img loading="lazy" src="Finn2021/Finn2021_FigPD.svg" alt="FigPD">
-        <figcaption>FigPD</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigPD</span>: VEGF change [%], ANG2 change [%], FGF19 change [%] and FGF23 change [%] over time [day] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -275,7 +283,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig2" data-figure-spec-src="Hong2015a/Hong2015a_Fig2.spec.js">
   <img loading="lazy" src="Hong2015a/Hong2015a_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig2</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -285,7 +293,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Ikeda2016/Ikeda2016_Fig1.spec.js">
   <img loading="lazy" src="Ikeda2016/Ikeda2016_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -295,9 +303,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigS2" data-figure-spec-src="Kitano2022/Kitano2022_FigS2.spec.js">
   <img loading="lazy" src="Kitano2022/Kitano2022_FigS2.svg" alt="FigS2">
-        <figcaption>FigS2</figcaption></figure><figure data-figure="FigS3" data-figure-spec-src="Kitano2022/Kitano2022_FigS3.spec.js">
+        <figcaption><span class="mono">FigS2</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="FigS3" data-figure-spec-src="Kitano2022/Kitano2022_FigS3.spec.js">
   <img loading="lazy" src="Kitano2022/Kitano2022_FigS3.svg" alt="FigS3">
-        <figcaption>FigS3</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigS3</span>: VEGF serum [ng/l], ANG2 serum [ng/l], FGF19 serum [ng/l] and FGF23 serum [ng/l] over time [day] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -307,7 +315,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Li2020a/Li2020a_Fig1.spec.js">
   <img loading="lazy" src="Li2020a/Li2020a_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -317,9 +325,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Nakamichi2015/Nakamichi2015_Fig1.spec.js">
   <img loading="lazy" src="Nakamichi2015/Nakamichi2015_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure><figure data-figure="Fig3" data-figure-spec-src="Nakamichi2015/Nakamichi2015_Fig3.spec.js">
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h] in 4 panels (day 1; day 15). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig3" data-figure-spec-src="Nakamichi2015/Nakamichi2015_Fig3.spec.js">
   <img loading="lazy" src="Nakamichi2015/Nakamichi2015_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig3</span>: Plasma VEGF [ng/l] over time [day]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -329,9 +337,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig13" data-figure-spec-src="PMDA2015/PMDA2015_Fig13.spec.js">
   <img loading="lazy" src="PMDA2015/PMDA2015_Fig13.svg" alt="Fig13">
-        <figcaption>Fig13</figcaption></figure><figure data-figure="Fig14" data-figure-spec-src="PMDA2015/PMDA2015_Fig14.spec.js">
+        <figcaption><span class="mono">Fig13</span>: Plasma lenvatinib [nM] and unbound lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig14" data-figure-spec-src="PMDA2015/PMDA2015_Fig14.spec.js">
   <img loading="lazy" src="PMDA2015/PMDA2015_Fig14.svg" alt="Fig14">
-        <figcaption>Fig14</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig14</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -341,7 +349,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Shao2024/Shao2024_Fig1.spec.js">
   <img loading="lazy" src="Shao2024/Shao2024_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h] in 4 panels (fasted; fed). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -351,7 +359,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Shumaker2014a/Shumaker2014a_Fig1.spec.js">
   <img loading="lazy" src="Shumaker2014a/Shumaker2014a_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] and unbound lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -361,7 +369,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Shumaker2015/Shumaker2015_Fig1.spec.js">
   <img loading="lazy" src="Shumaker2015/Shumaker2015_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] and unbound lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -371,7 +379,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Shumaker2015a/Shumaker2015a_Fig1.spec.js">
   <img loading="lazy" src="Shumaker2015a/Shumaker2015a_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -381,7 +389,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="Robinson2016/Robinson2016_FigTumor.spec.js">
   <img loading="lazy" src="Robinson2016/Robinson2016_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span>: SLD change [%] and Tg change [%] over time [week] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -391,7 +399,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigPD" data-figure-spec-src="Tahara2017/Tahara2017_FigPD.spec.js">
   <img loading="lazy" src="Tahara2017/Tahara2017_FigPD.svg" alt="FigPD">
-        <figcaption>FigPD</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigPD</span>: Tg change [%], VEGF change [%] and FGF23 change [%] over time [day] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -401,7 +409,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig1" data-figure-spec-src="Yamada2011/Yamada2011_Fig1.spec.js">
   <img loading="lazy" src="Yamada2011/Yamada2011_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig1</span>: Plasma lenvatinib [nM] over time [h] in 4 panels (single dose; twice daily, day 14). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -411,7 +419,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="Finn2024/Finn2024_FigTumor.spec.js">
   <img loading="lazy" src="Finn2024/Finn2024_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -421,7 +429,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="Hayato2018/Hayato2018_FigTumor.spec.js">
   <img loading="lazy" src="Hayato2018/Hayato2018_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -431,7 +439,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="Ikeda2017/Ikeda2017_FigTumor.spec.js">
   <img loading="lazy" src="Ikeda2017/Ikeda2017_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -441,7 +449,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="NCT00784303/NCT00784303_FigTumor.spec.js">
   <img loading="lazy" src="NCT00784303/NCT00784303_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -451,7 +459,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigPK" data-figure-spec-src="NCT02702388/NCT02702388_FigPK.spec.js">
   <img loading="lazy" src="NCT02702388/NCT02702388_FigPK.svg" alt="FigPK">
-        <figcaption>FigPK</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigPK</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -461,7 +469,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="FigTumor" data-figure-spec-src="Yamashita2020/Yamashita2020_FigTumor.spec.js">
   <img loading="lazy" src="Yamashita2020/Yamashita2020_FigTumor.svg" alt="FigTumor">
-        <figcaption>FigTumor</figcaption></figure>    </div>
+        <figcaption><span class="mono">FigTumor</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -471,13 +479,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig_dose_dependency_pk_IV_single" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_IV_single.svg" alt="Fig_dose_dependency_pk_IV_single">
-        <figcaption>Fig_dose_dependency_pk_IV_single</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_IV_multiple" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.spec.js">
+        <figcaption><span class="mono">Fig_dose_dependency_pk_IV_single</span>: Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [h] in 12 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty.</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_IV_multiple" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_IV_multiple.svg" alt="Fig_dose_dependency_pk_IV_multiple">
-        <figcaption>Fig_dose_dependency_pk_IV_multiple</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_PO_single" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.spec.js">
+        <figcaption><span class="mono">Fig_dose_dependency_pk_IV_multiple</span>: Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [day] in 12 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty.</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_PO_single" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.svg" alt="Fig_dose_dependency_pk_PO_single">
-        <figcaption>Fig_dose_dependency_pk_PO_single</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_PO_multiple" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.spec.js">
+        <figcaption><span class="mono">Fig_dose_dependency_pk_PO_single</span>: Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [h] in 12 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty.</figcaption></figure><figure data-figure="Fig_dose_dependency_pk_PO_multiple" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.spec.js">
   <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_multiple.svg" alt="Fig_dose_dependency_pk_PO_multiple">
-        <figcaption>Fig_dose_dependency_pk_PO_multiple</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig_dose_dependency_pk_PO_multiple</span>: Plasma lenvatinib [nM], plasma M2 [nM], plasma other metabolites [nM], plasma radioactivity [nM], lenvatinib in urine [μmol] and 7 other quantities over time [day] in 12 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -493,25 +501,25 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="timecourse__dose_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__dose_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__dose_scan.svg" alt="timecourse__dose_scan">
-        <figcaption>timecourse__dose_scan</figcaption></figure><figure data-figure="timecourse__food_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__food_scan.spec.js">
+        <figcaption><span class="mono">timecourse__dose_scan</span></figcaption></figure><figure data-figure="timecourse__food_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__food_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__food_scan.svg" alt="timecourse__food_scan">
-        <figcaption>timecourse__food_scan</figcaption></figure><figure data-figure="timecourse__hepatic_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__hepatic_scan.spec.js">
+        <figcaption><span class="mono">timecourse__food_scan</span></figcaption></figure><figure data-figure="timecourse__hepatic_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__hepatic_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__hepatic_scan.svg" alt="timecourse__hepatic_scan">
-        <figcaption>timecourse__hepatic_scan</figcaption></figure><figure data-figure="timecourse__renal_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__renal_scan.spec.js">
+        <figcaption><span class="mono">timecourse__hepatic_scan</span></figcaption></figure><figure data-figure="timecourse__renal_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__renal_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__renal_scan.svg" alt="timecourse__renal_scan">
-        <figcaption>timecourse__renal_scan</figcaption></figure><figure data-figure="timecourse__cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__cyp3a4_scan.spec.js">
+        <figcaption><span class="mono">timecourse__renal_scan</span></figcaption></figure><figure data-figure="timecourse__cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__cyp3a4_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_timecourse__cyp3a4_scan.svg" alt="timecourse__cyp3a4_scan">
-        <figcaption>timecourse__cyp3a4_scan</figcaption></figure><figure data-figure="pk_dose_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_dose_scan.spec.js">
+        <figcaption><span class="mono">timecourse__cyp3a4_scan</span></figcaption></figure><figure data-figure="pk_dose_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_dose_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_pk_dose_scan.svg" alt="pk_dose_scan">
-        <figcaption>pk_dose_scan</figcaption></figure><figure data-figure="pk_food_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_food_scan.spec.js">
+        <figcaption><span class="mono">pk_dose_scan</span></figcaption></figure><figure data-figure="pk_food_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_food_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_pk_food_scan.svg" alt="pk_food_scan">
-        <figcaption>pk_food_scan</figcaption></figure><figure data-figure="pk_hepatic_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_hepatic_scan.spec.js">
+        <figcaption><span class="mono">pk_food_scan</span></figcaption></figure><figure data-figure="pk_hepatic_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_hepatic_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_pk_hepatic_scan.svg" alt="pk_hepatic_scan">
-        <figcaption>pk_hepatic_scan</figcaption></figure><figure data-figure="pk_renal_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_renal_scan.spec.js">
+        <figcaption><span class="mono">pk_hepatic_scan</span></figcaption></figure><figure data-figure="pk_renal_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_renal_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_pk_renal_scan.svg" alt="pk_renal_scan">
-        <figcaption>pk_renal_scan</figcaption></figure><figure data-figure="pk_cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_cyp3a4_scan.spec.js">
+        <figcaption><span class="mono">pk_renal_scan</span></figcaption></figure><figure data-figure="pk_cyp3a4_scan" data-figure-spec-src="LenvatinibParameterScan/LenvatinibParameterScan_pk_cyp3a4_scan.spec.js">
   <img loading="lazy" src="LenvatinibParameterScan/LenvatinibParameterScan_pk_cyp3a4_scan.svg" alt="pk_cyp3a4_scan">
-        <figcaption>pk_cyp3a4_scan</figcaption></figure>    </div>
+        <figcaption><span class="mono">pk_cyp3a4_scan</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -521,7 +529,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig2" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Fig2.spec.js">
   <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig2</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -531,7 +539,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig3" data-figure-spec-src="Fig3BodyWeight/Fig3BodyWeight_Fig3.spec.js">
   <img loading="lazy" src="Fig3BodyWeight/Fig3BodyWeight_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig3</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -541,7 +549,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig4" data-figure-spec-src="Fig4FoodEffect/Fig4FoodEffect_Fig4.spec.js">
   <img loading="lazy" src="Fig4FoodEffect/Fig4FoodEffect_Fig4.svg" alt="Fig4">
-        <figcaption>Fig4</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig4</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -551,7 +559,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig5" data-figure-spec-src="Fig5Impairment/Fig5Impairment_Fig5.spec.js">
   <img loading="lazy" src="Fig5Impairment/Fig5Impairment_Fig5.svg" alt="Fig5">
-        <figcaption>Fig5</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig5</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -561,7 +569,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig6" data-figure-spec-src="Fig6Interactions/Fig6Interactions_Fig6.spec.js">
   <img loading="lazy" src="Fig6Interactions/Fig6Interactions_Fig6.svg" alt="Fig6">
-        <figcaption>Fig6</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig6</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -571,7 +579,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig7" data-figure-spec-src="Fig7Thyroid/Fig7Thyroid_Fig7.spec.js">
   <img loading="lazy" src="Fig7Thyroid/Fig7Thyroid_Fig7.svg" alt="Fig7">
-        <figcaption>Fig7</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig7</span></figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -581,7 +589,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <div class="grid">
 <figure data-figure="Fig8" data-figure-spec-src="Fig8Hcc/Fig8Hcc_Fig8.spec.js">
   <img loading="lazy" src="Fig8Hcc/Fig8Hcc_Fig8.svg" alt="Fig8">
-        <figcaption>Fig8</figcaption></figure>    </div>
+        <figcaption><span class="mono">Fig8</span></figcaption></figure>    </div>
   </div>
   <p class="empty hidden" data-empty>No experiment matches the search.</p>
 </section>
@@ -589,7 +597,7 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 </main>
 
 <footer>
-<br>created by sbmlsim 0.75.2</footer>
+<br>created by sbmlsim 0.79.2</footer>
 
 <div id="lightbox"></div>
 <script src="figures.js" defer></script>
